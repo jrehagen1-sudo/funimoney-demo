@@ -241,7 +241,7 @@ details.setup[open] summary::after{content:" –"}
         <li><b>Vault:</b> up to 6 coins, safe from spending and Price Hikes, but can be robbed on 26 and 36. <b>Market:</b> put up to 3 coins in, cash out later for your coins plus the Market floor in 1s.</li>
         <li><b>Price Hike</b> (10 of 30 cards): West payments double until the drawer's next turn, the Market crashes to 0, and every invested player loses their top bin coin.</li>
         <li><b>Robot:</b> starts straight across and moves the same number you roll, even while you're on a shortcut. Bumps, cards, the car and shortcuts move only you, so your robot can drift closer. <b>If your robot crosses in front of you, lose your top coin.</b> On a 🤖 square you take a 1. Each time you pass START, your robot goes home to the Lake House (straight across) and charges up: your top coin goes to the bank.</li>
-        <li><b>Shortcuts:</b> start your turn on the gold-edged fork (35 or 15) to turn in. Every square counts; you leave on the rejoin square.</li>
+        <li><b>Shortcuts:</b> when your move reaches a gold-edged fork (35 or 15) with steps still to go, and you rolled <b>6 or less</b>, you may turn in and keep moving inside. <b>Only the square you land on counts</b>: 3 are risky and the third square is a safe spot. You leave on the rejoin square.</li>
         <li><b>Out of coins</b> with an empty Vault and Market: you become a bumper (roll 1 die, on 4–6 send someone back 3). When the first player finishes the last lap, the round is played out and the game ends. <b>Most wealth wins</b>: every coin in your holder, Vault and Market at its printed value. Ties go to more laps.</li>
         <li>Demo picks for open items: the car is on, East jobs pay 1, two Price Hikes still only double, lost shortcut coins go to the bank, and the bank never runs out.</li>
       </ul>
@@ -299,11 +299,11 @@ const TYPE_LABEL = {start:'Corner',P:'Property',C:'Card',X:'Insider',J:'Job',car
 const SHORT = {
   W:[{n:'Pawn Shop Alley',d:'A dealer takes your top coin.'},
      {n:'Hidden Fees Row',d:'Pay 1 to the bank.'},
-     {n:'Supply Chain Crunch',d:'Pay 1 to each player on the East Side (they roll to grab).'},
+     {n:'Safe House Café',d:'Safe spot: nothing happens here.',safe:true},
      {n:'Slumlord Row',d:'Roll: on 4–6 the player on your left rolls and takes that coin.'}],
   E:[{n:'Empty-Shelf Grocery Line',d:'Roll: 4–6 take 1 token, 1–3 lose 1.'},
      {n:'Volunteer Cleanup Crew',d:'Roll: 5–6 take 2, 1–4 lose 1.'},
-     {n:'Quota Hike Strike',d:'Roll: on a 1, back to 15 and your move ends.'},
+     {n:'Community Center',d:'Safe spot: nothing happens here.',safe:true},
      {n:'State Lottery',d:'Roll: 6 take 3, 2–5 nothing, 1 lose 2.'}]
 };
 const FORK = {W:35, E:15}, REJOIN = {W:5, E:25};
@@ -728,10 +728,19 @@ function doFinalStop(p){
   p.held = [];
   snapRobot(p);
 }
-async function moveLoop(p, steps){
+async function moveLoop(p, steps, rolled = 99){
   const g = gid;
   for (let s = 0; s < steps; s++) {
     if ((p.pos.i + 1) % 40 === 0 && finalStop(p)) { doFinalStop(p); render(); return 'land'; }
+    // Highway exit: at a fork with steps still to go, a roll of 6 or less lets you turn into the shortcut.
+    const sd = SQ[p.pos.i].fork;
+    if (sd && rolled <= 6) {
+      const v = await choose(sd === 'W'
+          ? `You rolled ${rolled} and reached Wall Street. Turn into the Back Alleys with your ${steps - s} step${steps - s > 1 ? 's' : ''} left? It skips 9 squares and passes START. Only the square you land on counts: 3 are risky, 1 is safe.`
+          : `You rolled ${rolled} and reached the Solar Farm. Turn into Lottery Lane with your ${steps - s} step${steps - s > 1 ? 's' : ''} left? It skips 9 squares (and the Lake House). Only the square you land on counts: 3 are gambles, 1 is safe.`,
+        [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}], {bot:() => sd === 'E' || p.stack.length >= 8}); check(g);
+      if (v) { p.pos = {path:sd, i:-1}; log(`${p.name} turns into ${sd === 'W' ? 'the Back Alleys' : 'Lottery Lane'}. The robot keeps moving on the loop.`); render(); return await moveShort(p, steps - s); }
+    }
     p.pos.i = (p.pos.i + 1) % 40;
     await robotStep(p); snapRobot(p);
     renderBoard(); await sleep(STEP_MS); check(g);
@@ -754,15 +763,15 @@ async function moveShort(p, steps){
     p.pos.i++; await robotStep(p); snapRobot(p);
     renderBoard(); await sleep(STEP_MS); check(g);
     if (p.bumper) return 'out';
-    const r = await shortSquare(p); check(g);
-    if (p.bumper) return 'out';
-    if (r === 'stop') return 'stop';
   }
-  return 'stay';
+  // Only the shortcut square you land on counts.
+  if (p.pos.i >= 0) { await shortSquare(p); check(g); }
+  return p.bumper ? 'out' : 'stay';
 }
 async function shortSquare(p){
   const g = gid, sd = p.pos.path, k = p.pos.i, sq = SHORT[sd][k];
-  log(`${p.name} passes ${sq.n}: ${sq.d}`);
+  log(`${p.name} lands on ${sq.n}: ${sq.d}`);
+  if (sq.safe) { render(); return; }
   if (sd === 'W') {
     if (k === 0) loseTop(p, 'bank', 'to the pawn dealer');
     if (k === 1) await pay(p, 1, 'bank', 'hidden fees');
@@ -882,20 +891,12 @@ async function playTurn(){
   snap(); render();
   if (p.bumper) { await bumperTurn(p); }
   else {
-    // 0. Turn into a shortcut from its fork
-    if (p.pos.path === 'L' && SQ[p.pos.i].fork) {
-      const sd = SQ[p.pos.i].fork;
-      const v = await choose(sd === 'W'
-          ? 'You stand on Wall Street. Turn into the Back Alleys? It skips 9 squares and passes START, but every square can take from you.'
-          : 'You stand on the Solar Farm. Turn into Lottery Lane? It skips 9 squares (and the Lake House), and every square makes you roll.',
-        [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}], {bot:() => sd === 'E' || p.stack.length >= 8}); check(g);
-      if (v) { p.pos = {path:sd, i:-1}; log(`${p.name} turns into ${sd === 'W' ? 'the Back Alleys' : 'Lottery Lane'}. The robot keeps moving on the loop.`); render(); }
-    }
     // 1. Roll
     await choose(`Your turn. Roll 2 dice.`, [{label:'Roll the dice', v:1}]); check(g);
     let dice = await roll(2, `${p.name} rolls`); check(g);
     let n = sum(dice);
     log(`${p.name} rolls ${dice.join(' + ')} = ${n}.`);
+    let rolled = n;
     if (p.again !== null) {
       const v = await choose(`You rolled ${n}. Play your Do-Over Pass: roll 2 dice again and keep the bigger total?`,
         [{label:'Play it', v:true}, {label:'Save it', v:false, alt:true}], {bot:() => n <= 6}); check(g);
@@ -903,7 +904,7 @@ async function playTurn(){
         S.discard.push(p.again); p.again = null;
         const d2 = await roll(2, 'Do-Over'); check(g);
         log(`${p.name} plays the Do-Over Pass: ${d2.join(' + ')} = ${sum(d2)}. Keeps ${Math.max(n, sum(d2))}.`);
-        n = Math.max(n, sum(d2));
+        n = Math.max(n, sum(d2)); rolled = n;
       }
     }
     // 2. Love tokens
@@ -918,7 +919,7 @@ async function playTurn(){
     // 3. Self-driving car
     if (westOwned(p) >= 3 && side(p) === 'W') { n += 1; log(`${p.name} owns 3 West properties: the self-driving car adds 1 square.`); }
     say(`Moving ${n}…`); render();
-    const r = p.pos.path === 'L' ? await moveLoop(p, n) : await moveShort(p, n);
+    const r = p.pos.path === 'L' ? await moveLoop(p, n, rolled) : await moveShort(p, n);
     check(g);
     if (!p.bumper && ICONS.has(p.robot)) { addCoins(p, [1]); log(`${p.name}'s robot lands on a 🤖 square (${name(p.robot)}): ${p.name} takes a 1.`); render(); }
     if (r === 'land' && !p.bumper && p.pos.path === 'L') await landLoop(p);
@@ -978,7 +979,7 @@ $('#nPlayers').addEventListener('change', seatForm);
 seatForm();
 $('#setupForm').addEventListener('submit', e => { e.preventDefault(); $('#setup').open = false; startGame(); });
 
-const BUILD = 'quasi-2026-12-05-flip';   // a saved game from an older build is not restored
+const BUILD = 'quasi-2026-12-05-shortcut';   // a saved game from an older build is not restored
 window.claude?.hot?.snapshot?.(() => saved ? {state:saved, build:BUILD} : {});
 const boot = data => startGame(data && data.build === BUILD && data.state && !data.state.over ? data.state : null);
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
