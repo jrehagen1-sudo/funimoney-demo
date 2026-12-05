@@ -8,10 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{
-  /* Layout: an 11x11 Monopoly-style ring cut diagonally by the sector line. The West (blue) runs along the bottom and right, the East (red) along the left and top, each with a 4-square shortcut inside. Controls sit beside the board and stack under it on narrow screens. */
   --bg:#d9dddb; --paper:#f2f3f0; --ink:#1b2023; --muted:#596267; --line:#aab2b4;
   --west:#2c5a87; --west-tint:#d6e2ee; --east:#a3352a; --east-tint:#f0d9d4;
-  --gold:#b08a1c; --brass1:#f0d886; --brass2:#a6822a;
+  --gold:#b08a1c; --brass1:#f0d886; --brass2:#a6822a; --love:#d0457a;
   --f-display:"Big Shoulders Stencil Display", Impact, "Arial Narrow", sans-serif;
   --f-body:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-cell:"Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
@@ -25,88 +24,101 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{margin:0;text-wrap:balance}
 
-.top{max-width:1200px;margin:0 auto 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+.top{max-width:1240px;margin:0 auto 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
 .top h1{font:800 clamp(34px,6vw,54px)/.9 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
 .top h1 span{color:var(--east)} .top h1 em{font-style:normal;color:var(--west)}
-.top p{margin:4px 0 0;color:var(--muted);max-width:60ch;font-size:14px}
+.top p{margin:4px 0 0;color:var(--muted);max-width:64ch;font-size:14px}
 .draft{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:4px}
 
-.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,780px) minmax(300px,1fr);gap:18px;align-items:start}
-@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,800px) minmax(310px,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}}
 
 /* ---- board ---- */
 .board{position:relative;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);aspect-ratio:1;width:100%;container-type:inline-size;background:var(--paper);border:3px solid var(--ink);box-shadow:0 10px 30px rgba(20,25,28,.18)}
-.cell{position:relative;border:1px solid var(--line);padding:.35cqw .4cqw;font:600 1.3cqw/1.06 var(--f-cell);overflow:hidden;display:flex;flex-direction:column;gap:.15cqw;min-width:0}
+.cell{position:relative;z-index:2;border:1px solid var(--line);padding:.35cqw .4cqw;font:600 1.25cqw/1.06 var(--f-cell);overflow:hidden;display:flex;flex-direction:column;gap:.15cqw;min-width:0}
 .cell.W{background:var(--west-tint)} .cell.E{background:var(--east-tint)}
-.cell .tp{font:600 .95cqw/1 var(--f-mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.cell .tp{font:600 .9cqw/1 var(--f-mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
 .cell .nm{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .cell.corner{color:#fff;font-size:1.2cqw}
 .cell.corner.W{background:var(--west)} .cell.corner.E{background:var(--east)}
-.cell.corner .tp{color:rgba(255,255,255,.75)}
+.cell.corner .tp{color:rgba(255,255,255,.8)}
 .cell.cross{background:repeating-linear-gradient(135deg,#2a2f33 0 1.1cqw,#3a4045 1.1cqw 2.2cqw);color:#fff}
-.cell.short{border:1.5px dashed var(--ink);font-size:1.15cqw}
+.cell.short{border:1.5px dashed var(--ink);font-size:1.1cqw}
 .cell.short.W{background:#c4d3e3} .cell.short.E{background:#e8c7c0}
 .cell.fork::after{content:"";position:absolute;inset:auto 0 0 0;height:.5cqw;background:var(--gold)}
+.cell .bot{font-size:1.2cqw;line-height:1}
 .cell .dyn{display:flex;gap:.3cqw;align-items:center;margin-top:auto;min-height:2cqw}
 .owner{display:inline-grid;place-items:center;width:2.1cqw;height:2.1cqw;border-radius:.4cqw;color:#fff;font:700 1.15cqw/1 var(--f-body)}
-.flag{font:700 1.7cqw/1 var(--f-body)}
-.pcs{position:absolute;right:.3cqw;bottom:.3cqw;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:.2cqw;max-width:80%}
-.piece{width:2.6cqw;height:2.6cqw;border-radius:50%;border:.3cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 1.2cqw/1 var(--f-body)}
+.pcs{position:absolute;right:.3cqw;bottom:.3cqw;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:.2cqw;max-width:85%}
+.piece{width:2.7cqw;height:2.7cqw;border-radius:50%;border:.3cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 1.2cqw/1 var(--f-body)}
 .piece.now{outline:.3cqw solid var(--ink);outline-offset:.15cqw}
-.piece.duo{font-size:.9cqw;letter-spacing:-.03em}
+.piece.bump{opacity:.55;border-style:dashed}
+.robo{width:2.3cqw;height:2.3cqw;border-radius:.45cqw;border:.25cqw solid #fff;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.3);display:grid;place-items:center;font-size:1.25cqw;line-height:1}
 .cell.hi{box-shadow:inset 0 0 0 .35cqw var(--gold)}
 
 .overlay{position:absolute;inset:0;pointer-events:none;z-index:1}
 .overlay text{font-family:var(--f-display);font-weight:800;letter-spacing:.08em}
-.cell{z-index:2}
 
-.center{grid-row:4/9;grid-column:4/9;z-index:3;margin:.6cqw;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:.9cqw;padding:1cqw;font-size:1.35cqw;min-height:0}
+.center{grid-row:4/9;grid-column:4/9;z-index:3;margin:.6cqw;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:.8cqw;padding:1cqw;font-size:1.3cqw;min-height:0}
+.ring{position:relative;width:28cqw;height:28cqw;justify-self:center}
+.ring .slot{position:absolute;left:7cqw;top:7cqw;width:14cqw;height:14cqw;max-width:none}
+.ticks{position:absolute;inset:0}
+.clockInfo{font:700 1.3cqw/1.2 var(--f-mono);color:var(--east);text-align:center;max-width:8cqw;margin-top:.4cqw}
+.tk{position:absolute;width:3.8cqw;height:3.8cqw;border-radius:.5cqw;border:.25cqw solid var(--ink);box-shadow:0 .2cqw 0 var(--ink);background:#fff;display:grid;place-items:center;font:700 1.6cqw/1 var(--f-mono);color:var(--ink)}
+.tk.past{background:#e3e5e2}
+.tk.late{background:var(--east-tint)}
+.tk.end{background:var(--ink);color:#fff}
+.tk.off{opacity:.35}
+.tk .chip{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--brass1),var(--brass2) 70%);border:.15cqw solid #6e5313;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.35);transition:transform .3s}
+.tk.end .chip{background:radial-gradient(circle at 34% 30%,#ff9d8a,var(--east) 70%)}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
 .pot{display:flex;flex-direction:column;gap:.2cqw}
-.pot b{font:800 2.2cqw/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
-.pot span{font:600 1.2cqw/1.2 var(--f-mono);color:var(--muted)}
+.pot b{font:800 2.1cqw/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.pot span{font:600 1.15cqw/1.2 var(--f-mono);color:var(--muted)}
 .dice{display:flex;gap:.8cqw;align-items:center}
-.die{width:4.6cqw;height:4.6cqw;border-radius:.8cqw;background:#fff;border:.25cqw solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.55cqw;box-shadow:0 .3cqw 0 var(--ink)}
-.die i{width:.95cqw;height:.95cqw;border-radius:50%;background:var(--ink);place-self:center;visibility:hidden}
+.die{width:4.4cqw;height:4.4cqw;border-radius:.8cqw;background:#fff;border:.25cqw solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.55cqw;box-shadow:0 .3cqw 0 var(--ink)}
+.die i{width:.9cqw;height:.9cqw;border-radius:50%;background:var(--ink);place-self:center;visibility:hidden}
 .die i.on{visibility:visible}
 .die.rolling{animation:shake .45s ease-in-out}
 @keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-18deg) translateY(-.6cqw)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg) translateY(-.3cqw)}100%{transform:rotate(0)}}
-.dicecap{font:600 1.1cqw/1.2 var(--f-mono);color:var(--muted);max-width:12cqw;text-align:right}
+.dicecap{font:600 1.05cqw/1.2 var(--f-mono);color:var(--muted);max-width:13cqw;text-align:right}
 .table{display:grid;grid-template-columns:auto 1fr;gap:1.2cqw;align-items:center;min-height:0}
-.decks{display:grid;grid-template-columns:repeat(3,auto);gap:.7cqw}
-.deck{display:flex;flex-direction:column;align-items:center;gap:.3cqw;font:600 1cqw/1 var(--f-mono);color:var(--muted)}
-.pile{width:5.4cqw;height:7.4cqw;border-radius:.6cqw;border:.2cqw solid var(--ink);box-shadow:.25cqw .25cqw 0 var(--ink),.5cqw .5cqw 0 rgba(27,32,35,.35);display:grid;place-items:center;color:#fff;font:800 1.25cqw/1 var(--f-display);letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(180deg)}
-.pile.W,.back.W{background:repeating-linear-gradient(45deg,var(--west) 0 .6cqw,#244b72 .6cqw 1.2cqw)}
-.pile.E,.back.E{background:repeating-linear-gradient(45deg,var(--east) 0 .6cqw,#8a2b21 .6cqw 1.2cqw)}
-.pile.I,.back.I{background:repeating-linear-gradient(45deg,var(--gold) 0 .6cqw,#8e6e14 .6cqw 1.2cqw)}
-.slot{perspective:60cqw;width:100%;max-width:18cqw;aspect-ratio:1;justify-self:center}
+.deck{display:flex;flex-direction:column;align-items:center;gap:.4cqw;font:600 1cqw/1 var(--f-mono);color:var(--muted)}
+.pile{width:6.4cqw;height:8.6cqw;border-radius:.6cqw;border:.2cqw solid var(--ink);box-shadow:.25cqw .25cqw 0 var(--ink),.5cqw .5cqw 0 rgba(27,32,35,.35);display:grid;place-items:center;color:#fff;font:800 1.4cqw/1 var(--f-display);letter-spacing:.06em;background:repeating-linear-gradient(45deg,var(--west) 0 .7cqw,var(--east) .7cqw 1.4cqw)}
+.slot{perspective:60cqw;width:100%;max-width:17cqw;aspect-ratio:1;justify-self:center}
 .card3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 .card3d.up{transform:rotateY(180deg)}
 .card3d.still{transition:none}
 .side{position:absolute;inset:0;border-radius:.9cqw;border:.25cqw solid var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.back{display:grid;place-items:center;color:#fff;font:800 2cqw/1 var(--f-display);letter-spacing:.08em}
-.back.none{background:var(--paper);color:var(--muted);border-style:dashed;font:600 1.15cqw/1.3 var(--f-mono);padding:1cqw;text-align:center}
-.face{transform:rotateY(180deg);background:#fffdf6;display:flex;flex-direction:column;padding:1cqw;gap:.6cqw}
-.face .kd{font:600 1cqw/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:.4cqw .6cqw;margin:-1cqw -1cqw 0}
-.face .kd.W{background:var(--west)} .face .kd.E{background:var(--east)} .face .kd.I{background:var(--gold)}
-.face h4{margin:0;font:800 2cqw/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase}
-.face p{margin:0;font-size:1.3cqw;line-height:1.35}
-.face .fx{margin-top:auto;font:700 1.35cqw/1.2 var(--f-body);border-top:.15cqw solid var(--ink);padding-top:.5cqw}
-.infl{font:700 1.2cqw/1.25 var(--f-body);background:var(--gold);color:#fff;padding:.5cqw .8cqw;border-radius:.4cqw;text-align:center}
-.infl.off{background:transparent;color:var(--muted);font-weight:500;border:.15cqw dashed var(--line)}
+.back{display:grid;place-items:center;color:#fff;font:800 2cqw/1 var(--f-display);letter-spacing:.08em;background:repeating-linear-gradient(45deg,var(--west) 0 .7cqw,var(--east) .7cqw 1.4cqw)}
+.back.none{background:var(--paper);color:var(--muted);border-style:dashed;font:600 1.1cqw/1.3 var(--f-mono);padding:1cqw;text-align:center}
+.face{transform:rotateY(180deg);background:#fffdf6;display:flex;flex-direction:column;padding:.8cqw;gap:.35cqw}
+.face .kd{font:600 1cqw/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:.4cqw .6cqw;margin:-1cqw -1cqw 0;background:var(--muted)}
+.face .kd.hike{background:var(--gold)} .face .kd.gain{background:#2f7a4b} .face .kd.loss{background:var(--east)} .face .kd.move{background:var(--west)} .face .kd.again{background:#6b4c9a} .face .kd.boom{background:#2f7a4b}
+.face h4{margin:0;font:800 1.5cqw/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase}
+.face p{margin:0;font-size:.95cqw;line-height:1.3;color:var(--muted);font-style:italic}
+.face .fx{margin-top:auto;font:700 1.05cqw/1.2 var(--f-body);border-top:.15cqw solid var(--ink);padding-top:.5cqw}
+.mkt{display:flex;flex-direction:column;gap:.4cqw}
+.mkt .lbl{display:flex;justify-content:space-between;font:600 1.1cqw/1.2 var(--f-mono);color:var(--muted)}
+.mkt .lbl b{color:var(--ink);font:800 1.6cqw/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase}
+.floors{display:grid;grid-template-columns:repeat(6,1fr);gap:.4cqw;align-items:end}
+.fl{border:.15cqw solid var(--ink);background:#fff;font:600 1cqw/1 var(--f-mono);display:grid;place-items:center;color:var(--muted)}
+.fl.on{background:#2f7a4b;color:#fff}
+.fl.at{outline:.3cqw solid var(--gold);outline-offset:.1cqw}
+.hike{font:700 1.15cqw/1.25 var(--f-body);background:var(--gold);color:#fff;padding:.4cqw .7cqw;border-radius:.4cqw;text-align:center}
+.hike.off{background:transparent;color:var(--muted);font-weight:500;border:.15cqw dashed var(--line)}
 
 /* ---- side panel ---- */
 .side-panel{display:flex;flex-direction:column;gap:14px}
 .box{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:14px}
 .box h2{font:800 22px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
-.prompt{border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.prompt{box-shadow:5px 5px 0 var(--ink)}
 .prompt .who{display:flex;align-items:center;gap:8px;font:800 24px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
 .prompt .msg{margin:10px 0 12px;font-size:15.5px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;padding:9px 14px;font-weight:700;font-size:15px}
 .btn.alt{background:var(--paper);color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.picked{opacity:1;outline:3px solid var(--gold);outline-offset:2px}
 .botTag{font:600 11px/1 var(--f-mono);letter-spacing:.06em;background:var(--muted);color:#fff;padding:4px 6px;border-radius:3px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink)}
@@ -114,27 +126,27 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .players{display:flex;flex-direction:column;gap:10px}
 .pl{border:2px solid var(--line);border-radius:6px;padding:10px;background:#fff}
 .pl.now{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.pl.out{opacity:.5}
+.pl.out{opacity:.6}
 .plh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .plh strong{font-size:16px}
 .half{font:600 11px/1 var(--f-mono);letter-spacing:.06em;padding:4px 6px;border-radius:3px;color:#fff;text-transform:uppercase}
 .half.W{background:var(--west)} .half.E{background:var(--east)}
 .stats{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12.5px/1.3 var(--f-mono);color:var(--muted);margin:6px 0 8px;font-variant-numeric:tabular-nums}
 .stats b{color:var(--ink)}
-.stack{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.stack .lbl{font:600 10.5px/1 var(--f-mono);color:var(--muted);letter-spacing:.06em;margin-right:2px}
-.coin{position:relative;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--brass1),var(--brass2) 70%);border:1.5px solid #6e5313;display:grid;place-items:center;font:600 14px/1 var(--f-mono);color:#3a2905;padding:0}
-.coin svg{width:18px;height:18px;fill:#5a430c}
+.row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+.row .lbl{font:600 10.5px/1 var(--f-mono);color:var(--muted);letter-spacing:.06em;margin-right:2px;min-width:44px}
+.coin{position:relative;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--brass1),var(--brass2) 70%);border:1.5px solid #6e5313;display:inline-grid;place-items:center;font:600 13px/1 var(--f-mono);color:#3a2905}
+.coin svg{width:17px;height:17px;fill:#5a430c}
 .coin small{position:absolute;right:-3px;bottom:-4px;font:600 9px/1 var(--f-mono);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:1px 2px;color:var(--ink)}
-.coin.v5{background:radial-gradient(circle at 34% 30%,#f6e7b0,#b8912c 70%)}
-.stack.pick .coin{cursor:pointer;box-shadow:0 0 0 2px var(--gold)}
-.stack.pick .coin:hover{transform:translateY(-3px)}
-.stack.flip .coin{animation:cflip .55s ease}
+.coin.v4{background:radial-gradient(circle at 34% 30%,#f6e7b0,#b8912c 70%)}
+.coin.sm{width:22px;height:22px;font-size:11px}
+.flip .coin{animation:cflip .55s ease}
 @keyframes cflip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
-.bars{display:inline-flex;gap:2px;vertical-align:middle}
-.bar{width:16px;height:9px;background:linear-gradient(180deg,#f3d66b,var(--gold));border:1px solid #7a5f10;border-radius:2px;display:inline-block}
+.heart{font-size:15px;line-height:1}
+.tag{font:600 11px/1 var(--f-mono);padding:4px 6px;border-radius:3px;border:1px solid var(--ink)}
+.tag.hk{background:var(--gold);color:#fff;border-color:var(--gold)} .tag.ag{background:#6b4c9a;color:#fff;border-color:#6b4c9a}
 
-.log{max-height:240px;overflow:auto;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font:500 12.5px/1.4 var(--f-mono)}
+.log{max-height:260px;overflow:auto;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font:500 12.5px/1.4 var(--f-mono)}
 .log li{border-left:3px solid var(--line);padding-left:8px}
 .log li.big{border-color:var(--gold);color:var(--ink);font-weight:600}
 
@@ -145,25 +157,25 @@ details.setup[open] summary::after{content:" –"}
 .form{display:grid;gap:10px;margin-top:12px}
 .form label{font:600 12px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:5px}
 .form input,.form select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seat{display:grid;grid-template-columns:1fr 130px;gap:8px}
 .rules{font-size:13.5px;color:var(--muted)}
 .rules ul{margin:6px 0 0;padding-left:18px}
 .rules li{margin:3px 0}
+.rules b{color:var(--ink)}
 
 .winner{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,24,27,.55);z-index:50;padding:20px}
-.winner .box{max-width:420px;text-align:center;box-shadow:8px 8px 0 var(--ink)}
+.winner .box{max-width:440px;text-align:center;box-shadow:8px 8px 0 var(--ink)}
 .winner h2{font-size:40px}
-
-@media (prefers-reduced-motion:reduce){.card3d{transition:none}.die.rolling,.stack.flip .coin{animation:none}}
+@media (prefers-reduced-motion:reduce){.card3d{transition:none}.die.rolling,.flip .coin{animation:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div>
     <h1>Funi<em>mo</em><span>ney</span></h1>
-    <p>Playable demo of the board game for 2–4 players taking turns on one screen, or you against a bot. Quasi Land, a modern American city split in two: pay by coin value on the free-market West Side, by coin count on the co-op East Side.</p>
+    <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. When the Lap Clock reaches the end, the richest player wins.</p>
   </div>
-  <span class="draft">Demo · Quasi Land, rules of Nov 19</span>
+  <span class="draft">Demo · design doc of Dec 3</span>
 </header>
 
 <div class="wrap">
@@ -180,17 +192,18 @@ details.setup[open] summary::after{content:" –"}
           <div class="crow" style="gap:.6cqw"><span class="dicecap" id="diceCap"></span><div class="dice" id="dice"></div></div>
         </div>
         <div class="table">
-          <div class="decks">
-            <div class="deck"><div class="pile W">WEST</div><span id="cntW"></span></div>
-            <div class="deck"><div class="pile E">EAST</div><span id="cntE"></span></div>
-            <div class="deck"><div class="pile I">PRICE<br>HIKE</div><span id="cntI"></span></div>
-          </div>
+          <div class="deck"><div class="pile">EVENT</div><span id="cnt"></span><span class="clockInfo" id="clockInfo"></span></div>
+          <div class="ring"><div class="ticks" id="ticks" title="Lap Clock"></div>
           <div class="slot"><div class="card3d still" id="card3d">
             <div class="side back none" id="cardBack">Cards flip here</div>
             <div class="side face" id="cardFace"></div>
-          </div></div>
+          </div></div></div>
         </div>
-        <div class="infl off" id="infl">No Price Hike in effect</div>
+        <div class="mkt">
+          <div class="lbl"><b>Market</b><span id="mktInfo"></span></div>
+          <div class="floors" id="floors"></div>
+          <div class="hike off" id="hike">No Price Hike</div>
+        </div>
       </div>
     </div>
   </div>
@@ -207,18 +220,13 @@ details.setup[open] summary::after{content:" –"}
       <details class="setup" id="setup">
         <summary>New game</summary>
         <form class="form" id="setupForm">
-          <label for="mode">Mode
-            <select id="mode"><option value="pass" selected>Pass and play: 2–4 players</option><option value="bot">You vs. bot: 2 pieces each</option></select></label>
           <label for="nPlayers">Players
-            <select id="nPlayers"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
-          <div class="names">
-            <label for="n0">Player 1<input id="n0" value="Ava" maxlength="12"></label>
-            <label for="n1">Player 2<input id="n1" value="Jake" maxlength="12"></label>
-            <label for="n2">Player 3<input id="n2" value="Mia" maxlength="12"></label>
-            <label for="n3">Player 4<input id="n3" value="Leo" maxlength="12"></label>
-          </div>
+            <select id="nPlayers"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select></label>
+          <div id="seats"></div>
           <label for="laps">Game length
-            <select id="laps"><option value="3" selected>Quick demo: 3 laps</option><option value="10">Full game: 10 laps</option></select></label>
+            <select id="laps"><option value="3" selected>Quick demo: 3 laps</option><option value="10">Full game: 10 laps (about an hour)</option></select></label>
+          <label for="speed">Bot speed
+            <select id="speed"><option value="normal" selected>Normal (easy to follow)</option><option value="fast">Fast</option></select></label>
           <button class="btn" type="submit">Start new game</button>
         </form>
       </details>
@@ -226,17 +234,16 @@ details.setup[open] summary::after{content:" –"}
     <section class="box rules">
       <h2>Demo rules</h2>
       <ul>
-        <li>Everyone starts with 8 coins: five 1s, two 2s and a 5.</li>
-        <li>Roll 2 dice and move clockwise. Passing START (Union Station) is one lap and pays 2, plus 1 for each border flag you hold, plus 1 if you have the fewest laps (ties count). Finish the laps without losing all your coins.</li>
-        <li><b>West Side:</b> pay by printed value; the bank gives change. <b>East Side:</b> every coin counts as 1, taken from the top of your stack.</li>
-        <li>Paying a player on the other side: they roll a die for each 1 owed and take that coin, counted from the top.</li>
-        <li>At the Toll Bridge and Turnpike Gate you may re-order your stack. Then collect 1 if your top coin suits the side you enter: a 1 for the East, a 5 for the West. New coins go on top.</li>
-        <li>Speed Trap and DMV Line: move back 3, or pay 1 to stay. Block Watch and Repo Man send another player back 3, but not a player on a shortcut. Insider squares pay 1 to the Slush Fund.</li>
-        <li>Shortcuts (gold edge at Wall Street and the Solar Farm): 1 die, every square is a risk, and you stop where you rejoin. Land exactly on the fork to turn in next turn.</li>
-        <li>Price Hikes double West Side payments until the drawer's next turn. East Side tokens, coin grabs and gains never double.</li>
-        <li>Gold: buy at START for 10, never taken from you, cashed in automatically to keep you from going out.</li>
-        <li><b>You vs. bot:</b> each side has two pieces, one starting on Union Station and one on the Lake House, sharing one coin stack. Roll first, then pick which piece moves. A lap counts when either piece passes its own start.</li>
-        <li>The cards are placeholders until the Card Writer bot drafts the real decks.</li>
+        <li><b>Coins:</b> 1, 2 and 4. <b>Start:</b> 12 coins (value 20), top to bottom 1, 1, 2 three times, then 2, 2, 4. New coins go on top; nobody re-orders. Robots start on the Lake House (20), straight across.</li>
+        <li><b>Turn:</b> roll 2 dice. Holding Roll Again? You may roll again and keep the higher total. Spend up to 2 love tokens you were given (+1 square each). Own 3 West properties and start on the West Side: +1 (the self-driving car).</li>
+        <li><b>Paying:</b> West Side (30–39, 0–9) pays coin value with change from the bank. East Side (10–29) hands over coins from the top, each counts 1. <b>Crossing sides flips your whole stack over</b>: the bottom coin becomes the top. Paying a player on the other side: they roll a die for each 1 and take that coin.</li>
+        <li><b>START:</b> lap +1, collect a 1, a 1 and a 2, take your love token, Market up 1, then one Vault move and one Market move.</li>
+        <li><b>Vault:</b> up to 6 coins, safe from spending and Price Hikes, but can be robbed on 26 and 36. <b>Market:</b> put up to 3 coins in, cash out later for your coins plus the Market floor in 1s.</li>
+        <li><b>Price Hike</b> (10 of 30 cards): West payments double until the drawer's next turn, the Market crashes to 0, and every invested player loses their top bin coin.</li>
+        <li><b>Robot:</b> starts straight across and moves the same number you roll, even while you're on a shortcut. Bumps, cards, the car and shortcuts move only you, so your robot can drift closer. <b>If your robot crosses in front of you, lose your top coin.</b> On a 🤖 square you take a 1. Each time you pass START, your robot goes home to the Lake House (straight across) and charges up: your top coin goes to the bank.</li>
+        <li><b>Shortcuts:</b> start your turn on the gold-edged fork (35 or 15) to turn in. Every square counts; you leave on the rejoin square.</li>
+        <li><b>Out of coins</b> with an empty Vault and Market: you become a bumper (roll 1 die, on 4–6 send someone back 3). When the first player finishes the last lap, the round is played out and the game ends. <b>Most wealth wins</b>: every coin in your holder, Vault and Market at its printed value. Ties go to more laps.</li>
+        <li>Demo picks for open items: the car is on, East jobs pay 1, two Price Hikes still only double, lost shortcut coins go to the bank, and the bank never runs out.</li>
       </ul>
     </section>
   </aside>
@@ -244,97 +251,106 @@ details.setup[open] summary::after{content:" –"}
 <div id="winner"></div>
 
 <script>
-/* =================== DATA (from design doc Sections 3-4) =================== */
+/* =================== DATA (design doc, 2026-12-03, Sections 3 and 5) =================== */
 const SQ = [
   {n:'Union Station',t:'start',nm:'Union Station · START'},
-  {n:'Food Truck Park',t:'P',nm:'Food Truck Park'},
-  {n:'Venture Capital Office',t:'C',deck:'W',nm:'Venture Capital'},
-  {n:'Times Square',t:'P',nm:'Times Square'},
-  {n:'Lobbyist Lunch',t:'X',amt:1,nm:'Lobbyist Lunch'},
+  {n:'Food Truck Park',t:'P'},
+  {n:'Venture Capital Office',t:'C',nm:'Venture Capital'},
+  {n:'Times Square',t:'P'},
+  {n:'Lobbyist Lunch',t:'X'},
   {n:'Silicon Valley Campus',t:'P',nm:'Silicon Valley'},
-  {n:'Free Sample Giveaway',t:'L',fx:'care',nm:'Free Samples'},
-  {n:'Price Hike Alert',t:'C',deck:'I',nm:'Price Hike'},
-  {n:'Railroad Tracks Border',t:'T',nm:'Railroad Tracks'},
-  {n:'Speed Trap',t:'B',fx:'back',nm:'Speed Trap'},
-  {n:'Toll Bridge',t:'cross',nm:'Toll Bridge'},
-  {n:'Public Library',t:'P',nm:'Public Library'},
-  {n:'Planning Commission',t:'C',deck:'E',nm:'Planning Comm.'},
-  {n:'Stimulus Check Day',t:'L',fx:'gain1',nm:'Stimulus Check'},
-  {n:'Insider Perk',t:'X',amt:1,nm:'Insider Perk'},
+  {n:'Warehouse Shift',t:'J'},
+  {n:'Breaking News',t:'C'},
+  {n:'Self-Driving Car Lot',t:'car',nm:'Car Lot'},
+  {n:'Speed Trap',t:'B'},
+  {n:'Toll Bridge',t:'cross'},
+  {n:'Public Library',t:'P'},
+  {n:'Planning Commission',t:'C',nm:'Planning Comm.'},
+  {n:'Co-op Bakery Shift',t:'J',nm:'Co-op Bakery'},
+  {n:'Insider Perk',t:'X'},
   {n:'Community Solar Farm',t:'P',fork:'E',nm:'Solar Farm'},
-  {n:'DMV Line',t:'B',fx:'back',nm:'DMV Line'},
-  {n:'City Limits Border',t:'T',nm:'City Limits'},
-  {n:'Food Co-op',t:'P',nm:'Food Co-op'},
-  {n:'Price Hike Alert',t:'C',deck:'I',nm:'Price Hike'},
+  {n:'DMV Line',t:'B'},
+  {n:'Jury Duty',t:'F'},
+  {n:'Food Co-op',t:'P'},
+  {n:'Community Bulletin Board',t:'C',nm:'Bulletin Board'},
   {n:'Commissioner’s Lake House',t:'pot',nm:'Lake House · take the Fund'},
-  {n:'State University',t:'P',nm:'State University'},
-  {n:'Planning Commission',t:'C',deck:'E',nm:'Planning Comm.'},
-  {n:'Community Service Day',t:'L',fx:'pay1',nm:'Service Day'},
-  {n:'River Bridge Border',t:'T',nm:'River Bridge'},
-  {n:'City Hall',t:'P',nm:'City Hall'},
-  {n:'Neighborhood Watch Report',t:'B',fx:'send',nm:'Block Watch'},
-  {n:'Mystery Package',t:'L',fx:'parcel',nm:'Mystery Package'},
-  {n:'Cushy Committee Seat',t:'X',amt:1,nm:'Committee Seat'},
-  {n:'Community Hospital',t:'P',nm:'Community Hospital'},
-  {n:'Turnpike Gate',t:'cross',nm:'Turnpike Gate'},
+  {n:'State University',t:'P'},
+  {n:'Town Hall Meeting',t:'C'},
+  {n:'Community Service Day',t:'F',nm:'Service Day'},
+  {n:'Farmers Market Stall',t:'J',nm:'Farmers Market'},
+  {n:'City Hall',t:'P'},
+  {n:'Neighborhood Watch Report',t:'R',nm:'Block Watch'},
+  {n:'Transit Depot Job',t:'J',nm:'Transit Depot'},
+  {n:'Cushy Committee Seat',t:'X',nm:'Committee Seat'},
+  {n:'Community Hospital',t:'P',nm:'Hospital'},
+  {n:'Turnpike Gate',t:'cross'},
   {n:'Hollywood Boulevard',t:'P',nm:'Hollywood Blvd'},
-  {n:'Venture Capital Office',t:'C',deck:'W',nm:'Venture Capital'},
-  {n:'Gig Economy Payday',t:'L',fx:'gain2',nm:'Gig Payday'},
-  {n:'Freeway Overpass Border',t:'T',nm:'Freeway Overpass'},
-  {n:'Wall Street',t:'P',fork:'W',nm:'Wall Street'},
-  {n:'Repo Man',t:'B',fx:'send',nm:'Repo Man'},
-  {n:'Golden Parachute Club',t:'X',amt:1,nm:'Golden Parachute'},
-  {n:'Las Vegas Strip',t:'P',nm:'Las Vegas Strip'},
-  {n:'Pickleball Tournament Prize',t:'L',fx:'gain1',nm:'Pickleball Prize'}
+  {n:'Startup Pitch Night',t:'C',nm:'Startup Pitch'},
+  {n:'Gig Economy Payday',t:'J',nm:'Gig Payday'},
+  {n:'Parking Ticket',t:'F'},
+  {n:'Wall Street',t:'P',fork:'W'},
+  {n:'Repo Man',t:'R'},
+  {n:'Golden Parachute Club',t:'X',nm:'Golden Parachute'},
+  {n:'Las Vegas Strip',t:'P'},
+  {n:'Office Park Job',t:'J',nm:'Office Park'}
 ];
-const TYPE_LABEL = {start:'Corner',P:'Property',C:'Card',X:'Insider',L:'Life',T:'Border',B:'Bump',cross:'Crossing',pot:'Corner'};
+const ICONS = new Set([6, 8, 39, 20, 24, 27]);
+const TYPE_LABEL = {start:'Corner',P:'Property',C:'Card',X:'Insider',J:'Job',car:'Life',B:'Bump',R:'Bump',F:'Fine',cross:'Crossing',pot:'Corner'};
 const SHORT = {
   W:[{n:'Pawn Shop Alley',d:'A dealer takes your top coin.'},
-     {n:'Hidden Fees Row',d:'Surprise fees: pay 1 to the bank.'},
-     {n:'Supply Chain Crunch',d:'Pay 1 to each player on the East Side.'},
-     {n:'Slumlord Row',d:'Roll: on 4–6 the player on your left rolls again and takes that coin; on 1–3 the landlord is away.'}],
-  E:[{n:'Empty-Shelf Grocery Line',d:'Roll: 4–6 gain 1, 1–3 lose 1.'},
-     {n:'Volunteer Cleanup Crew',d:'Roll: 5–6 gain 2, 1–4 lose 1.'},
-     {n:'Quota Hike Strike',d:'Roll: 1–2 back to the Solar Farm.'},
-     {n:'State Lottery',d:'Roll: 6 gain 3, 2–5 nothing, 1 lose 2.'}]
+     {n:'Hidden Fees Row',d:'Pay 1 to the bank.'},
+     {n:'Supply Chain Crunch',d:'Pay 1 to each player on the East Side (they roll to grab).'},
+     {n:'Slumlord Row',d:'Roll: on 4–6 the player on your left rolls and takes that coin.'}],
+  E:[{n:'Empty-Shelf Grocery Line',d:'Roll: 4–6 take 1 token, 1–3 lose 1.'},
+     {n:'Volunteer Cleanup Crew',d:'Roll: 5–6 take 2, 1–4 lose 1.'},
+     {n:'Quota Hike Strike',d:'Roll: on a 1, back to 15 and your move ends.'},
+     {n:'State Lottery',d:'Roll: 6 take 3, 2–5 nothing, 1 lose 2.'}]
 };
 const FORK = {W:35, E:15}, REJOIN = {W:5, E:25};
-const CARDS = {
-  W:[
-    {h:'Startup Funded',p:'A venture fund backs your app idea.',fx:{gain:2},t:'Collect 2.'},
-    {h:'Side Hustle Pays Off',p:'Weekend deliveries add up.',fx:{gain:2},t:'Collect 2.'},
-    {h:'Stock Market Rally',p:'Your index fund has a good week.',fx:{gain:2},t:'Collect 2.'},
-    {h:'Grand Opening',p:'Your food truck draws a line around the block.',fx:{gain:2},t:'Collect 2.'},
-    {h:'Surprise Medical Bill',p:'Out-of-network, of course.',fx:{pay:2},t:'Pay 2.'},
-    {h:'Rent Goes Up',p:'Your landlord raises the rent at renewal.',fx:{pay:2},t:'Pay 2.'},
-    {h:'Subscription Creep',p:'You forgot to cancel three free trials.',fx:{pay:2},t:'Pay 2.'},
-    {h:'Market Steady',p:'The free market is calm today.',fx:{},t:'Nothing happens.'},
-    {h:'Viral Video',p:'Lots of likes, no money.',fx:{},t:'Nothing happens.'},
-    {h:'On Hold',p:'Your call is important to us.',fx:{},t:'Nothing happens.'}],
-  E:[
-    {h:'Volunteer of the Month',p:'Your crew beat its quota.',fx:{gain:1},t:'Gain 1 token.'},
-    {h:'Extra Food Voucher',p:'The co-op office found one more.',fx:{gain:1},t:'Gain 1 token.'},
-    {h:'Project Done Early',p:'The community garden opens ahead of schedule.',fx:{gain:1},t:'Gain 1 token.'},
-    {h:'Free Summer Camp',p:'The city sends the kids to the lake.',fx:{gain:1},t:'Gain 1 token.'},
-    {h:'HOA Dues',p:'Membership is voluntary. Dues are not.',fx:{pay:1},t:'Pay 1 token.'},
-    {h:'Suggested Donation',p:'For the new community center.',fx:{pay:1},t:'Pay 1 token.'},
-    {h:'Backordered',p:'You buy it on the side instead.',fx:{pay:1},t:'Pay 1 token.'},
-    {h:'All Equal Today',p:'Everyone waits in the same line.',fx:{},t:'Nothing happens.'},
-    {h:'On Schedule',p:'The five-year city plan is on track.',fx:{},t:'Nothing happens.'},
-    {h:'Town Hall Meeting',p:'Three hours of public comment.',fx:{},t:'Nothing happens.'}],
-  I:[
-    {h:'Price Hike!',p:'The funny money buys less.',fx:{infl:true},t:'West Side payments double until your next turn, and gold costs 20. East Side tokens, coin grabs and gains are not doubled.'},
-    {h:'Money Printer Goes Brrr',p:'More coins, same gold.',fx:{infl:true},t:'West Side payments double until your next turn, and gold costs 20. East Side tokens, coin grabs and gains are not doubled.'},
-    {h:'Egg Prices Spike',p:'A dozen costs twice what it did yesterday.',fx:{infl:true},t:'West Side payments double until your next turn, and gold costs 20. East Side tokens, coin grabs and gains are not doubled.'}]
-};
+const HIKE_TXT = 'Market crash! Prices double on the West Side until your next turn.';
+const CARDS = [
+  ['Egg Prices Soar','hike','An egg carton with a big price tag.'],
+  ['Robotaxi Surge Pricing','hike','A robotaxi with a red up arrow.'],
+  ['Smart Fridge Wants a Fee','hike','A fridge screen asking for coins.'],
+  ['Gas Price Spike','hike','A gas pump with a jumping number.'],
+  ['Concert Ticket Fees','hike','A ticket with three fee stickers.'],
+  ['Rent Goes Up','hike','A For Rent sign with a bigger number.'],
+  ['Coffee Costs More','hike','A coffee cup with a long receipt.'],
+  ['Streaming Price Jump','hike','A TV remote with a price bubble.'],
+  ['Drone Delivery Fee','hike','A drone carrying a bill.'],
+  ['Pickleball Court Fees','hike','A paddle beside a coin meter.'],
+  ['Bake Sale Win','gain','A table of cupcakes.',1],
+  ['Found Coins in the Couch','gain','A hand in couch cushions.',1],
+  ['County Fair Ribbon','gain','A blue ribbon on a pig pen.',1],
+  ['Drone Drops a Gift','gain','A drone dropping a gift box.',2],
+  ['Garage Sale Hit','gain','A driveway full of old toys.',2],
+  ['Tax Refund','gain','An envelope with a smiley face.',2],
+  ['Rent Check','rent','A mailbox with a check.'],
+  ['Lost Forms at City Hall','loss','A clerk with a tall stack of forms.',1],
+  ['Library Late Fee','loss','A book with a clock on it.',1],
+  ['Phone Screen Cracks','loss','A cracked phone.',1],
+  ['Pothole Pops a Tire','loss','A flat tire in a pothole.',2],
+  ['Robot Vacuum Breaks','loss','A robot vacuum with smoke.',2],
+  ['Surprise Vet Bill','loss','A puppy with a bandage.',2],
+  ['Property Tax','tax','A house with a tax stamp.'],
+  ['Free Robotaxi Ride','move','A robotaxi with a green arrow.',2],
+  ['Stuck in the Drone Line','move','Drones waiting in a row.',-2],
+  ['Detour Ahead','move','An orange detour sign.',-2],
+  ['Do-Over Pass','again','A ticket stub that says Do-Over.'],
+  ['Solar Roof Boom','boom','A skyline with solar roofs and an up arrow.'],
+  ['Robot Tech Boom','boom','A smiling robot on a rising chart.']
+].map(([h, k, pic, v]) => ({h, k, pic, v, t:
+  k === 'hike' ? HIKE_TXT : k === 'gain' ? `Take ${v}.` : k === 'loss' ? `Pay ${v}.` :
+  k === 'rent' ? 'Take 1 for each West property you own (up to 2).' : k === 'tax' ? 'Pay 1 for each West property you own (up to 2).' :
+  k === 'move' ? (v > 0 ? 'Move ahead 2.' : 'Move back 2.') : k === 'again' ? 'Keep me! Later, after you roll, roll 2 dice again and keep the bigger total.' : 'The Market goes up 1.'}));
+const KIND = {hike:'Price Hike', gain:'Gain', rent:'Gain', loss:'Loss', tax:'Loss', move:'Move', again:'Roll Again', boom:'Market boom'};
 const COLORS = ['#c8891a','#2f7a4b','#6b4c9a','#1b2023'];
-const DECK_NAME = {W:'West card', E:'East card', I:'Price Hike card'};
+const DEF_NAMES = ['Sam','Ava','Jake','Mia'];
+const START_STACK = [1,1,2, 1,1,2, 1,1,2, 2,2,4];   // 12 coins, value 20
 
 /* =================== STATE =================== */
-let S = null;            // game state (plain JSON)
-let gid = 0;             // bumps on new game; stale async flows stop
-let pickMode = false, resolver = null;
-let BOT_THINK_MS = 750, BOT_PICK_MS = 450;   // bot pauses, so a person can follow its turn
+let S = null, gid = 0;
+let BOT_THINK_MS = 700, BOT_PICK_MS = 380, STEP_MS = 170;
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = n => 1 + Math.floor(Math.random() * n);
@@ -342,78 +358,63 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sum = a => a.reduce((x, y) => x + y, 0);
 class Abort extends Error {}
+function check(g){ if (g !== gid) throw new Abort(); }
 
-function newState(names, laps, duo){
+function newState(seats, laps){
   return {
-    players: names.map((n, i) => {
-      const p = {id:i, name:n, color:COLORS[i], stack:[5,2,2,1,1,1,1,1], gold:0, laps:0, pos:{path:'L', i:0}, out:false};
-      // You vs. bot: two pieces per player, on opposite starts, sharing one stack. p.pos is the piece in play.
-      if (duo) { p.pieces = [p.pos, {path:'L', i:20}]; p.cur = 0; p.bot = i === 1; }
-      return p;
-    }),
-    duo:!!duo,
-    owners:{}, flags:{}, pot:[], bankGold:8, target:laps, turn:0, ending:false, over:false,
-    inflation:null, decks:{W:shuffle([...CARDS.W.keys()]), E:shuffle([...CARDS.E.keys()]), I:shuffle([...CARDS.I.keys()])},
-    log:[], card:null
+    players: seats.map((s, i) => ({id:i, name:s.name, bot:s.bot, color:COLORS[i], stack:[...START_STACK], vault:[], bin:[],
+      pos:{path:'L', i:0}, robot:20, dist:0, rdist:-20, lastEq:0, flipSide:'W', laps:0, own:false, held:[], hike:null, again:null, bumper:false})),
+    owners:{}, pot:[], market:1, target:laps, turn:0, ending:false, over:false,
+    deck:shuffle([...CARDS.keys()]), discard:[], log:[]
   };
 }
 
 /* =================== HELPERS =================== */
-function halfOfPos(pos){
-  if (pos.path === 'W') return 'W';
-  if (pos.path === 'E') return 'E';
-  const i = pos.i;
-  return (i >= 10 && i <= 29) ? 'E' : 'W';      // 10 enters the East, 30 enters the West
-}
-const half = p => halfOfPos(p.pos);
-const active = () => S.players.filter(p => !p.out);
+const sideOf = pos => pos.path !== 'L' ? pos.path : (pos.i >= 10 && pos.i <= 29 ? 'E' : 'W');
+const side = p => sideOf(p.pos);
 const cur = () => S.players[S.turn];
-const mult = () => S.inflation ? 2 : 1;
-const ord = n => ['top','2nd','3rd','4th','5th','6th'][n] || (n + 1) + 'th';
-function fewest(v){ const out = []; for (const c of [5,2,1]) while (v >= c) { out.push(c); v -= c; } return out; }
-function log(t, big){ S.log.unshift({t, big:!!big}); S.log.length = Math.min(S.log.length, 80); renderLog(); }
-function flagsOf(p){ return Object.values(S.flags).filter(id => id === p.id).length; }
+const alive = () => S.players.filter(p => !p.bumper);
+const mult = () => S.players.some(q => q.hike !== null) ? 2 : 1;
+const westOwned = p => Object.entries(S.owners).filter(([i, id]) => id === p.id).length;
+const money = p => sum(p.stack) + sum(p.vault) + sum(p.bin);
+const name = i => SQ[i].nm || SQ[i].n;
+function where(p){ return p.pos.path === 'L' ? `${p.pos.i} ${name(p.pos.i)}` : SHORT[p.pos.path][Math.max(0, p.pos.i)].n + ' (shortcut)'; }
+function fewest(v){ const out = []; for (const c of [4,2,1]) while (v >= c) { out.push(c); v -= c; } return out; }
+function log(t, big){ S.log.unshift({t, big:!!big}); S.log.length = Math.min(S.log.length, 120); renderLog(); }
 function addCoins(p, coins){
   p.stack = coins.concat(p.stack);
-  if (p.stack.length > 20) { const extra = p.stack.length - 20; p.stack.length = 20; log(`${p.name}'s holder is full: ${extra} coin${extra>1?'s':''} go back to the bank.`); }
+  if (p.stack.length > 20) { const x = p.stack.length - 20; p.stack.length = 20; log(`${p.name}'s holder is full: ${x} coin${x>1?'s':''} go back to the bank.`); }
 }
-function check(g){ if (g !== gid) throw new Abort(); }
-const startOf = p => p.pieces && p.cur === 1 ? 20 : 0;          // each piece laps at its own start
-const sync = p => { if (p.pieces) p.pieces[p.cur] = p.pos; };      // write the piece in play back
-const piecesOf = p => p.pieces ? p.pieces.map((q, k) => k === p.cur ? p.pos : q) : [p.pos];
-function where(pos){ return pos.path === 'L' ? SQ[pos.i].n : SHORT[pos.path][Math.max(0, pos.i)].n + ' (shortcut)'; }
-
-/* =================== BOT =================== */
-function scoreSquare(p, i){
-  const sq = SQ[i];
-  if (sq.t === 'P') return S.owners[i] === undefined ? 2 : S.owners[i] === p.id ? 0 : -1.5;
-  if (sq.t === 'C') return sq.deck === 'W' ? .3 : sq.deck === 'E' ? .1 : -.5;
-  if (sq.t === 'X') return -2;
-  if (sq.t === 'pot') return S.pot.length;
-  if (sq.t === 'T') return S.flags[i] === undefined ? 2 : S.flags[i] === p.id ? 0 : -.3;
-  if (sq.t === 'B') return sq.fx === 'send' ? 1 : -1;
-  if (sq.t === 'L') return ({gain1:1, gain2:2, pay1:-1, care:1, parcel:1})[sq.fx] || 0;
-  return 0;
+function gain(p, amt, why){
+  if (p.bumper || amt <= 0) return;
+  addCoins(p, side(p) === 'E' ? Array(amt).fill(1) : fewest(amt));
+  log(`${p.name} takes ${amt}${side(p) === 'E' ? ' token' + (amt > 1 ? 's' : '') : ''}${why ? ' (' + why + ')' : ''}.`);
 }
-// Pick the piece whose move lands best: free property or flags, the Pot, passing its own start; avoid rent and cronies.
-function botPiece(p, dice){
-  let best = 0, top = -Infinity;
-  p.pieces.forEach((pos, k) => {
-    const start = k === 1 ? 20 : 0;
-    let score;
-    if (pos.path !== 'L') {
-      const out = dice[0] - (3 - pos.i) > 0;
-      const laps = (pos.path === 'W' && start === 0) || (pos.path === 'E' && start === 20);
-      score = out ? scoreSquare(p, REJOIN[pos.path]) + (laps ? 3 : 0) : (pos.path === 'W' ? -2 : 0);
-    } else {
-      const n = sum(dice), to = (pos.i + n) % 40, dist = (start - pos.i + 40) % 40 || 40;
-      score = scoreSquare(p, to) + (dist <= n ? 3 : 0);
-    }
-    score += Math.random() * .2;
-    if (score > top) { top = score; best = k; }
-  });
-  return best;
+function outCount(p){ return S.players.reduce((n, q) => n + q.held.filter(o => o === p.id).length, 0); }
+// The robot no longer snaps across. It keeps its own spot and moves only when you roll.
+// Bumps, cards, the car and shortcuts move just the human, so the pair drifts closer or apart.
+const eqOf = pos => pos.path === 'L' ? pos.i : FORK[pos.path] + 2 * (pos.i + 1);
+const cyc = d => { d = ((d % 40) + 40) % 40; return d > 20 ? d - 40 : d; };
+const gapOf = p => p.dist - p.rdist;   // squares the robot is behind its human (0 = same square)
+function snapRobot(p){
+  if (p.bumper) return;
+  // Crossing the Divide: flip the whole stack over, so the bottom coin ends up on top.
+  if (side(p) !== p.flipSide) {
+    p.flipSide = side(p);
+    if (p.stack.length > 1) { p.stack.reverse(); log(`${p.name} crosses to the ${p.flipSide === 'E' ? 'East' : 'West'} Side and flips the whole stack: the ${p.stack[0]} on the bottom is now on top.`); }
+  }
+  const e = eqOf(p.pos); p.dist += cyc(e - p.lastEq); p.lastEq = e;
+  if (gapOf(p) < 0) {
+    log(`${p.name}'s robot crosses in front of ${p.name}! Robot penalty.`, true);
+    loseTop(p, 'bank', 'for letting the robot run ahead');
+  }
+  while (gapOf(p) < 0) p.rdist -= 40;
+  while (gapOf(p) >= 40) p.rdist += 40;
 }
+function progress(p){ if (p.pos.path === 'W') return 36 + p.pos.i; if (p.pos.path === 'E') return 16 + p.pos.i * 2; return p.pos.i; }
+function nextOf(id){ return S.players[(id + 1) % S.players.length]; }
+function eligible(p){ return S.players.filter(o => o !== p && !o.bumper && o.pos.path === 'L'); }
+function leader(list){ return [...list].sort((a, b) => b.laps - a.laps || progress(b) - progress(a))[0]; }
 
 /* =================== UI: prompt & dice =================== */
 function choose(text, options, opts = {}){
@@ -425,9 +426,9 @@ function choose(text, options, opts = {}){
     const box = $('#opts'); box.innerHTML = '';
     options.forEach((o, k) => {
       const b = document.createElement('button');
-      b.className = 'btn' + (o.alt ? ' alt' : ''); b.type = 'button'; b.id = 'opt' + k; b.textContent = o.label;
+      b.className = 'btn' + (o.alt ? ' alt' : ''); b.type = 'button'; b.textContent = o.label;
       if (p.bot) b.disabled = true;
-      b.onclick = () => { if (g !== gid) return rej(new Abort()); pickMode = false; resolver = null; renderPlayers(); res(o.v); };
+      b.onclick = () => g !== gid ? rej(new Abort()) : res(o.v);
       box.appendChild(b);
     });
     if (p.bot) {
@@ -440,7 +441,6 @@ function choose(text, options, opts = {}){
       }, BOT_THINK_MS);
       return;
     }
-    if (opts.pick) { pickMode = true; resolver = () => {}; renderPlayers(); }
     box.querySelector('button')?.focus({preventScroll:true});
   });
 }
@@ -450,13 +450,12 @@ function dieHTML(v){
   return `<div class="die">${[...Array(9)].map((_, k) => `<i class="${on.includes(k)?'on':''}"></i>`).join('')}</div>`;
 }
 async function roll(n, caption){
-  const g = gid;
-  const vals = [...Array(n)].map(() => rnd(6));
+  const g = gid, vals = [...Array(n)].map(() => rnd(6));
   $('#diceCap').textContent = caption || '';
   const d = $('#dice');
-  for (let f = 0; f < 5; f++) { d.innerHTML = [...Array(n)].map(() => dieHTML(rnd(6))).join(''); d.querySelectorAll('.die').forEach(x => x.classList.add('rolling')); await sleep(90); check(g); }
+  for (let f = 0; f < 5; f++) { d.innerHTML = [...Array(n)].map(() => dieHTML(rnd(6))).join(''); d.querySelectorAll('.die').forEach(x => x.classList.add('rolling')); await sleep(85); check(g); }
   d.innerHTML = vals.map(dieHTML).join('');
-  await sleep(350); check(g);
+  await sleep(320); check(g);
   return vals;
 }
 
@@ -475,345 +474,385 @@ function buildBoard(){
     b.appendChild(el);
   };
   SQ.forEach((s, i) => {
-    const [r, c] = rc(i), h = halfOfPos({path:'L', i});
+    const [r, c] = rc(i), h = sideOf({path:'L', i});
     const corner = [0,10,20,30].includes(i);
-    let cls = h + (corner ? ' corner' : '') + (s.t === 'cross' ? ' cross' : '') + (s.fork ? ' fork' : '');
-    let tp = i + ' · ' + TYPE_LABEL[s.t];
-    if (s.t === 'C') tp = i + ' · ' + (s.deck === 'I' ? 'Price Hike' : s.deck === 'W' ? 'West card' : 'East card');
+    const cls = h + (corner ? ' corner' : '') + (s.t === 'cross' ? ' cross' : '') + (s.fork ? ' fork' : '');
+    let tp = i + ' · ' + (s.t === 'P' ? (h === 'W' ? 'Private' : 'State') : TYPE_LABEL[s.t]);
     if (s.fork) tp += ' · fork';
-    add('L' + i, r, c, cls, tp, s.nm, s.n);
+    if (ICONS.has(i)) tp += ' 🤖';
+    add('L' + i, r, c, cls, tp, s.nm || s.n, s.n + ': ' + squareHelp(i));
   });
-  for (const side of ['W','E']) SHORT[side].forEach((s, k) => {
-    const [r, c] = SC_RC[side](k);
-    add(side + k, r, c, 'short ' + side, side + (k + 1) + ' · Shortcut', s.n, s.n + ': ' + s.d);
+  for (const sd of ['W','E']) SHORT[sd].forEach((s, k) => {
+    const [r, c] = SC_RC[sd](k);
+    add(sd + k, r, c, 'short ' + sd, sd + (k + 1) + ' · Shortcut', s.n, s.n + ': ' + s.d);
   });
+}
+function squareHelp(i){
+  const s = SQ[i], h = sideOf({path:'L', i});
+  return ({start:'Lap +1, collect a 1, a 1 and a 2, love token, Market up 1, Vault and Market moves.',
+    P: h === 'W' ? 'Unowned: claimed automatically for 2. Others pay the owner 1 rent.' : 'State-owned: pay 1 token to the Slush Fund.',
+    C:'Draw an event card.', X:'Pay 1 into the Slush Fund.',
+    J: h === 'W' ? (i === 33 ? 'Take your pay, or your pay +1 and move back 2.' : 'Take 1, +1 per West property you own (up to 3).') : 'Take 1 token.',
+    car:'Ride ahead to the Toll Bridge (10).', B:'Move back 3.', R:'Send a player back 3, or rob the top coin of their Vault.',
+    F:'Pay 1 into the Slush Fund (fine).', cross:'Nothing happens; you change sides.', pot:'Take the whole Slush Fund. Robots start here.'})[s.t];
 }
 function cellId(pos){ return pos.path === 'L' ? 'L' + pos.i : pos.i < 0 ? 'L' + FORK[pos.path] : pos.path + pos.i; }
 
 function renderBoard(){
   document.querySelectorAll('.cell').forEach(c => { c.querySelector('.pcs').innerHTML = ''; c.querySelector('.dyn').innerHTML = ''; c.classList.remove('hi'); });
   for (const [i, id] of Object.entries(S.owners)) { const p = S.players[id]; $('#L' + i).querySelector('.dyn').innerHTML = `<span class="owner" style="background:${p.color}" title="Owned by ${esc(p.name)}">${esc(p.name[0])}</span>`; }
-  for (const [i, id] of Object.entries(S.flags)) { const p = S.players[id]; $('#L' + i).querySelector('.dyn').innerHTML = `<span class="flag" style="color:${p.color}" title="${esc(p.name)}'s flag">⚑</span>`; }
   for (const p of S.players) {
-    if (p.out) continue;
-    piecesOf(p).forEach((pos, k) => {
-      const cell = document.getElementById(cellId(pos));
-      const now = p.id === S.turn && (!p.pieces || k === p.cur);
-      const label = esc(p.name[0]) + (p.pieces ? k + 1 : '');
-      cell.querySelector('.pcs').insertAdjacentHTML('beforeend', `<span class="piece ${now ? 'now' : ''} ${p.pieces ? 'duo' : ''}" style="background:${p.color}" title="${esc(p.name)}${p.pieces ? ' · piece ' + (k + 1) : ''}">${label}</span>`);
-      if (now) cell.classList.add('hi');
-    });
+    if (!p.bumper) $('#L' + p.robot).querySelector('.pcs').insertAdjacentHTML('beforeend', `<span class="robo" style="background:${p.color}" title="${esc(p.name)}'s robot">🤖</span>`);
   }
-  $('#potInfo').textContent = S.pot.length ? `${S.pot.length} coin${S.pot.length>1?'s':''} · value ${sum(S.pot)}` : 'empty';
-  for (const d of ['W','E','I']) $('#cnt' + d).textContent = S.decks[d].length + ' left';
-  const inf = $('#infl');
-  if (S.inflation) { inf.className = 'infl'; inf.textContent = `Price Hike: West Side payments doubled until ${S.players[S.inflation.by].name}'s next turn`; }
-  else { inf.className = 'infl off'; inf.textContent = 'No Price Hike in effect'; }
+  for (const p of S.players) {
+    const cell = document.getElementById(cellId(p.pos)), now = p.id === S.turn && !S.over;
+    cell.querySelector('.pcs').insertAdjacentHTML('beforeend', `<span class="piece ${now ? 'now' : ''} ${p.bumper ? 'bump' : ''}" style="background:${p.color}" title="${esc(p.name)}">${esc(p.name[0])}</span>`);
+    if (now) cell.classList.add('hi');
+  }
+  $('#potInfo').textContent = S.pot.length ? `${S.pot.length} coin${S.pot.length>1?'s':''}` : 'empty';
+  $('#cnt').textContent = S.deck.length + ' left';
+  $('#floors').innerHTML = [0,1,2,3,4,5].map(f => `<div class="fl ${f <= S.market && f > 0 ? 'on' : ''} ${f === S.market ? 'at' : ''}" style="height:${1.6 + f * .55}cqw">${f}</div>`).join('');
+  const inv = S.players.filter(p => p.bin.length).map(p => `${p.name[0]}:${p.bin.length}`).join(' ');
+  $('#mktInfo').textContent = `floor ${S.market}${inv ? ' · in: ' + inv : ''}`;
+  const hk = S.players.filter(q => q.hike !== null);
+  const el = $('#hike');
+  if (hk.length) { el.className = 'hike'; el.textContent = `Price Hike: West payments doubled (${hk.map(q => q.name).join(', ')})`; }
+  else { el.className = 'hike off'; el.textContent = 'No Price Hike'; }
+  // Lap Clock: one chip moves each time the FIRST player crosses START for a new lap.
+  const lead = Math.min(S.target, Math.max(...S.players.map(q => q.laps)));
+  // 11 squares (0–10) in a ring around the card, like a clock face; the chip is the hand.
+  const N = 11, R = 12, C = 14, T = 3.8;
+  $('#ticks').innerHTML = [...Array(N)].map((_, k) => {
+    const a = k / N * 2 * Math.PI, x = C + R * Math.sin(a) - T / 2, y = C - R * Math.cos(a) - T / 2;
+    const cls = k > S.target ? 'off' : k === S.target ? 'end' : k < lead ? 'past' : k >= S.target - 2 ? 'late' : '';
+    return `<div class="tk ${cls}" style="left:${x.toFixed(2)}cqw;top:${y.toFixed(2)}cqw" title="${k === S.target ? 'Game ends' : 'Lap ' + k}">${k === lead ? '<span class="chip"></span>' : k > S.target ? '' : k}</div>`;
+  }).join('');
+  const left = S.target - lead;
+  $('#clockInfo').textContent = 'Lap clock: ' + (left <= 0 ? 'final round!' : left === 1 ? '1 lap to go' : `${left} to go`);
 }
 
 const FACE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.7"/><path d="M3.2 17.5c.9-3.9 3.6-6 6.8-6s5.9 2.1 6.8 6z"/></svg>';
-const lastHalf = {};
+const lastSide = {};
+function coinHTML(v, east, sm){ return east ? `<span class="coin v${v} ${sm?'sm':''}" title="Face side: counts as 1 (printed ${v})">${FACE}<small>${v}</small></span>` : `<span class="coin v${v} ${sm?'sm':''}" title="Worth ${v}">${v}</span>`; }
 function renderPlayers(){
-  const box = $('#players');
-  box.innerHTML = S.players.map(p => {
-    const h = half(p), flip = lastHalf[p.id] && lastHalf[p.id] !== h;
-    const coins = p.stack.map((v, k) => h === 'W'
-      ? `<button type="button" class="coin v${v}" data-p="${p.id}" data-k="${k}" title="Coin worth ${v}" ${pickMode && p.id === S.turn ? '' : 'tabindex="-1"'}>${v}</button>`
-      : `<button type="button" class="coin v${v}" data-p="${p.id}" data-k="${k}" title="Face side: counts as 1 token (printed ${v})" ${pickMode && p.id === S.turn ? '' : 'tabindex="-1"'}>${FACE}<small>${v}</small></button>`).join('');
-    return `<div class="pl ${p.id === S.turn && !S.over ? 'now' : ''} ${p.out ? 'out' : ''}">
+  $('#players').innerHTML = S.players.map(p => {
+    const h = side(p), flip = lastSide[p.id] && lastSide[p.id] !== h, east = h === 'E';
+    const hearts = p.held.map(o => `<span class="heart" style="color:${S.players[o].color}" title="Love token from ${esc(S.players[o].name)}">♥</span>`).join('');
+    return `<div class="pl ${p.id === S.turn && !S.over ? 'now' : ''} ${p.bumper ? 'out' : ''}">
       <div class="plh"><span class="dot" style="background:${p.color}"></span><strong>${esc(p.name)}</strong>${p.bot ? ' <span class="botTag">bot</span>' : ''}
-        ${p.out ? '<span class="half" style="background:#596267">Out</span>' : `<span class="half ${h}">${h === 'W' ? 'West · pays by value' : 'East · pays by count'}</span>`}</div>
-      <div class="stats"><span>Laps <b>${p.laps}/${S.target}</b></span><span>Coins <b>${p.stack.length}</b> · value <b>${sum(p.stack)}</b></span>
-        <span>Gold <b>${p.gold}</b> ${p.gold ? `<span class="bars">${'<i class="bar"></i>'.repeat(p.gold)}</span>` : ''}</span>
-        <span>Property <b>${Object.values(S.owners).filter(x => x === p.id).length}</b></span><span>Flags <b>${flagsOf(p)}</b></span>${p.pieces && !p.out ? `<span>Pieces <b>1</b> ${esc(where(piecesOf(p)[0]))} · <b>2</b> ${esc(where(piecesOf(p)[1]))}</span>` : ''}</div>
-      <div class="stack ${pickMode && p.id === S.turn ? 'pick' : ''} ${flip ? 'flip' : ''}"><span class="lbl">TOP ›</span>${coins || '<span class="lbl">empty</span>'}</div>
+        ${p.bumper ? '<span class="half" style="background:#596267">Bumper</span>' : `<span class="half ${h}">${h === 'W' ? 'West · coin value' : 'East · each coin 1'}</span>`}
+        ${p.hike !== null ? '<span class="tag hk">Price Hike</span>' : ''}${p.again !== null ? '<span class="tag ag">Roll Again</span>' : ''}</div>
+      <div class="stats"><span>Wealth <b>${money(p)}</b></span><span>Laps <b>${p.laps}/${S.target}</b></span><span>Holder <b>${p.stack.length}</b> · value <b>${sum(p.stack)}</b></span>
+        <span>Property <b>${westOwned(p)}</b>${westOwned(p) >= 3 ? ' 🚗' : ''}</span><span>At <b>${esc(where(p))}</b></span>${p.bumper ? '' : `<span>Robot <b>${p.robot}</b> · ${gapOf(p) === 0 ? 'same square' : gapOf(p) + ' behind'}</span>`}</div>
+      <div class="row ${flip ? 'flip' : ''}"><span class="lbl">TOP ›</span>${p.stack.map(v => coinHTML(v, east)).join('') || '<span class="lbl">empty</span>'}</div>
+      <div class="row"><span class="lbl">VAULT</span>${p.vault.map(v => coinHTML(v, false, true)).join('') || '<span class="lbl">–</span>'}
+        <span class="lbl" style="margin-left:8px">MARKET</span>${p.bin.map(v => coinHTML(v, false, true)).join('') || '<span class="lbl">–</span>'}</div>
+      <div class="row"><span class="lbl">LOVE</span>${p.own ? `<span class="heart" style="color:${p.color}" title="Your own token, to give">♡</span><span class="lbl">to give</span>` : ''}${hearts ? hearts + '<span class="lbl">given to you</span>' : (p.own ? '' : '<span class="lbl">–</span>')}</div>
     </div>`;
   }).join('');
-  S.players.forEach(p => lastHalf[p.id] = half(p));
+  S.players.forEach(p => lastSide[p.id] = side(p));
 }
 function renderLog(){ $('#log').innerHTML = S.log.map(e => `<li class="${e.big ? 'big' : ''}">${esc(e.t)}</li>`).join(''); }
 function render(){ renderBoard(); renderPlayers(); renderLog(); }
 
-document.addEventListener('click', e => {
-  const c = e.target.closest('.coin'); if (!c || !pickMode) return;
-  const p = S.players[+c.dataset.p]; if (p.id !== S.turn) return;
-  const k = +c.dataset.k; const [v] = p.stack.splice(k, 1); p.stack.unshift(v); renderPlayers();
-});
-
-/* =================== CARDS =================== */
-async function showCard(deck, card){
-  const g = gid, c3 = $('#card3d'), back = $('#cardBack'), face = $('#cardFace');
-  c3.classList.add('still'); c3.classList.remove('up');
-  back.className = 'side back ' + deck; back.textContent = deck === 'I' ? 'PRICE HIKE' : deck === 'W' ? 'WEST' : 'EAST';
-  face.innerHTML = `<span class="kd ${deck}">${DECK_NAME[deck]}${deck !== 'I' ? ' · demo' : ''}</span><h4>${esc(card.h)}</h4><p>${esc(card.p)}</p><span class="fx">${esc(card.t)}</span>`;
-  void c3.offsetWidth; await sleep(250); check(g);
-  c3.classList.remove('still'); c3.classList.add('up');
-  await sleep(900); check(g);
+/* =================== MONEY =================== */
+function rescue(p){
+  if (p.vault.length) { log(`Rescue: ${p.name}'s Vault coins go back on top.`); p.stack = p.vault.concat(p.stack); p.vault = []; }
+  if (p.bin.length) { log(`Rescue: ${p.name}'s Market coins go back on top (no bonus).`); p.stack = p.bin.concat(p.stack); p.bin = []; }
 }
-async function drawCard(p, deck){
-  if (!S.decks[deck].length) { S.decks[deck] = shuffle([...CARDS[deck].keys()]); log(`The ${DECK_NAME[deck]} deck is reshuffled.`); }
-  const card = CARDS[deck][S.decks[deck].shift()];
-  S.card = {deck, h:card.h}; renderBoard();
-  await showCard(deck, card);
-  log(`${p.name} draws a ${DECK_NAME[deck]}: ${card.h}. ${card.t}`);
-  if (card.fx.gain) gain(p, card.fx.gain);
-  if (card.fx.pay) await pay(p, card.fx.pay, 'bank', card.h);
-  if (card.fx.infl) { S.inflation = {by:p.id}; log(`Price Hike! West Side payments are doubled until ${p.name}'s next turn.`, true); }
+function checkOut(p){
+  if (p.bumper || p.stack.length) return;
+  rescue(p);
+  if (p.stack.length) return;
+  p.bumper = true;
+  for (const k of Object.keys(S.owners)) if (S.owners[k] === p.id) delete S.owners[k];
+  p.held = []; p.own = false;
+  if (p.again !== null) { S.discard.push(p.again); p.again = null; }
+  log(`${p.name} is out of coins and becomes a bumper: property freed, robot leaves, love tokens go back. A bumper can't win.`, true);
   render();
 }
-
-/* =================== MONEY =================== */
-function gain(p, amt, why){
-  if (p.out || amt <= 0) return;
-  const coins = half(p) === 'E' ? Array(amt).fill(1) : fewest(amt);
-  addCoins(p, coins);
-  if (why) log(`${p.name} ${half(p) === 'E' ? 'gains ' + amt + ' token' + (amt>1?'s':'') : 'collects ' + amt}${why ? ' (' + why + ')' : ''}.`);
+function loseTop(p, to, why){
+  if (p.bumper) return;
+  if (p.stack.length <= 1) rescue(p);
+  if (!p.stack.length) return checkOut(p);
+  const [c] = p.stack.splice(0, 1);
+  if (to === 'slush') S.pot.push(c);
+  log(`${p.name} loses the top coin (worth ${c}) ${why || ''}.`.replace(' .', '.'));
+  render(); checkOut(p);
 }
-function cashIn(p){
-  p.gold--; S.bankGold++;
-  const bundle = [5,2,2,1];
-  addCoins(p, bundle);
-  log(`${p.name} cashes in a gold bar for a 5, two 2s and a 1.`, true);
-}
-function wouldEmpty(p, amt, mode){ return mode === 'W' ? sum(p.stack) <= amt : amt >= p.stack.length; }
-// to: a player object, 'pot' or 'bank'
-async function pay(p, base, to, why){
-  if (p.out || base <= 0) return;
-  const g = gid;
-  const toP = typeof to === 'object' ? to : null;
-  const mode = toP && half(toP) !== half(p) ? 'X' : half(p);
-  const amt = base * (mode === 'W' ? mult() : 1);   // Price Hikes double West Side amounts only
-  while (p.gold > 0 && wouldEmpty(p, amt, mode)) cashIn(p);
-  const whoTo = toP ? toP.name : to === 'pot' ? 'the Slush Fund' : 'the bank';
+// to: a player object, 'slush' or 'bank'. dbl: West amounts doubled by a Price Hike.
+async function pay(p, base, to, why, dbl = true){
+  if (p.bumper || base <= 0) return;
+  const g = gid, toP = typeof to === 'object' ? (to.bumper ? null : to) : null;
+  const mode = toP && side(toP) !== side(p) ? 'X' : side(p);
+  const amt = base * (mode === 'W' && dbl ? mult() : 1);
+  if (mode === 'W' ? sum(p.stack) <= amt : p.stack.length <= amt) rescue(p);
+  const whoTo = toP ? toP.name : to === 'slush' ? 'the Slush Fund' : 'the bank';
   const tag = why ? ` for ${why}` : '';
   if (mode === 'X') {
-    log(`${p.name} owes ${amt} to ${toP.name} across the sector line: ${toP.name} rolls for each coin.`);
+    log(`${p.name} owes ${amt} to ${toP.name} across the Divide: ${toP.name} rolls a die for each coin.`);
     for (let k = 0; k < amt && p.stack.length; k++) {
       renderPlayers();
-      const [d] = await roll(1, `${toP.name} rolls to take a coin`); check(g);
-      const idx = Math.min(d - 1, p.stack.length - 1);
+      const [d] = await roll(1, `${toP.name} grabs a coin`); check(g);
+      const idx = Math.min(d - 1, p.stack.length - 1), bottom = idx === p.stack.length - 1 && d - 1 > idx;
       const [c] = p.stack.splice(idx, 1); addCoins(toP, [c]);
-      log(`${toP.name} rolls ${d} and takes ${p.name}'s ${idx === p.stack.length ? 'bottom' : ord(idx)} coin, worth ${c}.`);
+      log(`${toP.name} rolls ${d} and takes ${p.name}'s ${bottom ? 'bottom' : ['top','2nd','3rd','4th','5th','6th'][idx]} coin, worth ${c}.`);
     }
   } else if (mode === 'E') {
-    const n = Math.min(amt, p.stack.length);
-    const coins = p.stack.splice(0, n);
-    if (toP) addCoins(toP, coins); else if (to === 'pot') S.pot.push(...coins);
-    log(`${p.name} pays ${n} token${n>1?'s':''} to ${whoTo}${tag} (coins worth ${sum(coins)}).`);
+    const coins = p.stack.splice(0, Math.min(amt, p.stack.length));
+    if (toP) addCoins(toP, coins); else if (to === 'slush') S.pot.push(...coins);
+    log(`${p.name} hands ${coins.length} coin${coins.length>1?'s':''} (worth ${sum(coins)}) to ${whoTo}${tag}.`);
   } else {
     let s = 0, n = 0; while (n < p.stack.length && s < amt) { s += p.stack[n]; n++; }
     p.stack.splice(0, n);
-    const paid = Math.min(s, amt);
-    if (s > amt) addCoins(p, fewest(s - amt));
-    if (toP) addCoins(toP, fewest(paid)); else if (to === 'pot') S.pot.push(...fewest(paid));
-    log(`${p.name} pays ${paid} to ${whoTo}${tag}${s > amt ? `, gets ${s - amt} change` : ''}.`);
+    const paid = Math.min(s, amt), change = s - paid;
+    if (change > 0) addCoins(p, fewest(change));
+    if (toP) addCoins(toP, side(toP) === 'E' ? Array(paid).fill(1) : fewest(paid));
+    else if (to === 'slush') S.pot.push(...Array(paid).fill(1));
+    log(`${p.name} pays ${paid} to ${whoTo}${tag}${change ? `, gets ${change} change` : ''}${paid < amt ? ' (all they had; the rest is forgiven)' : ''}${amt !== base ? ' (doubled by the Price Hike)' : ''}.`);
   }
-  if (S.inflation && base !== amt) log(`(The Price Hike doubled that payment.)`);
   render();
-  if (!p.stack.length) knockOut(p);
+  checkOut(p);
 }
-function knockOut(p){
-  p.out = true;
-  for (const k of Object.keys(S.owners)) if (S.owners[k] === p.id) delete S.owners[k];
-  for (const k of Object.keys(S.flags)) if (S.flags[k] === p.id) delete S.flags[k];
-  S.bankGold += p.gold; p.gold = 0;
-  log(`${p.name} has no coins left and is out. Their property and flags are free again.`, true);
+
+/* =================== CARDS =================== */
+async function showCard(card){
+  const g = gid, c3 = $('#card3d'), back = $('#cardBack'), face = $('#cardFace');
+  c3.classList.add('still'); c3.classList.remove('up');
+  back.className = 'side back'; back.textContent = 'EVENT';
+  face.innerHTML = `<span class="kd ${card.k === 'rent' ? 'gain' : card.k === 'tax' ? 'loss' : card.k}">${KIND[card.k]}</span><h4>${esc(card.h)}</h4><p>${esc(card.pic)}</p><span class="fx">${esc(card.t)}</span>`;
+  void c3.offsetWidth; await sleep(220); check(g);
+  c3.classList.remove('still'); c3.classList.add('up');
+  await sleep(850); check(g);
+}
+function crash(){
+  S.market = 0;
+  log('The Market crashes to the street (floor 0).', true);
+  for (const q of S.players) if (q.bin.length) { const [c] = q.bin.splice(0, 1); log(`${q.name} loses the top Market coin (worth ${c}) to the bank.`); }
+}
+async function drawCard(p){
+  const g = gid;
+  if (!S.deck.length) { S.deck = shuffle(S.discard); S.discard = []; log('The event deck is reshuffled.'); }
+  const idx = S.deck.shift(), card = CARDS[idx];
+  renderBoard();
+  await showCard(card); check(g);
+  log(`${p.name} draws ${card.h}: ${card.t}`);
+  let keep = false;
+  const payTo = side(p) === 'W' ? 'bank' : 'slush';
+  switch (card.k) {
+    case 'hike':
+      if (p.hike !== null) S.discard.push(p.hike);
+      p.hike = idx; keep = true;
+      log(`Price Hike! West Side payments double until ${p.name}'s next turn.`, true);
+      crash(); break;
+    case 'gain': gain(p, card.v, card.h); break;
+    case 'rent': { const n = Math.min(2, westOwned(p)); if (n) gain(p, n, 'rent check'); else log(`${p.name} owns no West property: nothing.`); break; }
+    case 'loss': await pay(p, card.v, payTo, card.h); break;
+    case 'tax': { const n = Math.min(2, westOwned(p)); if (n) await pay(p, n, payTo, 'property tax'); else log(`${p.name} owns no West property: nothing to pay.`); break; }
+    case 'move':
+      if (card.v > 0) { p.pos.i += 2; log(`${p.name} moves ahead 2 to ${name(p.pos.i)} (nothing happens there).`); }
+      else { moveBack(p, 2); }
+      snapRobot(p); break;
+    case 'again': p.again = idx; keep = true; log(`${p.name} keeps the Do-Over Pass for a later turn.`); break;
+    case 'boom': S.market = Math.min(5, S.market + 1); log(`The Market goes up to floor ${S.market}.`); break;
+  }
+  if (!keep) S.discard.push(idx);
   render();
 }
 
 /* =================== MOVEMENT =================== */
-async function step(p){ renderBoard(); await sleep(170); }
-
-async function passStart(p){
+function moveBack(p, n){
+  const from = p.pos.i;
+  for (let s = 0; s < n; s++) { p.pos.i = (p.pos.i + 39) % 40; if ([0, 10, 30].includes(p.pos.i)) break; }
+  log(`${p.name} moves back from ${name(from)} to ${name(p.pos.i)} (nothing happens there).`);
+  snapRobot(p);
+}
+async function robotStep(p){
+  p.robot = (p.robot + 1) % 40; p.rdist++;
+}
+async function startSteps(p){
   const g = gid;
-  const behind = active().every(o => o.laps >= p.laps) ? 1 : 0;   // catch-up: fewest laps, ties included
   p.laps++;
-  const f = flagsOf(p);
-  addCoins(p, fewest(2 + f + behind));
-  const extra = [f ? `${f} for flags` : '', behind ? '1 catch-up for fewest laps' : ''].filter(Boolean).join(', ');
-  log(`${p.name} passes ${startOf(p) === 20 ? 'the Lake House, piece 2’s start' : 'START'}: lap ${p.laps}, collects ${2 + f + behind}${extra ? ` (2 + ${extra})` : ''}.`, true);
-  if (p.laps >= S.target && !S.ending) { S.ending = true; log(`${p.name} reached ${S.target} laps! The game ends when this round finishes.`, true); }
+  addCoins(p, [1,1,2]);
+  log(`${p.name} reaches START: lap ${p.laps}. Collects a 1, a 1 and a 2.`, true);
+  // Robot goes home: back to the Lake House (20), straight across, and charges up.
+  p.robot = 20; p.rdist = p.dist - ((eqOf(p.pos) - 20 + 40) % 40);
+  log(`${p.name}'s robot goes home to the Lake House to charge up.`);
+  loseTop(p, 'bank', 'to charge the robot');
+  if (p.bumper) return;
+  if (p.own) { p.own = false; log(`${p.name} never gave last lap's love token, so it goes back: no new one.`); }
+  else if (outCount(p) < 3) { p.own = true; log(`${p.name} takes a love token to give away.`); }
+  else log(`${p.name} has 3 love tokens out already: no new one.`);
+  S.market = Math.min(5, S.market + 1);
+  log(`The Market goes up to floor ${S.market}.`);
+  if (p.laps >= S.target && !S.ending) { S.ending = true; log(`${p.name} finished ${S.target} laps! The game ends after this round.`, true); }
   render();
-  const cost = 10 * (half(p) === 'W' ? mult() : 1);
-  while (true) {
-    const opts = [];
-    if (p.gold < 2 && S.bankGold > 0 && sum(p.stack) > cost) opts.push({label:`Buy a gold bar for ${cost}`, v:'buy'});
-    if (p.gold > 0) opts.push({label:'Cash in a gold bar', v:'cash', alt:true});
-    if (!opts.length) break;
-    opts.push({label:'Keep going', v:'go', alt:true});
-    const v = await choose(`START: gold is real money and can never be taken from you. You hold ${p.gold}.`, opts,
-      {bot:() => opts.some(o => o.v === 'buy') && sum(p.stack) >= cost + 8 ? 'buy' : 'go'}); check(g);
-    if (v === 'buy') { await pay(p, 10, 'bank', 'a gold bar'); p.gold++; S.bankGold--; log(`${p.name} buys a gold bar.`); render(); }
-    else if (v === 'cash') { cashIn(p); render(); }
-    else break;
+  // Vault move
+  const room = Math.min(6 - p.vault.length, p.stack.length - 1);
+  const vo = [{label:'No Vault move', v:0, alt:true}];
+  for (let k = 1; k <= Math.min(room, 6); k++) vo.push({label:`Save ${k}`, v:k});
+  if (p.vault.length) vo.push({label:`Take Vault back (${p.vault.length})`, v:-1, alt:true});
+  if (vo.length > 1) {
+    const v = await choose(`START · Vault: save coins from the top of your stack (safe from spending and Price Hikes, but they can be robbed). Vault holds ${p.vault.length}/6.`, vo,
+      {bot:() => p.stack.length > 9 && room > 0 ? Math.min(room, p.stack.length - 9, 6) : (p.stack.length < 5 && p.vault.length ? -1 : 0)}); check(g);
+    if (v > 0) { const c = p.stack.splice(0, v); p.vault = c.concat(p.vault); log(`${p.name} saves ${v} coin${v>1?'s':''} (worth ${sum(c)}) in the Vault.`); }
+    if (v === -1) { addCoins(p, p.vault); log(`${p.name} takes the Vault back onto the stack.`); p.vault = []; }
+    render();
   }
-}
-async function crossing(p){
-  const g = gid;
-  const into = half(p) === 'E' ? 'the East: every coin now counts as 1' : 'the West: coins count at printed value';
-  const east = half(p) === 'E', want = east ? 1 : 5;
-  if (p.bot) p.stack.sort((a, b) => east ? a - b : b - a);
+  // Market move
+  if (!p.bin.length) {
+    const cap = Math.min(3, p.stack.length - 1);
+    if (cap > 0) {
+      const mo = [{label:'Don’t invest', v:0, alt:true}];
+      for (let k = 1; k <= cap; k++) mo.push({label:`Invest ${k}`, v:k});
+      const v = await choose(`START · Market (floor ${S.market}): invest up to 3 coins. Cash out later for your coins plus the floor number in 1s. A Price Hike crashes it.`, mo,
+        {bot:() => S.market <= 2 && p.stack.length >= 10 ? Math.min(3, cap) : 0}); check(g);
+      if (v) { p.bin = p.stack.splice(0, v); log(`${p.name} invests ${v} coin${v>1?'s':''} in the Market at floor ${S.market}.`); }
+    }
+  } else {
+    const v = await choose(`START · Market is on floor ${S.market}. Cash out: your ${p.bin.length} coin${p.bin.length>1?'s':''} back plus ${S.market} in 1s?`,
+      [{label:`Cash out (+${S.market})`, v:true}, {label:'Stay invested', v:false, alt:true}], {bot:() => S.market >= 4}); check(g);
+    if (v) { const b = p.bin; p.bin = []; addCoins(p, b); addCoins(p, Array(S.market).fill(1)); log(`${p.name} cashes out: ${b.length} coin${b.length>1?'s':''} back plus ${S.market} bonus.`, true); }
+  }
   render();
-  const tip = `Bonus: if your top coin is a ${want} (${east ? 'smallest on top for the East' : 'biggest on top for the West'}), collect 1.`;
-  if (p.bot) await choose(`${p.name} crossed into ${into}. It puts its ${east ? 'smallest' : 'biggest'} coins on top.`, [{label:'Continue', v:1}]);
-  else await choose(`You crossed into ${into}. Tap coins in your stack to move them to the top. ${tip}`, [{label:'Done re-ordering', v:1}], {pick:true});
-  check(g);
-  log(`${p.name} crosses at ${SQ[p.pos.i].n} and sets the stack order.`);
-  if (p.stack[0] === want) gain(p, 1, `crossing bonus: a ${want} on top`);
-  render();
 }
-
+const finalRound = () => Math.max(...S.players.map(q => q.laps)) >= S.target - 1;
+function finalStop(p){
+  // Once the Lap Clock is on its last lap, anyone holding love tokens stops 1 square before START for each one.
+  return finalRound() && p.held.length > 0;
+}
+function doFinalStop(p){
+  const k = p.held.length;
+  p.pos = {path:'L', i:40 - k};
+  log(`${p.name} holds ${k} love token${k>1?'s':''} on the Lap Clock's final lap: stops ${k} square${k>1?'s':''} before START and returns ${k>1?'them':'it'}.`, true);
+  p.held = [];
+  snapRobot(p);
+}
 async function moveLoop(p, steps){
   const g = gid;
   for (let s = 0; s < steps; s++) {
-    p.pos.i = (p.pos.i + 1) % 40; await step(p); check(g);
-    const i = p.pos.i, left = steps - s - 1;
-    if (i === startOf(p)) await passStart(p);
-    if (p.out) return 'out';
-    if (i === 10 || i === 30) await crossing(p);
-    const forkSide = SQ[i].fork;
-    if (forkSide && left > 0) {
-      const v = await choose(`You reached the ${forkSide === 'W' ? 'capitalist (West)' : 'socialist (East)'} shortcut at ${SQ[i].n}. Turn in and spend your last ${left} step${left>1?'s':''} there?`,
-        [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}], {bot:false}); check(g);
-      if (v) { log(`${p.name} turns into the ${forkSide === 'W' ? 'West' : 'East'} shortcut.`); p.pos = {path:forkSide, i:-1}; return moveShort(p, left); }
-    }
+    if ((p.pos.i + 1) % 40 === 0 && finalStop(p)) { doFinalStop(p); render(); return 'land'; }
+    p.pos.i = (p.pos.i + 1) % 40;
+    await robotStep(p); snapRobot(p);
+    renderBoard(); await sleep(STEP_MS); check(g);
+    if (p.pos.i === 0) await startSteps(p);
+    if (p.bumper) return 'out';
   }
   return 'land';
 }
 async function moveShort(p, steps){
-  const g = gid, side = p.pos.path;
+  const g = gid, sd = p.pos.path;
   for (let s = 0; s < steps; s++) {
     if (p.pos.i >= 3) {
-      p.pos = {path:'L', i:REJOIN[side]}; await step(p); check(g);
-      log(`${p.name} leaves the shortcut at ${SQ[REJOIN[side]].n}; the move ends there.`);
-      if (side === (startOf(p) === 20 ? 'E' : 'W')) await passStart(p);
-      return 'land';
+      if (sd === 'W' && finalStop(p)) { doFinalStop(p); render(); return 'land'; }
+      p.pos = {path:'L', i:REJOIN[sd]}; await robotStep(p); snapRobot(p);
+      renderBoard(); await sleep(STEP_MS); check(g);
+      log(`${p.name} leaves the shortcut on ${name(REJOIN[sd])}; the move ends there.`);
+      if (sd === 'W') await startSteps(p);
+      return p.bumper ? 'out' : 'land';
     }
-    p.pos.i++; await step(p); check(g);
+    p.pos.i++; await robotStep(p); snapRobot(p);
+    renderBoard(); await sleep(STEP_MS); check(g);
+    if (p.bumper) return 'out';
+    const r = await shortSquare(p); check(g);
+    if (p.bumper) return 'out';
+    if (r === 'stop') return 'stop';
   }
-  return 'land';
+  return 'stay';
 }
-
-/* =================== SQUARE EFFECTS =================== */
-async function landShort(p){
-  const g = gid, side = p.pos.path, k = p.pos.i, sq = SHORT[side][k];
-  log(`${p.name} lands on ${sq.n}. ${sq.d}`);
-  if (side === 'W') {
-    if (k === 0) { if (p.stack.length) { const [c] = p.stack.splice(0, 1); log(`A dealer takes ${p.name}'s top coin, worth ${c}.`); render(); if (!p.stack.length) { if (p.gold) { cashIn(p); render(); } else knockOut(p); } } }
+async function shortSquare(p){
+  const g = gid, sd = p.pos.path, k = p.pos.i, sq = SHORT[sd][k];
+  log(`${p.name} passes ${sq.n}: ${sq.d}`);
+  if (sd === 'W') {
+    if (k === 0) loseTop(p, 'bank', 'to the pawn dealer');
     if (k === 1) await pay(p, 1, 'bank', 'hidden fees');
-    if (k === 2) { const east = active().filter(o => o !== p && half(o) === 'E'); if (!east.length) log('Nobody is on the East Side, so nothing is owed.'); for (const o of east) { if (p.out) break; await pay(p, 1, o, 'supply chain shortages'); } }
+    if (k === 2) { const east = alive().filter(o => o !== p && side(o) === 'E'); if (!east.length) log('Nobody is on the East Side, so nothing is owed.'); for (const o of east) { if (p.bumper) break; await pay(p, 1, o, 'supply chain shortages'); } }
     if (k === 3) {
-      const left = nextActive(p.id);
+      const left = (() => { for (let j = 1; j < S.players.length; j++) { const q = S.players[(p.id + j) % S.players.length]; if (!q.bumper) return q; } return null; })();
       const [r0] = await roll(1, 'Is the landlord home?'); check(g);
-      if (r0 <= 3) log(`${p.name} rolls ${r0}: the landlord is away.`);
-      else if (left !== p && p.stack.length) {
+      if (r0 <= 3 || !left) log(`${p.name} rolls ${r0}: the landlord is away.`);
+      else if (p.stack.length) {
         log(`${p.name} rolls ${r0}: the landlord is home.`);
-        const [d] = await roll(1, `${left.name} rolls for a coin`); check(g);
+        if (p.stack.length <= 1) rescue(p);
+        const [d] = await roll(1, `${left.name} grabs a coin`); check(g);
         const idx = Math.min(d - 1, p.stack.length - 1); const [c] = p.stack.splice(idx, 1); addCoins(left, [c]);
-        log(`${left.name} rolls ${d} and takes ${p.name}'s ${ord(idx)} coin, worth ${c}.`);
-        render(); if (!p.stack.length) { if (p.gold) { cashIn(p); render(); } else knockOut(p); }
+        log(`${left.name} rolls ${d} and takes a coin worth ${c}.`);
+        render(); checkOut(p);
       }
     }
   } else {
-    const [d] = await roll(1, `${sq.n}`); check(g);
-    if (k === 0) { if (d >= 4) gain(p, 1, `rolled ${d}`); else await pay(p, 1, 'bank', `empty shelves (rolled ${d})`); }
-    if (k === 1) { if (d >= 5) gain(p, 2, `rolled ${d}`); else await pay(p, 1, 'bank', `a hard shift (rolled ${d})`); }
-    if (k === 2) { if (d <= 2) { p.pos = {path:'L', i:15}; log(`${p.name} rolls ${d}: the strike fails, back to the Solar Farm.`); } else log(`${p.name} rolls ${d} and carries on.`); }
-    if (k === 3) { if (d === 6) gain(p, 3, 'rolled 6'); else if (d === 1) await pay(p, 2, 'bank', 'a losing ticket (rolled 1)'); else log(`${p.name} rolls ${d}: nothing.`); }
+    const [d] = await roll(1, sq.n); check(g);
+    if (k === 0) { if (d >= 4) gain(p, 1, `rolled ${d}`); else loseTop(p, 'bank', `on empty shelves (rolled ${d})`); }
+    if (k === 1) { if (d >= 5) gain(p, 2, `rolled ${d}`); else loseTop(p, 'bank', `on a hard shift (rolled ${d})`); }
+    if (k === 2) { if (d === 1) { p.pos = {path:'L', i:15}; snapRobot(p); log(`${p.name} rolls 1: the strike fails. Back to the Solar Farm; the move ends.`); render(); return 'stop'; } log(`${p.name} rolls ${d} and carries on.`); }
+    if (k === 3) { if (d === 6) gain(p, 3, 'rolled 6, a winner'); else if (d === 1) { loseTop(p, 'bank', 'on a losing ticket (rolled 1)'); loseTop(p, 'bank', 'on a losing ticket'); } else log(`${p.name} rolls ${d}: nothing.`); }
   }
   render();
 }
 
+/* =================== SQUARE EFFECTS =================== */
 async function landLoop(p){
-  const g = gid, i = p.pos.i, sq = SQ[i];
-  if (sq.t === 'P') {
-    const o = S.owners[i];
-    if (o === undefined) {
-      const cost = 2 * (half(p) === 'W' ? mult() : 1);
-      const v = await choose(`${sq.n} is free. Claim it for ${cost}${half(p) === 'E' ? ' tokens' : ''}? Anyone who lands here later pays you 1.`,
-        [{label:`Claim for ${cost}`, v:true}, {label:'No thanks', v:false, alt:true}],
-        {bot:() => (half(p) === 'E' ? p.stack.length : sum(p.stack)) >= cost + 4}); check(g);
-      if (v) { await pay(p, 2, 'bank', sq.n); if (!p.out) { S.owners[i] = p.id; log(`${p.name} claims ${sq.n}.`); } }
-    } else if (o !== p.id) {
-      log(`${sq.n} belongs to ${S.players[o].name}.`);
-      await pay(p, 1, S.players[o], 'rent');
-    }
-  }
-  else if (sq.t === 'C') await drawCard(p, sq.deck);
-  else if (sq.t === 'X') await pay(p, sq.amt, 'pot', sq.n);
-  else if (sq.t === 'pot') {
-    if (S.pot.length) { const coins = S.pot.splice(0); addCoins(p, coins); log(`${p.name} takes the whole Slush Fund: ${coins.length} coins worth ${sum(coins)}.`, true); }
-    else log(`${p.name} visits the Lake House, but the Slush Fund is empty.`);
-  }
-  else if (sq.t === 'T') {
-    const o = S.flags[i];
-    if (o === undefined) { S.flags[i] = p.id; log(`${p.name} plants a flag at ${sq.n}. Flags pay 1 each at START.`); }
-    else if (o !== p.id) {
-      const holder = S.players[o];
-      const v = await choose(`${holder.name}'s flag flies at ${sq.n}. Challenge it? You both roll one die; higher wins, ties go to ${holder.name}. The loser pays the winner 1.`,
-        [{label:'Challenge', v:true}, {label:'Leave it', v:false, alt:true}], {bot:() => p.stack.length >= 6}); check(g);
-      if (v) {
-        const [a] = await roll(1, `${p.name} attacks`); check(g);
-        const [b] = await roll(1, `${holder.name} defends`); check(g);
-        if (a > b) { log(`${p.name} rolls ${a} against ${b} and takes ${sq.n}.`, true); S.flags[i] = p.id; await pay(holder, 1, p, 'losing the border'); }
-        else { log(`${holder.name} rolls ${b} against ${a} and holds ${sq.n}.`); await pay(p, 1, holder, 'a failed challenge'); }
+  const g = gid, i = p.pos.i, sq = SQ[i], h = side(p);
+  const fund = h === 'W' ? 'slush' : 'slush';
+  switch (sq.t) {
+    case 'P':
+      if (h === 'E') { await pay(p, 1, 'slush', `rent at ${sq.n} (state-owned)`); break; }
+      if (S.owners[i] === undefined) {
+        const cost = 2 * mult();
+        if (sum(p.stack) > cost) { await pay(p, 2, 'bank', `claiming ${sq.n}`); if (!p.bumper) { S.owners[i] = p.id; log(`${p.name} now owns ${sq.n}.`, true); } }
+        else log(`${p.name} can't claim ${sq.n} for ${cost} and still keep a coin.`);
+      } else if (S.owners[i] !== p.id) {
+        const o = S.players[S.owners[i]];
+        log(`${sq.n} belongs to ${o.name}.`);
+        await pay(p, 1, o, 'rent');
       }
-    }
-  }
-  else if (sq.t === 'B') {
-    if (sq.fx === 'back') {
-      const v = await choose(`${sq.n}: move back 3 squares, or pay 1${half(p) === 'E' ? ' token' : ''} to stay?`,
-        [{label:'Pay 1 to stay', v:'pay'}, {label:'Move back 3', v:'back', alt:true}], {bot:() => p.stack.length >= 5 ? 'pay' : 'back'}); check(g);
-      if (v === 'pay') await pay(p, 1, 'bank', `staying at ${sq.n}`);
-      else { p.pos.i -= 3; log(`${p.name} moves back 3 squares to ${SQ[p.pos.i].n}.`); }
-    }
-    else {
-      const others = active().filter(o => o !== p && o.pos.path === 'L');   // players on a shortcut can't be bumped
-      if (!others.length) log(`${sq.n}: nobody on the loop to send back.`);
-      if (others.length) {
-        const id = await choose(`${sq.n}: send another player back 3 squares${S.duo ? ' (the piece they moved last)' : ''}.`, others.map(o => ({label:o.name, v:o.id}))); check(g);
-        const t = S.players[id];
-        if (t.pos.path === 'L') t.pos.i = (t.pos.i + 37) % 40;
-        else if (t.pos.i >= 3) t.pos.i -= 3; else t.pos = {path:'L', i:FORK[t.pos.path]};
-        sync(t);
-        log(`${p.name} sends ${t.name}${t.pieces ? ' piece ' + (t.cur + 1) : ''} back 3 squares.`);
+      break;
+    case 'C': await drawCard(p); break;
+    case 'X': await pay(p, 1, fund, sq.n); break;
+    case 'F': await pay(p, 1, fund, `a fine at ${sq.n}`); break;
+    case 'J': {
+      if (h === 'E') { gain(p, 1, sq.n); break; }
+      const payN = Math.min(3, 1 + westOwned(p));
+      if (i === 33) {
+        const v = await choose(`Gig Economy Payday: take your pay of ${payN}, or work an extra shift for ${payN + 1} and move back 2?`,
+          [{label:`Take ${payN}`, v:'pay'}, {label:`Extra shift: ${payN + 1}, back 2`, v:'extra', alt:true}], {bot:() => p.stack.length < 5 ? 'extra' : 'pay'}); check(g);
+        if (v === 'extra') { gain(p, payN + 1, 'an extra shift'); moveBack(p, 2); break; }
       }
+      gain(p, payN, sq.n); break;
     }
-  }
-  else if (sq.t === 'L') {
-    if (sq.fx === 'gain1') gain(p, 1, sq.n);
-    if (sq.fx === 'gain2') gain(p, 2, sq.n);
-    if (sq.fx === 'pay1') await pay(p, 1, 'bank', sq.n);
-    if (sq.fx === 'care') {
-      const east = active().filter(o => o !== p && half(o) === 'E');
-      const v = await choose(`Free samples: take 1 coin from the bank, or give it to a player on the East Side and draw a West card.`,
-        [{label:'Keep the coin', v:-1}, ...east.map(o => ({label:`Give it to ${o.name}`, v:o.id, alt:true}))]); check(g);
-      if (v === -1) gain(p, 1, 'free samples');
-      else { addCoins(S.players[v], [1]); log(`${p.name} gives the free-sample coin to ${S.players[v].name} on the East Side.`); render(); await drawCard(p, 'W'); }
+    case 'car': p.pos.i = 10; snapRobot(p); log(`${p.name} takes a self-driving car to the Toll Bridge. Nothing happens there.`); break;
+    case 'B': moveBack(p, 3); break;
+    case 'R': {
+      const el = eligible(p);
+      const opts = [];
+      for (const o of el) opts.push({label:`Send ${o.name} back 3`, v:'s' + o.id});
+      for (const o of el) if (o.vault.length) opts.push({label:`Rob ${o.name}'s Vault (top coin ${o.vault[0]})`, v:'r' + o.id, alt:true});
+      if (!opts.length) { log(`${sq.n}: nobody can be sent back or robbed.`); break; }
+      const v = await choose(`${sq.n}: send another player back 3, or rob the top coin of their Vault and keep it.`, opts, {bot:() => {
+        const rich = el.filter(o => o.vault.length && o.vault[0] >= 2).sort((a, b) => b.vault[0] - a.vault[0])[0];
+        return rich ? 'r' + rich.id : 's' + leader(el).id;
+      }}); check(g);
+      const t = S.players[+v.slice(1)];
+      if (v[0] === 'r') { const [c] = t.vault.splice(0, 1); addCoins(p, [c]); log(`${p.name} robs ${t.name}'s Vault: a coin worth ${c}.`, true); }
+      else { log(`${p.name} sends ${t.name} back 3.`); moveBack(t, 3); }
+      break;
     }
-    if (sq.fx === 'parcel') {
-      const v = await choose(`A mystery package: 1 coin. Keep it, or report it (it goes into the Slush Fund) and draw an East card?`,
-        [{label:'Keep it', v:'keep'}, {label:'Report it', v:'report', alt:true}]); check(g);
-      if (v === 'keep') gain(p, 1, 'a mystery package');
-      else { S.pot.push(1); log(`${p.name} reports the package; its coin goes into the Slush Fund.`); render(); await drawCard(p, 'E'); }
-    }
+    case 'pot':
+      if (S.pot.length) { const coins = S.pot.splice(0); addCoins(p, coins); log(`${p.name} takes the whole Slush Fund: ${coins.length} coins.`, true); }
+      else log(`${p.name} visits the Lake House, but the Slush Fund is empty.`);
+      break;
+    default: break;
   }
   render();
 }
 
 /* =================== TURNS =================== */
-function nextActive(id){
-  const n = S.players.length;
-  for (let k = 1; k <= n; k++) { const q = S.players[(id + k) % n]; if (!q.out) return q; }
-  return S.players[id];
-}
-function progress(p){ if (p.pos.path === 'W') return 36 + p.pos.i; if (p.pos.path === 'E') return 16 + p.pos.i * 2; return p.pos.i; }
 function finish(reason){
   S.over = true;
-  let w;
-  const left = active();
-  if (left.length === 1) w = left[0];
-  else w = left.filter(p => p.laps >= S.target).sort((a, b) => b.laps - a.laps || progress(b) - progress(a) || b.gold - a.gold || b.stack.length - a.stack.length)[0];
+  const left = alive();
+  const ranked = [...left].sort((a, b) => money(b) - money(a) || b.laps - a.laps || progress(b) - progress(a));
+  const w = ranked[0];
+  reason += ' Wealth: ' + ranked.map(q => `${q.name} ${money(q)}`).join(', ') + '.';
   log(`${w.name} wins! ${reason}`, true);
   render();
   $('#who').innerHTML = 'Game over'; say(`${w.name} wins. ${reason}`);
@@ -823,71 +862,83 @@ function finish(reason){
   $('#closeWin').onclick = () => { $('#winner').innerHTML = ''; };
   snap();
 }
-
 let saved = null;
 function snap(){ saved = JSON.parse(JSON.stringify(S)); }
 
-async function playTurn(){
-  const g = gid, p = cur();
-  if (S.inflation && S.inflation.by === p.id) { S.inflation = null; log(`The Price Hike ends as ${p.name}'s turn begins.`); }
-  snap();
-  render();
-  if (S.duo) await duoMove(p);
-  else {
-    let onShort = p.pos.path !== 'L';
-    if (!onShort && SQ[p.pos.i].fork) {
-      const side = SQ[p.pos.i].fork;
-      const v = await choose(`You stand at the ${side === 'W' ? 'capitalist (West)' : 'socialist (East)'} shortcut. Turn in and roll 1 die, or stay on the loop and roll 2?`,
-        [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}]); check(g);
-      if (v) { p.pos = {path:side, i:-1}; onShort = true; log(`${p.name} turns into the ${side === 'W' ? 'West' : 'East'} shortcut.`); }
-    }
-    await choose(onShort ? `You're on a shortcut: roll 1 die.` : `Your turn. Roll 2 dice.`, [{label: onShort ? 'Roll 1 die' : 'Roll the dice', v:1}]); check(g);
-    const dice = await roll(onShort ? 1 : 2, `${p.name} moves`); check(g);
-    const n = sum(dice);
-    log(`${p.name} rolls ${dice.join(' + ')}${dice.length > 1 ? ' = ' + n : ''}.`);
-    say(`Moving ${n}…`);
-    const r = onShort ? await moveShort(p, n) : await moveLoop(p, n);
-    check(g);
-    if (r === 'land' && !p.out) {
-      if (p.pos.path === 'L') await landLoop(p); else await landShort(p);
-    }
-  }
-  check(g);
-  render();
-  if (active().length <= 1) return finish('Everyone else ran out of coins.');
-  // next player; finish the round before ending
-  const nxt = nextActive(p.id);
-  const wrapped = nxt.id <= p.id;
-  if (S.ending && wrapped) return finish(`First to ${S.target} laps, with the round played out so everyone had the same number of turns.`);
-  S.turn = nxt.id;
+async function bumperTurn(p){
+  const g = gid;
+  await choose(`${p.name} is a bumper: roll 1 die. On 4–6, send a player back 3.`, [{label:'Roll', v:1}]); check(g);
+  const [d] = await roll(1, `${p.name} bumps`); check(g);
+  const el = eligible(p);
+  if (d < 4 || !el.length) { log(`${p.name} (bumper) rolls ${d}: nothing happens.`); return; }
+  const id = await choose(`Rolled ${d}: send a player back 3.`, el.map(o => ({label:o.name, v:o.id})), {bot:() => leader(el).id}); check(g);
+  log(`${p.name} (bumper) rolls ${d} and sends ${S.players[id].name} back 3.`);
+  moveBack(S.players[id], 3);
 }
 
-// You vs. bot: roll 2 dice, then pick which of your two pieces moves. A piece on a shortcut uses only the first die.
-async function duoMove(p){
-  const g = gid;
-  await choose(p.bot ? `${p.name}'s turn.` : `Your turn. Roll 2 dice, then pick which piece to move.`, [{label:'Roll the dice', v:1}]); check(g);
-  const dice = await roll(2, `${p.name} rolls`); check(g);
-  log(`${p.name} rolls ${dice.join(' + ')} = ${sum(dice)}.`);
-  const k = await choose(`Rolled ${dice[0]} and ${dice[1]}. Which piece moves? A piece on a shortcut moves only the first die.`,
-    p.pieces.map((pos, j) => ({label:`Piece ${j + 1}: ${pos.path === 'L' ? sum(dice) : dice[0]} from ${where(pos)}`, v:j, alt:j === 1})),
-    {bot:() => botPiece(p, dice)}); check(g);
-  p.cur = k; p.pos = p.pieces[k]; render();
-  let onShort = p.pos.path !== 'L';
-  if (!onShort && SQ[p.pos.i].fork) {
-    const side = SQ[p.pos.i].fork;
-    const v = await choose(`Piece ${k + 1} stands at the ${side === 'W' ? 'capitalist (West)' : 'socialist (East)'} shortcut. Turn in and move ${dice[0]} (first die only), or stay on the loop and move ${sum(dice)}?`,
-      [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}], {bot:false}); check(g);
-    if (v) { p.pos = {path:side, i:-1}; onShort = true; log(`${p.name} turns piece ${k + 1} into the ${side === 'W' ? 'West' : 'East'} shortcut.`); }
+async function playTurn(){
+  const g = gid, p = cur();
+  if (p.hike !== null) { S.discard.push(p.hike); p.hike = null; log(`${p.name}'s Price Hike ends.`); }
+  snap(); render();
+  if (p.bumper) { await bumperTurn(p); }
+  else {
+    // 0. Turn into a shortcut from its fork
+    if (p.pos.path === 'L' && SQ[p.pos.i].fork) {
+      const sd = SQ[p.pos.i].fork;
+      const v = await choose(sd === 'W'
+          ? 'You stand on Wall Street. Turn into the Back Alleys? It skips 9 squares and passes START, but every square can take from you.'
+          : 'You stand on the Solar Farm. Turn into Lottery Lane? It skips 9 squares (and the Lake House), and every square makes you roll.',
+        [{label:'Take the shortcut', v:true}, {label:'Stay on the loop', v:false, alt:true}], {bot:() => sd === 'E' || p.stack.length >= 8}); check(g);
+      if (v) { p.pos = {path:sd, i:-1}; log(`${p.name} turns into ${sd === 'W' ? 'the Back Alleys' : 'Lottery Lane'}. The robot keeps moving on the loop.`); render(); }
+    }
+    // 1. Roll
+    await choose(`Your turn. Roll 2 dice.`, [{label:'Roll the dice', v:1}]); check(g);
+    let dice = await roll(2, `${p.name} rolls`); check(g);
+    let n = sum(dice);
+    log(`${p.name} rolls ${dice.join(' + ')} = ${n}.`);
+    if (p.again !== null) {
+      const v = await choose(`You rolled ${n}. Play your Do-Over Pass: roll 2 dice again and keep the bigger total?`,
+        [{label:'Play it', v:true}, {label:'Save it', v:false, alt:true}], {bot:() => n <= 6}); check(g);
+      if (v) {
+        S.discard.push(p.again); p.again = null;
+        const d2 = await roll(2, 'Do-Over'); check(g);
+        log(`${p.name} plays the Do-Over Pass: ${d2.join(' + ')} = ${sum(d2)}. Keeps ${Math.max(n, sum(d2))}.`);
+        n = Math.max(n, sum(d2));
+      }
+    }
+    // 2. Love tokens
+    if (p.held.length) {
+      const max = Math.min(2, p.held.length);
+      const opts = [{label:'Spend none', v:0, alt:true}];
+      for (let k = 1; k <= max; k++) opts.push({label:`Spend ${k}: move ${n + k}`, v:k});
+      const v = await choose(`You hold ${p.held.length} love token${p.held.length>1?'s':''} from other players. Spend up to 2 for +1 square each?${finalRound() ? ' On the Lap Clock\'s final lap, each token you still hold makes you stop 1 square before START.' : ''}`, opts, {bot:max}); check(g);
+      for (let k = 0; k < v; k++) { const o = p.held.shift(); log(`${p.name} spends ${S.players[o].name}'s love token: +1 square.`); }
+      n += v;
+    }
+    // 3. Self-driving car
+    if (westOwned(p) >= 3 && side(p) === 'W') { n += 1; log(`${p.name} owns 3 West properties: the self-driving car adds 1 square.`); }
+    say(`Moving ${n}…`); render();
+    const r = p.pos.path === 'L' ? await moveLoop(p, n) : await moveShort(p, n);
+    check(g);
+    if (!p.bumper && ICONS.has(p.robot)) { addCoins(p, [1]); log(`${p.name}'s robot lands on a 🤖 square (${name(p.robot)}): ${p.name} takes a 1.`); render(); }
+    if (r === 'land' && !p.bumper && p.pos.path === 'L') await landLoop(p);
+    check(g);
+    // 6. Give your love token
+    if (!p.bumper && p.own) {
+      const others = alive().filter(o => o !== p);
+      if (others.length) {
+        const last = [...others].sort((a, b) => a.laps - b.laps || progress(a) - progress(b))[0];
+        const v = await choose(`Give your love token to another player? They can spend it for +1 square.`,
+          [...others.map(o => ({label:`Give to ${o.name}`, v:o.id})), {label:'Keep it', v:-1, alt:true}], {bot:last.id}); check(g);
+        if (v >= 0) { p.own = false; S.players[v].held.push(p.id); log(`${p.name} gives a love token to ${S.players[v].name}.`); }
+      }
+    }
   }
-  const n = onShort ? dice[0] : sum(dice);
-  log(`${p.name} moves piece ${k + 1} ${n} square${n > 1 ? 's' : ''}.`);
-  say(`Moving piece ${k + 1}: ${n}…`);
-  const r = onShort ? await moveShort(p, n) : await moveLoop(p, n);
-  check(g);
-  if (r === 'land' && !p.out) {
-    if (p.pos.path === 'L') await landLoop(p); else await landShort(p);
-  }
-  sync(p);
+  check(g); render();
+  if (alive().length <= 1) return finish(`${alive()[0]?.name || 'Nobody'} is the last player with coins.`);
+  const nxt = nextOf(p.id);
+  if (S.ending && nxt.id <= p.id) return finish(`The Lap Clock hit ${S.target} and the round was played out. Most wealth wins.`);
+  S.turn = nxt.id;
 }
 
 async function loop(){
@@ -896,39 +947,38 @@ async function loop(){
   catch (e) { if (!(e instanceof Abort)) { console.error(e); say('Something went wrong in this demo. Start a new game to keep playing.'); } }
 }
 
+/* =================== SETUP =================== */
+function seatForm(){
+  const n = +$('#nPlayers').value, box = $('#seats');
+  const prev = [...box.querySelectorAll('.seat')].map(s => ({nm:s.querySelector('input').value, b:s.querySelector('select').value}));
+  box.innerHTML = [...Array(n)].map((_, k) => `<div class="seat">
+    <label for="nm${k}">Player ${k + 1}<input id="nm${k}" maxlength="12" value="${esc(prev[k]?.nm ?? DEF_NAMES[k])}"></label>
+    <label for="bt${k}">Played by<select id="bt${k}"><option value="person">Person</option><option value="bot">Bot</option></select></label></div>`).join('');
+  for (let k = 0; k < n; k++) $('#bt' + k).value = prev[k]?.b ?? (k === 0 ? 'person' : 'bot');
+}
 function startGame(state){
   gid++;
-  const duo = $('#mode').value === 'bot';
-  const n = duo ? 1 : +$('#nPlayers').value;
-  const names = [...Array(n)].map((_, k) => ($('#n' + k).value.trim() || (duo ? 'You' : 'Player ' + (k + 1))).slice(0, 12));
-  if (duo) names.push(names[0].toLowerCase() === 'bot' ? 'Robot' : 'Bot');
-  S = state || newState(names, +$('#laps').value, duo);
-  if (state) S.players.forEach(p => { if (p.pieces) p.pos = p.pieces[p.cur]; });   // re-link after a saved copy
-  pickMode = false;
-  Object.keys(lastHalf).forEach(k => delete lastHalf[k]);
+  const fast = $('#speed').value === 'fast';
+  BOT_THINK_MS = fast ? 200 : 700; BOT_PICK_MS = fast ? 120 : 380; STEP_MS = fast ? 70 : 170;
+  if (!state) {
+    const n = +$('#nPlayers').value;
+    const seats = [...Array(n)].map((_, k) => ({name:($('#nm' + k).value.trim() || 'Player ' + (k + 1)).slice(0, 12), bot:$('#bt' + k).value === 'bot'}));
+    S = newState(seats, +$('#laps').value);
+    log(`New game: ${seats.map(s => s.name + (s.bot ? ' (bot)' : '')).join(', ')}. Everyone starts on START with 12 coins (value 20); robots on the Lake House. First to ${S.target} laps.`, true);
+  } else S = state;
+  Object.keys(lastSide).forEach(k => delete lastSide[k]);
   buildBoard();
   const c3 = $('#card3d'); c3.classList.add('still'); c3.classList.remove('up');
   $('#cardBack').className = 'side back none'; $('#cardBack').textContent = 'Cards flip here';
   $('#dice').innerHTML = dieHTML(1) + dieHTML(1); $('#diceCap').textContent = '';
-  if (!state) log(S.duo
-    ? `New game: ${names[0]} against ${names[1]}. Each side has two pieces, one on Union Station and one on the Lake House, sharing 8 coins (value 14). First to ${S.target} laps.`
-    : `New game: ${names.join(', ')}. Everyone starts at START with 8 coins (value 14). First to ${S.target} laps.`, true);
   render();
   loop();
 }
-
+$('#nPlayers').addEventListener('change', seatForm);
+seatForm();
 $('#setupForm').addEventListener('submit', e => { e.preventDefault(); $('#setup').open = false; startGame(); });
-function updateForm(){
-  const bot = $('#mode').value === 'bot', n = +$('#nPlayers').value;
-  $('#nPlayers').closest('label').style.display = bot ? 'none' : '';
-  for (let k = 0; k < 4; k++) $('#n' + k).closest('label').style.display = (bot ? k < 1 : k < n) ? '' : 'none';
-  $('#n0').closest('label').firstChild.textContent = bot ? 'Your name' : 'Player 1';
-}
-$('#nPlayers').addEventListener('change', updateForm);
-$('#mode').addEventListener('change', updateForm);
-updateForm();
 
-const BUILD = 'quasi-2026-11-19';   // a saved game from an older build is not restored
+const BUILD = 'quasi-2026-12-05-flip';   // a saved game from an older build is not restored
 window.claude?.hot?.snapshot?.(() => saved ? {state:saved, build:BUILD} : {});
 const boot = data => startGame(data && data.build === BUILD && data.state && !data.state.over ? data.state : null);
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
