@@ -266,7 +266,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. Most laps wins; coins and property break ties.</p>
   </div>
-  <span class="draft">Demo · v12.23b</span>
+  <span class="draft">Demo · v12.23c</span>
 </header>
 
 <div class="wrap">
@@ -279,7 +279,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.23b</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.23c</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -1374,12 +1374,13 @@ function tvKeys(e){
   if (dir[0] && at.matches('input:not([type=checkbox])')) return;
   e.preventDefault();
   if (dir[0] && at.matches('select')) { const n = at.selectedIndex + dir[0]; if (n >= 0 && n < at.options.length) { at.selectedIndex = n; at.dispatchEvent(new Event('change', {bubbles:true})); } return; }
-  const all = [...root.querySelectorAll('button,select,input')].filter(x => !x.disabled && x.getClientRects().length);
+  // Name boxes are skipped: on a TV they open the keyboard and hold on to the arrow keys. The pointer can still edit them.
+  const all = [...root.querySelectorAll('button,select,input[type=checkbox]')].filter(x => !x.disabled && x.getClientRects().length);
   if (!all.includes(at)) { all[0]?.focus(); return; }
   const mid = x => { const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, a = mid(at);
   let best = null;
   for (const x of all) { if (x === at) continue; const b = mid(x), dx = b[0] - a[0], dy = b[1] - a[1], f = dx * dir[0] + dy * dir[1], o = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
-    if (f < 6 || (dir[0] && o > f)) continue; const sc = f + o * .4; if (!best || sc < best.sc) best = {x, sc}; }
+    if (f < 6 || (dir[0] && o > f)) continue; const sc = dir[1] ? f * 10 + o : f + o * .4; if (!best || sc < best.sc) best = {x, sc}; }
   best?.x.focus();
 }
 if (!TEST) {
@@ -1396,7 +1397,7 @@ if (!TEST) {
 function seatForm(){
   const n = +$('#nPlayers').value, box = $('#seats');
   const old = [...box.querySelectorAll('.seat')].map(r => ({name:r.querySelector('input').value, bot:r.querySelector('select').value}));
-  box.innerHTML = [...Array(n)].map((_, i) => `<div class="seat"><label>Player ${i + 1}<input value="${esc(old[i]?.name || DEF_NAMES[i])}" maxlength="12"></label>
+  box.innerHTML = [...Array(n)].map((_, i) => `<div class="seat"><label>Player ${i + 1}<input value="${esc(old[i]?.name || DEF_NAMES[i])}" maxlength="12"${isTVView() ? ' tabindex="-1"' : ''}></label>
     <label>Who<select><option value="human" ${(old[i]?.bot || (i ? 'bot' : 'human')) === 'human' ? 'selected' : ''}>Person</option><option value="bot" ${(old[i]?.bot || (i ? 'bot' : 'human')) === 'bot' ? 'selected' : ''}>Bot</option></select></label></div>`).join('');
 }
 function setSpeed(v){
