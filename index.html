@@ -15,10 +15,17 @@
     if (/TV Bro|Android TV|GoogleTV|Google TV|SMART-?TV|BRAVIA|\bAFT|onn|BrowseHere|Puffin.*TV/i.test(ua)) return true;
     return !navigator.maxTouchPoints && w >= 860 && w <= 1000 && t >= 440 && t <= 600;
   }
+  // Many TVs cut off the picture's edges, so the TV view fills 95% of the screen unless changed under New game.
+  var saved = 0;
+  function fit(){ try { saved = saved || +localStorage.getItem('fmFit'); } catch (e) {} return saved >= 80 && saved <= 100 ? saved : 95; }
+  window.tvFitGet = fit;
+  window.tvFitSet = function(v){ saved = +v; try { localStorage.setItem('fmFit', v); } catch (e) {} size(); };
   function size(){
     var on = isTV(); h.classList.toggle('tv', on); if (!on) return;
-    var b = Math.min(innerHeight, innerWidth * .6);
-    h.style.setProperty('--tvb', b + 'px'); h.style.setProperty('--tvz', innerHeight / 540);
+    var f = fit() / 100, H = innerHeight * f, W = innerWidth * f, b = Math.min(H, W * .6);
+    h.style.setProperty('--tvh', H + 'px');
+    h.style.setProperty('--tvpad', (innerHeight - H) / 2 + 'px ' + (innerWidth - W) / 2 + 'px');
+    h.style.setProperty('--tvb', b + 'px'); h.style.setProperty('--tvz', H / 540);
     if (window.tvFit) window.tvFit();
   }
   size(); addEventListener('resize', size);
@@ -187,9 +194,10 @@ details.setup[open] summary::after{content:" –"}
 /* =================== TV VIEW (landscape TV screens, or add ?tv to the address) =================== */
 .tvTitle,.tvNew{display:none}
 html.tv,html.tv body{height:100%;overflow:hidden}
-html.tv body{padding:0}
+html.tv body{padding:var(--tvpad,0)}
+.tvOnly{display:none!important} html.tv .tvOnly{display:flex!important}
 html.tv .top,html.tv .rules{display:none}
-html.tv .wrap{display:flex;gap:0;max-width:none;margin:0;height:100vh;align-items:stretch}
+html.tv .wrap{display:flex;gap:0;max-width:none;margin:0;height:var(--tvh,100vh);align-items:stretch}
 html.tv .wrap>div{flex:none;width:var(--tvb,100vh)}
 html.tv .board{box-shadow:none;border-width:2px}
 html.tv .cell{font-size:1.42cqw;line-height:1.02}
@@ -233,7 +241,7 @@ html.tv details.setup summary{pointer-events:none} html.tv details.setup summary
 html.tv .form{gap:8px;margin-top:8px} html.tv .form input,html.tv .form select{padding:5px 8px}
 html.tv .form :focus{outline:3px solid var(--gold)}
 html.tv #seats{display:grid;gap:5px}
-html.tv .form{grid-template-columns:1fr 1fr} html.tv #seats,html.tv .form label[for=speed],html.tv .form .chk{grid-column:1/-1}
+html.tv .form{grid-template-columns:1fr 1fr} html.tv #seats,html.tv .form .chk{grid-column:1/-1}
 html.tv .form select{width:100%;min-width:0} html.tv .form input:not([type=checkbox]){min-width:0} html.tv .form input[type=checkbox]{flex:none}
 html.tv .form label[for=nPlayers],html.tv .form label[for=laps]{order:-1} html.tv .form select{font-size:13px}
 html.tv .form .btn{display:block;margin:0;padding:8px;font-size:15px}
@@ -258,7 +266,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. Most laps wins; coins and property break ties.</p>
   </div>
-  <span class="draft">Demo · v12.23</span>
+  <span class="draft">Demo · v12.23b</span>
 </header>
 
 <div class="wrap">
@@ -271,7 +279,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.23</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.23b</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -314,6 +322,8 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
           <label class="chk"><input type="checkbox" id="pause" checked> Pause on my money moves and on each bot step (press Continue)</label>
           <label for="speed">Bot speed
             <select id="speed"><option value="normal" selected>Normal (easy to follow)</option><option value="fast">Fast</option></select></label>
+          <label class="tvOnly" for="tvSize">Screen size
+            <select id="tvSize"><option value="100">100%</option><option value="99">99%</option><option value="98">98%</option><option value="97">97%</option><option value="96">96%</option><option value="95">95%</option><option value="94">94%</option><option value="93">93%</option><option value="92">92%</option><option value="91">91%</option><option value="90">90%</option><option value="89">89%</option><option value="88">88%</option><option value="87">87%</option><option value="86">86%</option><option value="85">85%</option></select></label>
           <button class="btn" type="submit">Start new game</button>
           <button class="btn alt tvNew" id="tvBack" type="button">Back to the game</button>
         </form>
@@ -1378,6 +1388,7 @@ if (!TEST) {
   new MutationObserver(tvFit).observe($('#msg'), {childList:true, characterData:true, subtree:true});
   new MutationObserver(tvFit).observe($('#players'), {childList:true});
   document.fonts?.ready.then(tvFit);
+  $('#tvSize').value = tvFitGet(); $('#tvSize').onchange = e => tvFitSet(e.target.value);
   $('#tvNew').onclick = () => tvSetup(true); $('#tvBack').onclick = () => tvSetup(false);
 }
 
