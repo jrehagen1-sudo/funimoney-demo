@@ -271,7 +271,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25e</span>
+  <span class="draft">Demo · v12.25f</span>
 </header>
 
 <div class="wrap">
@@ -284,7 +284,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25e</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25f</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -325,7 +325,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
             <select id="laps"><option value="3" selected>Quick demo: 3 laps</option><option value="5">Longer: 5 laps</option><option value="7">Full game: 7 laps (about 75 minutes)</option></select></label>
           <label class="chk"><input type="checkbox" id="simple" checked> Simple first game (no Stock Exchange)</label>
           <label class="chk"><input type="checkbox" id="bling" checked> Bling (sneakers, smartphone, gold chain)</label>
-          <div class="ab" id="abRows"><b>Try it both ways</b><div class="abr"><span>Ration card from</span><label class="chk"><input type="checkbox" id="ratA" checked> A: Toll Bridge</label><label class="chk"><input type="checkbox" id="ratB"> B: Lake House</label></div><div class="abr"><span>Pair up at START</span><label class="chk"><input type="checkbox" id="prA" checked> A: yes</label><label class="chk"><input type="checkbox" id="prB"> B: no</label></div><div class="abr"><span>Bling starts in the</span><label class="chk"><input type="checkbox" id="blwA" checked> A: East</label><label class="chk"><input type="checkbox" id="blwB"> B: West</label></div><div class="abr"><span>Smartphone roll</span><label class="chk"><input type="checkbox" id="phA" checked> A: keep bigger</label><label class="chk"><input type="checkbox" id="phB"> B: keep new</label></div></div>
+          <div class="ab" id="abRows"><b>Try it both ways</b><div class="abr"><span>Ration card from</span><label class="chk"><input type="checkbox" id="ratA" checked> A: Toll Bridge</label><label class="chk"><input type="checkbox" id="ratB"> B: Lake House</label></div><div class="abr"><span>Pair up at START</span><label class="chk"><input type="checkbox" id="prA" checked> A: yes</label><label class="chk"><input type="checkbox" id="prB"> B: no</label></div><div class="abr"><span>Bling starts in the</span><label class="chk"><input type="checkbox" id="blwA" checked> A: East</label><label class="chk"><input type="checkbox" id="blwB"> B: West</label></div><div class="abr"><span>Smartphone roll</span><label class="chk"><input type="checkbox" id="phA" checked> A: keep bigger</label><label class="chk"><input type="checkbox" id="phB"> B: keep new</label></div><div class="abr"><span>Ending</span><label class="chk"><input type="checkbox" id="endA" checked> A: first to finish</label><label class="chk"><input type="checkbox" id="endB"> B: under 16</label></div></div>
           <label class="chk" hidden><input type="checkbox" id="eqbot"> Play with the Equalizer Bot 🤖</label>
           <label class="chk"><input type="checkbox" id="pause" checked> Pause on my money moves and on each bot step (press Continue)</label>
           <label for="speed">Bot speed
@@ -355,7 +355,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
         <li><b>Go back 3</b> (4 of 30 cards, or Neighborhood Watch and Repo Man): the square you land on counts, good or bad, with no more moving that turn. You never go back past START, the Toll Bridge or Crony Island.</li>
         <li><b>Lap Clock:</b> the ring around the event cards. The gold chip moves up one when the leader finishes a lap.</li>
         <li><b>One piece per square</b> (START excepted): land where a player already is, and you move ahead to the next free square and do that one. Sent back onto a taken square? Keep going back to the next free one, and that square counts.</li>
-        <li><b>End:</b> the first to finish the last lap wins. Cross the finish and you keep 2 coins and give all the rest to the player in last place: you can't take it with you. The round is played out for the other places. Out of coins and savings: you're out of the game.</li>
+        <li><b>End:</b> the first to finish the last lap wins. Cross the finish and you keep 2 coins and give all the rest to the player in last place: you can't take it with you. The round is played out for the other places. Out of coins and savings: you're out of the game. <b>Setup choice B:</b> after your last lap you win only once you have less than the 16 you started with, stack and savings together, at the end of any turn. Until then: no START pay, you start each turn by giving your biggest coin to last place (or to the bank once everyone has finished the laps), and you may buy bling on any square (the side rule still counts).</li>
       </ul>
     </section>
   </aside>
@@ -469,7 +469,7 @@ function check(g){ if (g !== gid) throw new Abort(); }
 
 // Owner, 2026-12-25 (log #167): each later player starts 2 squares further ahead, to even out going first.
 // Open questions to compare, picked in the setup. false = A, true = B.
-const AB = [['rat','Ration card','from the Toll Bridge','from the Lake House'],['pr','pair up at START','yes','no'],['blw','bling starts in the','East','West'],['ph','smartphone','keep the bigger roll','keep the new roll']];
+const AB = [['rat','Ration card','from the Toll Bridge','from the Lake House'],['pr','pair up at START','yes','no'],['blw','bling starts in the','East','West'],['ph','smartphone','keep the bigger roll','keep the new roll'],['end','ending','first to finish','finish and get under 16']];
 const abText = () => AB.map(x => `${x[1]}: ${S.ab[x[0]] ? 'B, ' + x[3] : 'A, ' + x[2]}`).join('; ');
 function newState(seats, laps, simple){
   const bank = {...BOX};
@@ -872,12 +872,12 @@ function renderBoard(){
   if (hk.length) { const c = CARDS[hk[hk.length - 1].hike]; hc.innerHTML = `<b>Price Hike</b><span class="pic">${c.pic}</span><strong>West pays double</strong><span>until ${esc(hk.map(q => q.name).join(' and '))}’s next turn</span>`; }
   const lead = Math.max(...S.players.map(q => q.laps));
   renderRing(Math.min(lead, S.target));
-  $('#lapInfo').textContent = S.endRound ? 'Last round!' : `Leader: lap ${lead} of ${S.target}`;
+  $('#lapInfo').textContent = S.endRound ? 'Last round!' : `Leader: lap ${Math.min(lead, S.target)} of ${S.target}`;
   $('#bankInfo').textContent = `Bank ${bankValue() - S.slush - S.crony} free · ${S.bank[1]}×1 ${S.bank[2]}×2 ${S.bank[4]}×4`;
 }
 // Lap Clock: squares 0 to the last lap around the event cards; the chip follows the leader.
 function renderRing(lead){
-  const ring = $('#ring'), at = {7:[[1,2],[1,3],[2,3],[3,3],[3,2],[3,1],[2,1],[1,1]], 3:[[1,2],[2,3],[3,2],[2,1]]}[S.target];
+  const ring = $('#ring'), at = {7:[[1,2],[1,3],[2,3],[3,3],[3,2],[3,1],[2,1],[1,1]], 5:[[1,2],[1,3],[3,3],[3,2],[3,1],[1,1]], 3:[[1,2],[2,3],[3,2],[2,1]]}[S.target];
   ring.querySelectorAll('.lap').forEach(e => e.remove());
   if (!at) return;
   at.forEach(([r, c], k) => ring.insertAdjacentHTML('beforeend', `<span class="lap ${k === lead ? 'on' : k < lead ? 'past' : k === S.target ? 'end' : ''}" style="grid-row:${r};grid-column:${c}" title="Lap Clock: ${k === lead ? 'the leader has finished lap ' + k : 'lap ' + k}">${k}</span>`));
@@ -908,8 +908,8 @@ function renderPlayers(){
     return `<div class="pl ${p.id === S.turn && !S.over ? 'now' : ''} ${p.out ? 'out' : ''}">
       <div class="plh"><span class="dot" style="background:${p.color}"></span><strong>${esc(p.name)}</strong>${p.bot ? ' <span class="botTag">bot</span>' : ''}
         ${p.out ? '<span class="half" style="background:#596267">Out</span>' : `<span class="half ${h}">${h === 'W' ? 'West · coin value' : 'East · each coin 1'}</span>`}
-        ${p.hike !== null ? '<span class="tag hk">Price Hike</span>' : ''}${p.again !== null ? '<span class="tag ag">Roll Again</span>' : ''}${p.prot ? '<span class="tag pr">Protected</span>' : ''}${p.skip ? '<span class="tag sk">In line</span>' : ''}${p.bling.map(k => `<span class="tag bl" title="${BLING[k].d}">${BLING[k].e} ${BLING[k].n}${k !== 'g' && !p.perk ? ' (used)' : ''}</span>`).join('')}${p.fin ? '<span class="tag fi">Finished</span>' : ''}${p.rc ? `<span class="tag rc">${plural(p.rc, 'ration card')}</span>` : ''}</div>
-      <div class="stats"><span>Laps <b>${p.laps}/${S.target}</b></span><span>Money <b>${money(p)}</b></span><span>Property <b>${props(p)}</b></span><span>At <b>${esc(where(p))}</b></span></div>
+        ${p.hike !== null ? '<span class="tag hk">Price Hike</span>' : ''}${p.again !== null ? '<span class="tag ag">Roll Again</span>' : ''}${p.prot ? '<span class="tag pr">Protected</span>' : ''}${p.skip ? '<span class="tag sk">In line</span>' : ''}${p.bling.map(k => `<span class="tag bl" title="${BLING[k].d}">${BLING[k].e} ${BLING[k].n}${k !== 'g' && !p.perk ? ' (used)' : ''}</span>`).join('')}${p.fin ? '<span class="tag fi">Finished</span>' : ''}${mustSpend(p) ? `<span class="tag fi">Get under ${LIMIT}</span>` : ''}${p.rc ? `<span class="tag rc">${plural(p.rc, 'ration card')}</span>` : ''}</div>
+      <div class="stats"><span>Laps <b>${Math.min(p.laps, S.target)}/${S.target}</b></span><span>Money <b>${money(p)}</b></span><span>Property <b>${props(p)}</b></span><span>At <b>${esc(where(p))}</b></span></div>
       <div class="row ${flip ? 'flip' : ''}"><span class="lbl">TOP ›</span>${stackHTML(p)}</div>
       <div class="row"><span class="lbl">SAVINGS</span>${p.vault.map(v => coinHTML(v, false, true)).join('') || '<span class="lbl">–</span>'}
         ${S.simple ? '' : `<span class="lbl" style="margin-left:8px">STOCKS</span>${p.pile ? `<b>${p.pile}</b>` : '<span class="lbl">–</span>'}`}</div>
@@ -1165,7 +1165,7 @@ async function shop(p){
   const can = Object.keys(BLING).filter(k => { const h = holder(k); return h !== p && !(h && h.fin) && (anySide() || blingAt(k) !== side(p)) && sum(p.stack) > blingCost(k); });
   if (!can.length) return;
   const hk = mult() > 1 ? ' Price Hike: the bank charges double.' : '';
-  const pick = await choose(p, `Payday! Want some bling${anySide() ? '' : ` from the ${side(p) === 'W' ? 'East' : 'West'} Side`}?${hk} It's now or wait for your next payday. You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and ${anySide() ? 'the other player' : 'a player on the opposite side'} can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${k === 't' && S.ab.ph ? 'once a lap, roll again but keep the new total' : BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
+  const pick = await choose(p, `${mustSpend(p) ? `You have ${money(p)}. Get under ${LIMIT} to win!` : 'Payday!'} Want some bling${anySide() ? '' : ` from the ${side(p) === 'W' ? 'East' : 'West'} Side`}?${hk} ${mustSpend(p) ? 'Until you win, you may buy on any square.' : "It's now or wait for your next payday."} You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and ${anySide() ? 'the other player' : 'a player on the opposite side'} can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${k === 't' && S.ab.ph ? 'once a lap, roll again but keep the new total' : BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
     [{label:'No thanks', v:'none', alt:true}].concat(can.map(k => { const h = holder(k); return {label:h ? `Take ${h.name}'s ${BLING[k].e} ${BLING[k].n} (pay them ${blingCost(k)})` : `${BLING[k].e} ${BLING[k].n} (${blingCost(k)})`, v:k}; })),
     () => botBling(p, can));
   if (pick === 'none') return;
@@ -1184,6 +1184,7 @@ async function shop(p){
   render();
 }
 function botBling(p, can){
+  if (tooRich(p) && p.laps >= S.target - 1) { const k = can.filter(k => blingCost(k) < sum(p.stack)).sort((a, b) => blingCost(b) - blingCost(a))[0]; if (k) return k; }   // ending B: spend it down
   const ok = k => can.includes(k) && blingCost(k) <= 6 && sum(p.stack) >= blingCost(k) + 4;
   if (!p.bling.some(k => k !== 'g')) { const k = ['t', 's'].find(ok); if (k) return k; }
   return p.bot && ok('g') && Math.random() < .3 ? 'g' : 'none';   // bots give in to the gold chain now and then
@@ -1205,12 +1206,29 @@ function crossFinish(p){
   } else { putCoins(give); log(`You can't take it with you: ${p.name} keeps ${listCoins(p.stack)}.${give.length ? ' Nobody is left behind, so the rest goes to the bank.' : ''}`, 'big'); }
   render();
 }
+// Ending B, a setup choice under test (owner, 2026-12-25, log #173): laps done, but you only win once you hold less than you started with.
+const LIMIT = sum(START_CARRY) + sum(START_SAVE);
+const lapsDone = p => p.laps >= S.target;
+const tooRich = p => !!S.ab.end && money(p) >= LIMIT;
+const mustSpend = p => tooRich(p) && lapsDone(p) && !p.out;
+function giveAway(p){   // start of each extra turn: your biggest coin goes to last place
+  const from = p.stack.length > 1 ? p.stack : p.vault.length ? p.vault : null; if (!from) return;
+  const last = inPlay().filter(q => q !== p && !lapsDone(q)).sort((a, b) => a.laps - b.laps || a.pos.i - b.pos.i)[0];
+  const c = Math.max(...from); from.splice(from.indexOf(c), 1);
+  let to = last ? `gives ${coinWord(c)} to ${last.name}, in last place` : `gives ${coinWord(c)} to the bank, because everyone has finished the laps`;
+  if (!last) putCoins([c]);
+  else if (last.stack.length < CARRY) { last.stack.push(c); if (last.mode === 'W') sortStack(last); }
+  else if (last.vault.length < SAVE) last.vault.push(c);
+  else { putCoins([c]); to = `gives ${coinWord(c)} to the bank, because ${last.name} has no room`; }
+  log(`You can't take it with you: ${p.name} ${to}. ${p.name} now has ${money(p)}.`, 'big'); render();
+}
 async function passStart(p){
   p.laps++;
-  log(`${p.name} passes START: lap ${p.laps} of ${S.target}.`, 'big');
+  log(`${p.name} passes START: lap ${Math.min(p.laps, S.target)} of ${S.target}.`, 'big');
   render();
   p.perk = true;
-  if (p.laps >= S.target) { crossFinish(p); return; }
+  if (lapsDone(p) && !S.ab.end) { crossFinish(p); return; }
+  if (lapsDone(p)) { log(`${p.name} has finished the laps${tooRich(p) ? `, but still has ${money(p)}. Get under ${LIMIT} to win!` : ` and has ${money(p)}.`} No START pay now.`, 'big'); return; }
   // Owner, 2026-12-23 (S2 A, D): take ALL your savings back, or none, only if they all fit in your 6-coin stack. No saving at START.
   if (p.vault.length && p.stack.length + p.vault.length <= CARRY) {
     const pick = await choose(p, `Savings: your stack is ${listCoins(p.stack)}, savings ${listCoins(p.vault)}. They all fit, so you may take them all back now. Savings are safe from grabs and robbers, but a Price Hike drawn with 4 or more in savings costs your smallest one.`,
@@ -1417,7 +1435,8 @@ async function playTurn(){
   say(p, `Moving ${total + extra}…`);
   // 5. move and do the square
   if (p.pos.path !== 'L') await moveShort(p, total + extra);
-  else { const r = await moveLoop(p, total + extra); if (!p.out) await landLoop(p); }
+  else { const r = await moveLoop(p, total + extra); if (!p.out) await landLoop(p);
+    if (mustSpend(p) && p.pos.path === 'L' && SQ[p.pos.i].t !== 'J') await shop(p); }
   check(g);
   await flushNotes();
   if (p.out || S.over) return;
@@ -1430,7 +1449,9 @@ async function loop(){
   try {
     while (!S.over) {
       if (alive().length <= 1) return finish('last');
+      { const p = S.players[S.turn]; if (mustSpend(p)) giveAway(p); }
       await playTurn(); check(g); await flushNotes(); check(g);
+      if (S.ab.end) { const w = [S.players[S.turn], ...S.players].find(q => !q.out && lapsDone(q) && !tooRich(q)); if (w) { w.fin = 1; return finish('laps'); } }
       if (alive().length <= 1) return finish('last');
       const nx = nextSeat(S.turn);
       if (S.endRound && (!nx || nx.id <= S.turn)) return finish('laps');
@@ -1445,7 +1466,7 @@ function finish(reason){
   const ins = alive();
   const order = (a, b) => (a.out - b.out) || ((a.fin || 99) - (b.fin || 99)) || b.laps - a.laps || b.pos.i - a.pos.i;
   const rank = [...ins].sort(order), w = rank[0], shared = [w];
-  const why = reason === 'last' && !w.fin ? 'last player with coins' : `first to finish lap ${S.target}`;
+  const why = reason === 'last' && !w.fin ? 'last player with coins' : S.ab.end ? `first to finish ${S.target} laps with less than ${LIMIT}` : `first to finish lap ${S.target}`;
   log(`Game over! ${shared.map(q => q.name).join(' and ')} win${shared.length > 1 ? '' : 's'} (${why}).`, 'big');
   if (TEST) { window.__done = (window.__done || 0) + 1; window.__winners = (window.__winners || []).concat(w.bot ? 'bot' : 'p'); return; }
   render();
