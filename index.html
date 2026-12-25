@@ -270,7 +270,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25c</span>
+  <span class="draft">Demo · v12.25d</span>
 </header>
 
 <div class="wrap">
@@ -283,7 +283,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25c</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25d</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -342,10 +342,11 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
         <li><b>Your turn:</b> roll 2 dice. Then you may spend up to 2 hearts you hold (+1 square each; the giver takes a 1 coin, worth 1, from the bank), and move. Do your square.</li>
         <li><b>West Side</b> (30–39, 0–9): small coins on top; pay coin value with any coins, change from the bank. <b>Toll Bridge (10):</b> first you may put coins in savings, but keep at least 1. Then coin up: every pair you carry trades up (two 1s make a 2, two 2s make a 4), and the stack flips, big coins on top. <b>East Side</b> (10–29): always pay just your top coin, whatever it's worth, even if a card says 2. East pay arrives in 1s at the bottom. <b>Crony Island (30):</b> flip back, small on top.</li>
         <li><b>Paying a player on the other side:</b> they roll a die for each 1 and take that coin, counting from the top. Landing on your 0 coin takes nothing.</li>
+        <li><b>Head start:</b> the first player starts on START, the second 2 squares ahead, the third 4 and the fourth 6, to make up for going later.</li>
         <li><b>START:</b> lap +1. First you may take <b>all</b> your savings back, or none, only if they all fit in your stack. Then you may pair up coins (two 1s make a 2, two 2s make a 4). Then collect a 1, a 1 and a 2, and give your heart to a player behind you.</li>
         <li><b>West property:</b> land on an unowned one with the money and you buy it for 2 (you must keep a coin). Others pay you 1 rent, and each one adds 1 to your West job pay (up to 3 in all). <b>With 2 players,</b> each starts with 2 properties, free.</li>
         <li><b>Ration cards:</b> there are always 4. Everyone starts with 1, and any left over start in the Slush Fund. Pass the Toll Bridge (10) or the Lake House (20) and take one from the Slush Fund, if there is one. Owe an East fee? Hand in a card instead of your top coin; it goes to the Slush Fund. A card can pay the Clinic bribe too. At Crony Island (30), turn in any you still hold.</li>
-        <li><b>Bling:</b> there is only one of each: 👟 Sneakers, 2: 1 extra square. 📱 Smartphone, 2: roll again, keep the bigger total. 🔗 Gold chain, 4: just for show. Unsold pieces wait in the East. You may only buy when you <b>land on a payday</b> (7, 13, 24, 27, 33, 39) on the <b>opposite side</b> from the piece, and only after you have been through the East once. Buy an unsold one from the bank, or <b>take one over</b>: pay its owner 1 more than it last cost, and they must hand it over. Pay its number with any coins, on either side. You must keep a coin. One deal per payday, two pieces at most, and a perk works once a lap even if you own two. The bank never buys bling back. It can be stolen at 26 or 36, and drawing a Price Hike sends one of your pieces back to the bank at its starting price.</li>
+        <li><b>Bling:</b> there is only one of each: 👟 Sneakers, 2: 1 extra square. 📱 Smartphone, 2: roll again, keep the bigger total. 🔗 Gold chain, 4: just for show. Unsold pieces wait in the East. You may only buy when you <b>land on a payday</b> (7, 13, 24, 27, 33, 39) on the <b>opposite side</b> from the piece (with 2 players, either side will do), and only after you have been through the East once. Buy an unsold one from the bank, or <b>take one over</b>: pay its owner 1 more than it last cost, and they must hand it over. Pay its number with any coins, on either side. You must keep a coin. One deal per payday, two pieces at most, and a perk works once a lap even if you own two. The bank never buys bling back. It can be stolen at 26 or 36, and drawing a Price Hike sends one of your pieces back to the bank at its starting price.</li>
         <li><b>Funds:</b> East fees go into the Slush Fund; the Lake House (20) splits it (lander 2 shares, everyone else 1) in the biggest coins; the bank makes change so every share is paid, and what doesn't fit your stack stays in the fund. West insider fees go into the Crony Fund; Crony Island pays it to a lander who owns a West property, and what doesn't fit your stack stays in the fund. When the bank runs low, the Slush Fund feeds it.</li>
         <li><b>Clinic (29):</b> wait a turn and also take 1 coin, or bribe your top coin into the Slush Fund, for a Protected token that blocks one bad thing. <b>Stock Exchange (32):</b> invest 1–3 coins; each later turn roll: 1–2 crash, 3–6 double, then cash out or ride; cash out at 12.</li>
         <li><b>Price Hike</b> (8 of 30 cards): the card sits face up on the West Side, and West prices double, until the drawer's next turn, and every Stock Exchange pile crashes. Inflation: if the drawer holds 4 or more coins in savings, they lose their smallest one.</li>
@@ -464,12 +465,13 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 class Abort extends Error {}
 function check(g){ if (g !== gid) throw new Abort(); }
 
+// Owner, 2026-12-25 (log #167): each later player starts 2 squares further ahead, to even out going first.
 function newState(seats, laps, simple){
   const bank = {...BOX};
   const players = seats.map((s, i) => {
     for (const c of START_CARRY.concat(START_SAVE)) bank[c]--;
     return {id:i, name:s.name, bot:s.bot, color:COLORS[i], stack:[...START_CARRY], vault:[...START_SAVE], pile:0,
-      pos:{path:'L', i:0}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, perk:true};
+      pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, perk:true};
   });
   return { players, bank, slush:0, crony:0, cards:Math.max(0, 4 - seats.length), price:{}, owners:{}, bot:20, target:laps, simple, turn:0, endRound:false, over:false,
     deck:shuffle([...CARDS.keys()]), discard:[], log:[], card:null, pause:true, notes:[] };
@@ -1149,12 +1151,14 @@ const blingCost = k => holder(k) ? S.price[k] + 1 : BLING[k].c * mult();
 // Owner, 2026-12-25 (log #163): only when you land on a payday, and only from the opposite side. Unsold pieces wait in the East.
 // Nobody buys until they have been through the East and back to the West once.
 const blingAt = k => { const h = holder(k); return h ? side(h) : 'E'; };
+// With only two players, either side will do (log #168).
+const anySide = () => S.players.length === 2;
 async function shop(p){
   if (!S.bling || p.out || p.fin || !p.been || p.bling.length >= 2) return;
-  const can = Object.keys(BLING).filter(k => { const h = holder(k); return h !== p && !(h && h.fin) && blingAt(k) !== side(p) && sum(p.stack) > blingCost(k); });
+  const can = Object.keys(BLING).filter(k => { const h = holder(k); return h !== p && !(h && h.fin) && (anySide() || blingAt(k) !== side(p)) && sum(p.stack) > blingCost(k); });
   if (!can.length) return;
   const hk = mult() > 1 ? ' Price Hike: the bank charges double.' : '';
-  const pick = await choose(p, `Payday! Want some bling from the ${side(p) === 'W' ? 'East' : 'West'} Side?${hk} It's now or wait for your next payday. You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and a player on the opposite side can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
+  const pick = await choose(p, `Payday! Want some bling${anySide() ? '' : ` from the ${side(p) === 'W' ? 'East' : 'West'} Side`}?${hk} It's now or wait for your next payday. You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and ${anySide() ? 'the other player' : 'a player on the opposite side'} can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
     [{label:'No thanks', v:'none', alt:true}].concat(can.map(k => { const h = holder(k); return {label:h ? `Take ${h.name}'s ${BLING[k].e} ${BLING[k].n} (pay them ${blingCost(k)})` : `${BLING[k].e} ${BLING[k].n} (${blingCost(k)})`, v:k}; })),
     () => botBling(p, can));
   if (pick === 'none') return;
