@@ -189,7 +189,14 @@ details.setup[open] summary::after{content:" –"}
 .rules ul{margin:6px 0 0;padding-left:18px}
 .rules li{margin:4px 0}
 .rules b{color:var(--ink)}
-.winner{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,24,27,.55);z-index:50;padding:20px}
+.recap{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,24,27,.55);z-index:70;padding:12px}
+.recap .box{width:min(960px,100%);max-height:100%;overflow:auto;padding:14px 18px} .rtop{display:flex;justify-content:space-between;align-items:center;gap:12px} .rtop h2{font-size:28px;margin:0}
+.rhi{margin:8px 0 10px;padding-left:1.2em;font:600 16px/1.35 var(--f-body)} .rwrap{overflow-x:auto} .recap table{width:100%;border-collapse:collapse;font:500 13px/1.25 var(--f-body)}
+.recap th,.recap td{text-align:left;padding:3px 8px;border-top:1px solid rgba(20,24,27,.18);vertical-align:top} .recap thead th{border-top:0;font-size:12px} .recap tbody th{font-weight:600;white-space:nowrap} .recap td:nth-child(2){font-weight:700;background:rgba(233,212,138,.35)}
+.rnote{font:500 12px/1.35 var(--f-body);margin:8px 0 0} @media(max-width:560px){.recap tbody th{white-space:normal;min-width:104px;position:sticky;left:0;background:var(--paper)} .recap td{min-width:92px}}
+html.tv .recap{padding:var(--tvpad,0)} html.tv .recap .box{zoom:var(--tvz,1);width:100%;height:100%;max-height:540px;padding:8px 14px} html.tv .recap .rtop h2{font-size:24px} html.tv .recap .btn{min-height:34px;padding:5px 12px;font-size:14px}
+html.tv .rhi{margin:4px 0 6px;font-size:15px;line-height:1.3} html.tv .recap th,html.tv .recap td{padding:1.5px 8px;line-height:1.2} html.tv .rnote{font-size:11px;margin:5px 0 0}
+.winner{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,24,27,.55);z-index:65;padding:20px}
 .winner .box{max-width:460px;text-align:center;box-shadow:8px 8px 0 var(--ink)}
 .winner h2{font-size:40px}
 .winner ol{text-align:left;font:500 14px/1.5 var(--f-mono)}
@@ -271,7 +278,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25f</span>
+  <span class="draft">Demo · v12.25g</span>
 </header>
 
 <div class="wrap">
@@ -284,7 +291,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25f</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25g</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -333,6 +340,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
           <label class="tvOnly" for="tvSize">Screen size
             <select id="tvSize"><option value="100">100%</option><option value="99">99%</option><option value="98">98%</option><option value="97">97%</option><option value="96">96%</option><option value="95">95%</option><option value="94">94%</option><option value="93">93%</option><option value="92">92%</option><option value="91">91%</option><option value="90">90%</option><option value="89">89%</option><option value="88">88%</option><option value="87">87%</option><option value="86">86%</option><option value="85">85%</option></select></label>
           <button class="btn" type="submit">Start new game</button>
+          <button class="btn alt" id="recapBtn" type="button">Game recap</button>
           <button class="btn alt tvNew" id="tvBack" type="button">Back to the game</button>
         </form>
       </details>
@@ -361,6 +369,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
   </aside>
 </div>
 <div id="winner"></div>
+<div id="recap"></div>
 
 <script>
 /* =================== DATA (design doc, Dec 21: Section 1, 3.3, 3.4, 5.7) =================== */
@@ -479,7 +488,7 @@ function newState(seats, laps, simple){
       pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, east:false, perk:true};
   });
   return { players, bank, slush:0, crony:0, cards:Math.max(0, 4 - seats.length), price:{}, owners:{}, bot:20, target:laps, simple, turn:0, endRound:false, over:false,
-    deck:shuffle([...CARDS.keys()]), discard:[], log:[], card:null, pause:true, notes:[] };
+    st:newStats(), deck:shuffle([...CARDS.keys()]), discard:[], log:[], card:null, pause:true, notes:[] };
 }
 
 /* =================== HELPERS =================== */
@@ -488,6 +497,8 @@ const sideOf = pos => pos.path === 'L' ? sideAt(pos.i) : pos.path;
 const side = p => sideOf(p.pos);
 const cur = () => S.players[S.turn];
 const alive = () => S.players.filter(p => !p.out);
+// Owner, 2026-12-25: statistics for the recap page.
+const newStats = () => ({t0:Date.now(), turns:0, fee:0, card:0, trips:0, eNet:0, legs:0, wNet:0, buy:0, take:0, moves:{s:0, t:0, g:0}, bought:{}, top:null, steal:0, phone:0, shoes:0, hearts:0, hikes:0, splits:0, split:0, lake:null, lost:0, first:null, worst:null, best:null, out:[]});
 const mult = () => S.players.some(q => q.hike !== null) ? 2 : 1;
 const props = p => Object.values(S.owners).filter(id => id === p.id).length;
 const money = p => sum(p.stack) + sum(p.vault) + p.pile;
@@ -589,6 +600,7 @@ function syncSide(p){
   if (s === p.mode || p.out) return;
   if (s === 'E') { pairUp(p); }
   else {
+    { const m = money(p); if (p.tripM !== undefined) { const d = m - p.tripM; S.st.trips++; S.st.eNet += d; if (!S.st.worst || d < S.st.worst.d) S.st.worst = {n:p.name, d}; } p.legM = m; }
     p.mode = 'W'; p.been = true; sortStack(p);
     if (p.rc) { S.cards += p.rc; log(`${p.name} turns in ${plural(p.rc, 'ration card')} at Crony Island: back to the Slush Fund.`); p.rc = 0; }
     log(`${p.name} is back on the West Side and flips the stack: small coins on top.`);
@@ -597,6 +609,7 @@ function syncSide(p){
 // Coin up at the Toll Bridge: every pair you carry trades up (two 1s make a 2, two 2s make a 4), then flip: big coins on top.
 function pairUp(p){
   const before = listCoins(p.stack); let n = 0;
+  const m0 = money(p); if (p.legM !== undefined) { const d = m0 - p.legM; S.st.legs++; S.st.wNet += d; if (!S.st.best || d > S.st.best.d) S.st.best = {n:p.name, d}; } p.tripM = m0;
   const cnt = v => p.stack.filter(c => c === v).length;
   const trade = (a, b) => { for (let k = 0; k < 2; k++) p.stack.splice(p.stack.indexOf(a), 1); S.bank[a] += 2; S.bank[b]--; p.stack.push(b); n++; };
   while (cnt(1) >= 2 && S.bank[2] > 0) trade(1, 2);
@@ -636,6 +649,7 @@ function checkOut(p){
   if (p.again !== null) { S.discard.push(p.again); p.again = null; }
   if (p.hike !== null) { S.discard.push(p.hike); p.hike = null; }
   p.prot = false; S.cards += p.rc; p.rc = 0; p.bling = [];
+  S.st.out.push(p.name);
   log(`${p.name} is out of coins and savings: out of the game. Property is freed and hearts go home.`, 'big');
   render();
 }
@@ -669,10 +683,11 @@ async function charge(p, base, to, why, dbl = true){
     for (let k = 0; k < amt; k++) await grab(p, to);
     checkOut(p); render(); return;
   }
+  if (h === 'E') S.st.fee++;
   if (h === 'E' && p.rc > 0) {
     const pick = await choose(p, `East payment${why ? ': ' + why : ''}. Hand in a ration card, or pay your top coin (${p.stack.length ? p.stack[0] : 'from savings'})? You hold ${plural(p.rc, 'ration card')}.`,
       [{label:'Use a ration card', v:'card'}, {label:`Pay top coin${p.stack.length ? ` (${p.stack[0]})` : ''}`, v:'coin', alt:true}], () => 'card');
-    if (pick === 'card') { p.rc--; S.cards++; log(`${p.name} hands in a ration card ${why || ''}: no coin to pay. The card goes to the Slush Fund.`, 'big'); render(); return; }
+    if (pick === 'card') { S.st.card++; p.rc--; S.cards++; log(`${p.name} hands in a ration card ${why || ''}: no coin to pay. The card goes to the Slush Fund.`, 'big'); render(); return; }
   }
   if (h === 'W') await payWest(p, amt, to, (why || '') + hk);
   else payEast(p, amt, to, why);
@@ -985,7 +1000,7 @@ async function drawCard(p, noMove){
   let keep = false;
   if (c.k === 'hike') {
     if (p.hike !== null) S.discard.push(p.hike);
-    p.hike = id; keep = true;
+    p.hike = id; keep = true; S.st.hikes++;
     // Owner, 2026-12-22 (gentle D): inflation shrinks money that sits still.
     if (p.vault.length >= 4) { const m = Math.min(...p.vault); p.vault.splice(p.vault.indexOf(m), 1); putCoins([m]); log(`Inflation: ${p.name} holds ${p.vault.length + 1} coins in savings and loses the smallest (${coinWord(m)}) to the bank.`, 'big'); }
     if (p.bling.length) {
@@ -1015,6 +1030,7 @@ async function drawCard(p, noMove){
 async function splitSlush(lander){
   const ins = inPlay(), shares = ins.length + 1, one = Math.floor(S.slush / shares);
   if (one < 1) { log(`Lake House: the Slush Fund (${S.slush}) is too small to split.`); return; }
+  S.st.splits++; S.st.split += S.slush; if (!S.st.lake || S.slush > S.st.lake.v) S.st.lake = {n:lander.name, v:S.slush};
   log(`Lake House! ${lander.name} splits the Slush Fund (${S.slush}): ${2 * one} for ${lander.name}, ${one} for everyone else.`, 'big');
   for (const q of ins) {
     // Owner, 2026-12-22: pay in the biggest coins; whatever doesn't fit (stack 6, savings 6) stays in the fund.
@@ -1081,7 +1097,7 @@ async function landLoop(p, noMove = false){
       if (pick === 'none') { log(`${p.name} lets ${t.name} be.`); break; }
       if (blocked(t, pick !== 'back' ? 'the robbery' : 'the send-back')) break;
       if (pick === 'back') { log(`${p.name} sends ${t.name} back 3.`); if (moveBack(t, 3)) { log(`${t.name} does that square, with no more moving this turn.`); await landLoop(t, true); } }
-      else if (pick !== 'rob') { const k = pick[1]; t.bling = t.bling.filter(x => x !== k); p.bling.push(k); log(`${p.name} steals ${t.name}'s ${BLING[k].e} ${BLING[k].n}!`, 'big'); render(); }
+      else if (pick !== 'rob') { const k = pick[1]; t.bling = t.bling.filter(x => x !== k); p.bling.push(k); S.st.steal++; S.st.moves[k]++; log(`${p.name} steals ${t.name}'s ${BLING[k].e} ${BLING[k].n}!`, 'big'); render(); }
       else { const c = t.stack.shift(); addCoins(p, [c]); log(`${p.name} robs ${coinWord(c)} from the top of ${t.name}'s stack.`, 'big'); }
       break;
     }
@@ -1170,6 +1186,7 @@ async function shop(p){
     () => botBling(p, can));
   if (pick === 'none') return;
   const h = holder(pick), cost = blingCost(pick), b = BLING[pick];
+  S.st[h ? 'take' : 'buy']++; S.st.moves[pick]++; if (!S.st.top || cost > S.st.top.c) S.st.top = {k:pick, c:cost, n:p.name};
   if (h) {
     const all = p.stack; p.stack = []; putCoins(all);
     p.stack = takeCoins(sum(all) - cost, false); const pay = takeCoins(cost, false); sortStack(p); overflowFix(p);
@@ -1227,6 +1244,7 @@ async function passStart(p){
   log(`${p.name} passes START: lap ${Math.min(p.laps, S.target)} of ${S.target}.`, 'big');
   render();
   p.perk = true;
+  if (p.laps === S.target) { p.doneM = money(p); if (!S.st.first) S.st.first = {id:p.id, m:p.doneM}; }
   if (lapsDone(p) && !S.ab.end) { crossFinish(p); return; }
   if (lapsDone(p)) { log(`${p.name} has finished the laps${tooRich(p) ? `, but still has ${money(p)}. Get under ${LIMIT} to win!` : ` and has ${money(p)}.`} No START pay now.`, 'big'); return; }
   // Owner, 2026-12-23 (S2 A, D): take ALL your savings back, or none, only if they all fit in your 6-coin stack. No saving at START.
@@ -1254,7 +1272,7 @@ async function passStart(p){
   }
   // then collect (owner, Dec 25: savings back, then pair up, then collect)
   const cs = []; for (const c of [1,1,2]) { if (S.bank[c] > 0 && freeValue() >= c) { S.bank[c]--; cs.push(c); } else cs.push(...bankPay(c, true)); }
-  addCoins(p, cs); log(`${p.name} collects ${listCoins(cs)} at START.`);
+  const m1 = money(p) + sum(cs); addCoins(p, cs); S.st.lost += m1 - money(p); log(`${p.name} collects ${listCoins(cs)} at START.`);
   if (p.heartAt === null) {
     const behind = alive().filter(q => q !== p && (q.laps < p.laps || (q.laps === p.laps && q.pos.path === 'L' && q.pos.i < p.pos.i)));
     if (behind.length) {
@@ -1412,13 +1430,13 @@ async function playTurn(){
   if (S.bling && p.perk && p.bling.includes('t')) {
     const use = await choose(p, `You rolled ${total}. Check your smartphone for a better route? Roll 2 dice again and ${S.ab.ph ? 'you must keep the new total' : 'keep the bigger total'}. Works once a lap.`,
       [{label:'📱 Roll again', v:true}, {label:'Keep ' + total, v:false, alt:true}], total <= 6);
-    if (use) { p.perk = false; const d3 = await roll(2, 'Smartphone'); const t3 = d3[0] + d3[1]; log(`${p.name} checks the smartphone: ${t3}, keeps ${S.ab.ph ? t3 : Math.max(total, t3)}.`); total = S.ab.ph ? t3 : Math.max(total, t3); }
+    if (use) { S.st.phone++; p.perk = false; const d3 = await roll(2, 'Smartphone'); const t3 = d3[0] + d3[1]; log(`${p.name} checks the smartphone: ${t3}, keeps ${S.ab.ph ? t3 : Math.max(total, t3)}.`); total = S.ab.ph ? t3 : Math.max(total, t3); }
   }
   if (S.bling && p.perk && p.bling.includes('s') && p.pos.path === 'L') {
     const at = k => { const i = (p.pos.i + total + k) % 40; return `${i} ${name(i)}`; };
     const use = await choose(p, `You rolled ${total}. Use your sneakers for 1 extra square? Works once a lap.`,
       [{label:`👟 Go to ${at(1)}`, v:true}, {label:`Stay with ${at(0)}`, v:false, alt:true}], true);
-    if (use) { p.perk = false; total++; log(`${p.name} runs in the sneakers: +1 square.`); }
+    if (use) { S.st.shoes++; p.perk = false; total++; log(`${p.name} runs in the sneakers: +1 square.`); }
   }
   // 4. hearts, after the roll (owner proposal under test, Dec 21): see where you'd land, then spend up to 2 for +1 square each
   const held = heldBy(p);
@@ -1429,7 +1447,7 @@ async function playTurn(){
     const opts = [{label:`Keep them (land on ${land(0)})`, v:0, alt:true}];
     for (let k = 1; k <= max; k++) opts.push({label:`Spend ${k}: land on ${land(k)}`, v:k});
     extra = await choose(p, `You rolled ${total}. You hold ${plural(held.length, 'heart')}. Spend up to 2 now for +1 square each; each giver takes a 1 coin (worth 1) from the bank as a thank-you.`, opts, max);
-    for (const q of held.slice(0, extra)) { q.heartAt = null; log(`${p.name} spends ${q.name}'s heart: +1 square.`); gain(q, 1, 'a 1 coin as a heart thank-you'); }
+    for (const q of held.slice(0, extra)) { S.st.hearts++; q.heartAt = null; log(`${p.name} spends ${q.name}'s heart: +1 square.`); gain(q, 1, 'a 1 coin as a heart thank-you'); }
   }
   log(`${p.name} rolls ${total}${extra ? ` +${extra} (hearts)` : ''}.`);
   say(p, `Moving ${total + extra}…`);
@@ -1450,7 +1468,7 @@ async function loop(){
     while (!S.over) {
       if (alive().length <= 1) return finish('last');
       { const p = S.players[S.turn]; if (mustSpend(p)) giveAway(p); }
-      await playTurn(); check(g); await flushNotes(); check(g);
+      S.st.turns++; await playTurn(); check(g); await flushNotes(); check(g);
       if (S.ab.end) { const w = [S.players[S.turn], ...S.players].find(q => !q.out && lapsDone(q) && !tooRich(q)); if (w) { w.fin = 1; return finish('laps'); } }
       if (alive().length <= 1) return finish('last');
       const nx = nextSeat(S.turn);
@@ -1461,6 +1479,68 @@ async function loop(){
     }
   } catch (e) { if (!(e instanceof Abort)) { console.error(e); if (TEST) { window.__err = (window.__err || []).concat(String(e && e.stack || e)); } } }
 }
+/* =================== RECAP =================== */
+// The last games are kept in this browser only.
+const REC_KEY = 'fmRecaps'; let recMem = [];
+function loadRecaps(){ try { const a = JSON.parse(localStorage.getItem(REC_KEY)); if (Array.isArray(a)) return a; } catch (e) {} return recMem; }
+function saveRecap(x){ recMem = [x, ...loadRecaps()].slice(0, 20); try { localStorage.setItem(REC_KEY, JSON.stringify(recMem)); } catch (e) {} }
+const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`;
+function makeRecap(w){
+  const t = S.st, others = S.players.filter(q => q !== w), hi = [], add = (score, text) => hi.push([score, text]);
+  const firstP = t.first && S.players[t.first.id], nm = {s:'sneakers', t:'smartphone', g:'gold chain'};
+  if (firstP && firstP !== w) add(95, S.ab.end ? `${firstP.name} finished the laps first with ${t.first.m}, but ${w.name} won by getting under ${LIMIT} first.` : `${firstP.name} finished the laps first, but ${w.name} won.`);
+  if (t.out.length) add(90, `${t.out.join(' and ')} ran out of coins and savings.`);
+  if (S.bling) {
+    const own = holder('g');
+    if (t.moves.g > 1) add(80 + t.moves.g, `The gold chain was bought or taken ${times(t.moves.g)}${own ? ` and ended up with ${own.name}, last price ${S.price.g}` : ''}.`);
+    else if (t.moves.g) add(60, own ? `${own.name} gave in to the gold chain. It cost ${S.price.g} and did nothing.` : 'Someone gave in to the gold chain, then lost it.');
+    else add(35, 'Nobody fell for the gold chain.');
+    for (const k of ['s', 't']) if (t.moves[k] > 1) add(68 + t.moves[k] * 2, `The ${nm[k]} changed hands: bought or taken ${times(t.moves[k])}.`);
+  }
+  if (!S.ab.end && w.fin && !w.out) {
+    const run = others.filter(q => !q.out), tied = run.filter(q => q.fin);
+    if (tied.length) add(75, `${tied.map(q => q.name).join(' and ')} finished in the same round, just after ${w.name}.`);
+    else { const gap = Math.min(...run.filter(q => q.pos.path === 'L').map(q => S.target * 40 - q.laps * 40 - q.pos.i)); if (gap <= 6) add(74, `Close race: ${w.name} won with the next player only ${plural(gap, 'square')} from the finish.`); else if (isFinite(gap) && gap >= 30) add(48, `Runaway win: the next player was still ${gap} squares from the finish.`); }
+  }
+  if (t.lake) add(40 + t.lake.v * 2, `${t.lake.n} split a Slush Fund of ${t.lake.v} at the Lake House.`);
+  if (t.worst && t.worst.d <= -3) add(44 - t.worst.d * 2, `${t.worst.n} lost ${-t.worst.d} on one trip through the East.`);
+  if (t.best && t.best.d >= 4) add(40 + t.best.d * 2, `${t.best.n} gained ${t.best.d} on one trip through the West.`);
+  if (t.fee) add(t.card === t.fee && t.fee > 2 ? 58 : 30, `Ration cards paid ${t.card} of ${plural(t.fee, 'East fee')}.`);
+  if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
+  if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
+  add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); add(3, `${w.name} finished holding ${money(w)}.`);
+  return {at:Date.now(), v:'v12.25g', n:S.players.length, laps:S.target, ab:{...S.ab}, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, lost:t.lost, out:t.out.length,
+    hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
+}
+const signed = x => x === null ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+const REC_ROWS = [
+  ['Game', x => `${x.n} players, ${x.laps} laps`],
+  ['B choices', x => { const b = AB.filter(a => x.ab[a[0]]).map(a => ({rat:'ration', pr:'pair up', blw:'bling side', ph:'smartphone', end:'ending'})[a[0]]); return b.length ? b.join(', ') : 'none, all A'; }],
+  ['Winner', x => `${x.w}, seat ${x.seat}`],
+  ['First to finish laps won', x => x.fw === null ? '–' : x.fw ? 'yes' : 'no'],
+  ['Length', x => `${x.rounds} rounds, ${x.min} min`],
+  ['East fees paid by card', x => x.fee ? `${x.card} of ${x.fee} (${Math.round(x.card / x.fee * 100)}%)` : 'no fees'],
+  ['East money per trip', x => signed(x.e)],
+  ['West money per trip', x => signed(x.wst)],
+  ['Bling bought / taken over', x => x.bling ? `${x.buy} / ${x.take}` : 'off'],
+  ['Top bling price', x => x.top ? `${x.top.c}, ${{s:'sneakers', t:'smartphone', g:'gold chain'}[x.top.k]}` : '–'],
+  ['Phone / sneakers used', x => x.bling ? `${x.phone} / ${x.shoes}` : 'off'],
+  ["Winner's money at the finish", x => x.dm === null ? '–' : x.dm],
+  ['Lost to a full stack at START', x => x.lost],
+  ['Lake House splits', x => x.splits ? `${x.splits}, total ${x.split}` : 'none'],
+  ['Price Hikes / hearts spent', x => `${x.hikes} / ${x.hearts}`],
+  ['Knocked out', x => x.out || 'nobody']];
+function openRecap(){
+  const a = loadRecaps().slice(0, 4), when = x => new Date(x.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+  $('#recap').innerHTML = `<div class="recap"><div class="box"><div class="rtop"><h2>Game recap</h2><button class="btn" id="closeRecap" type="button">Back to setup</button></div>${a.length ? `
+    <ul class="rhi">${a[0].hi.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="rwrap"><table><thead><tr><th scope="col">Last ${a.length > 1 ? a.length + ' games' : 'game'}</th>${a.map((x, i) => `<th scope="col">${i ? '' : 'Latest: '}${esc(when(x))}</th>`).join('')}</tr></thead>
+    <tbody>${REC_ROWS.map(([l, f]) => `<tr><th scope="row">${l}</th>${a.map(x => `<td>${esc(f(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="rnote">Finished games only, saved on this device. Money per trip is what a player gained or lost, on average, crossing that side once.</p>` : '<p>No finished games on this device yet. Play one to the end and its recap shows here.</p>'}</div></div>`;
+  $('#closeRecap').onclick = () => { $('#recap').innerHTML = ''; $('#setup').open = true; if (isTVView()) tvSetup(true); };
+  $('#closeRecap').focus({preventScroll:true});
+}
 function finish(reason){
   S.over = true;
   const ins = alive();
@@ -1468,14 +1548,16 @@ function finish(reason){
   const rank = [...ins].sort(order), w = rank[0], shared = [w];
   const why = reason === 'last' && !w.fin ? 'last player with coins' : S.ab.end ? `first to finish ${S.target} laps with less than ${LIMIT}` : `first to finish lap ${S.target}`;
   log(`Game over! ${shared.map(q => q.name).join(' and ')} win${shared.length > 1 ? '' : 's'} (${why}).`, 'big');
+  const rec = makeRecap(w); if (TEST) window.__rec = rec; else saveRecap(rec);
   if (TEST) { window.__done = (window.__done || 0) + 1; window.__winners = (window.__winners || []).concat(w.bot ? 'bot' : 'p'); return; }
   render();
   say(null, isTVView() ? 'Game over.' : 'Game over. Start a new game below.');
   $('#winner').innerHTML = `<div class="winner"><div class="box"><h2>${esc(shared.map(q => q.name).join(' & '))} win${shared.length > 1 ? '' : 's'}!</h2>
     <p>${esc(why)}. It gets you there. You can’t take it with you.</p><p><small>Played with ${esc(abText())}.</small></p><ol>${[...S.players].sort(order).map(q => `<li>${esc(q.name)}: ${q.out ? 'out' : q.fin ? `finished, holding ${listCoins(q.stack)}` : `${plural(q.laps, 'lap')}, at ${esc(where(q))}`}</li>`).join('')}</ol>
-    <button class="btn" id="closeWin">Close</button></div></div>`;
+    <button class="btn" id="seeRecap">See the game recap</button> <button class="btn alt" id="closeWin">Close</button></div></div>`;
+  $('#seeRecap').onclick = () => { $('#winner').innerHTML = ''; openRecap(); };
   $('#closeWin').onclick = () => { $('#winner').innerHTML = ''; $('#setup').open = true; if (isTVView()) tvSetup(true); };
-  if (isTVView()) $('#closeWin').focus();
+  if (isTVView()) $('#seeRecap').focus();
 }
 
 /* =================== TEST HARNESS =================== */
@@ -1510,7 +1592,8 @@ function tvSetup(open){
 function tvKeys(e){
   const dir = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[e.key];
   if (!isTVView() || !dir) return;
-  const at = document.activeElement, root = $('#winner').firstElementChild || (document.documentElement.classList.contains('tvsetup') ? $('.nbox') : $('.side-panel'));
+  const at = document.activeElement, root = $('#recap').firstElementChild || $('#winner').firstElementChild || (document.documentElement.classList.contains('tvsetup') ? $('.nbox') : $('.side-panel'));
+  if ($('#recap').firstElementChild) { e.preventDefault(); $('#recap .box').scrollTop += dir[1] * 70; return; }
   if (dir[0] && at.matches('input:not([type=checkbox])')) return;
   e.preventDefault();
   if (dir[0] && at.matches('select')) { const n = at.selectedIndex + dir[0]; if (n >= 0 && n < at.options.length) { at.selectedIndex = n; at.dispatchEvent(new Event('change', {bubbles:true})); } return; }
@@ -1549,7 +1632,7 @@ function startGame(seats, laps, simple, pause = true, eq = false, bling = true, 
   S = newState(seats, laps, simple);
   S.pause = pause; S.bling = bling; S.ab = ab;
   if (!eq) S.bot = null;
-  if (!TEST) { buildBoard(); S.card = null; renderCard(); $('#winner').innerHTML = ''; }
+  if (!TEST) { buildBoard(); S.card = null; renderCard(); $('#winner').innerHTML = ''; $('#recap').innerHTML = ''; }
   log(`New game: ${seats.map(s => s.name).join(', ')}. ${laps} laps${simple ? ', simple first game' : ''}. ${abText()}. Later players start a little ahead. Everyone starts with a stack of 1, 1, 1, 2, 2, 4 and savings of 1, 1, 1, 2.`, 'big');
   // Owner, 2026-12-22: with 2 players, each starts with 2 of the 6 West properties, free.
   if (seats.length === 2) {
@@ -1576,6 +1659,7 @@ if (TEST) {
   $('#speed').onchange = e => setSpeed(e.target.value);
   // A/B boxes: ticking one unticks the other
   document.querySelectorAll('.abr').forEach(d => { const [a, b] = d.querySelectorAll('input'); a.onchange = () => { b.checked = !a.checked; }; b.onchange = () => { a.checked = !b.checked; }; });
+  $('#recapBtn').onclick = openRecap;
   $('#setupForm').onsubmit = e => {
     e.preventDefault();
     const seats = [...document.querySelectorAll('#seats .seat')].map((r, i) => ({name:r.querySelector('input').value.trim() || DEF_NAMES[i], bot:r.querySelector('select').value === 'bot'}));
