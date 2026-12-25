@@ -180,6 +180,7 @@ details.setup[open] summary::after{content:" –"}
 .form{display:grid;gap:10px;margin-top:12px}
 .form label{font:600 12px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:5px}
 .form label[hidden]{display:none}
+.form .ab{grid-column:1/-1;display:grid;gap:6px;border:1.5px solid currentColor;border-radius:8px;padding:8px 10px;font:500 14px/1.3 var(--f-body)} .abr{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px;align-items:center} .abr>span{font-weight:700} .form .abr .chk,html.tv .form .abr .chk{grid-column:auto;gap:6px;font-size:13px}
 .form label.chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;font:500 14px/1.3 var(--f-body);color:var(--ink)}
 .form input,.form select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 .form input[type=checkbox]{width:20px;height:20px}
@@ -270,7 +271,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25d</span>
+  <span class="draft">Demo · v12.25e</span>
 </header>
 
 <div class="wrap">
@@ -283,7 +284,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25d</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25e</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -321,9 +322,10 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
             <select id="nPlayers"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
           <div id="seats"></div>
           <label for="laps">Game length
-            <select id="laps"><option value="3" selected>Quick demo: 3 laps</option><option value="7">Full game: 7 laps (about 75 minutes)</option></select></label>
+            <select id="laps"><option value="3" selected>Quick demo: 3 laps</option><option value="5">Longer: 5 laps</option><option value="7">Full game: 7 laps (about 75 minutes)</option></select></label>
           <label class="chk"><input type="checkbox" id="simple" checked> Simple first game (no Stock Exchange)</label>
           <label class="chk"><input type="checkbox" id="bling" checked> Bling (sneakers, smartphone, gold chain)</label>
+          <div class="ab" id="abRows"><b>Try it both ways</b><div class="abr"><span>Ration card from</span><label class="chk"><input type="checkbox" id="ratA" checked> A: Toll Bridge</label><label class="chk"><input type="checkbox" id="ratB"> B: Lake House</label></div><div class="abr"><span>Pair up at START</span><label class="chk"><input type="checkbox" id="prA" checked> A: yes</label><label class="chk"><input type="checkbox" id="prB"> B: no</label></div><div class="abr"><span>Bling starts in the</span><label class="chk"><input type="checkbox" id="blwA" checked> A: East</label><label class="chk"><input type="checkbox" id="blwB"> B: West</label></div><div class="abr"><span>Smartphone roll</span><label class="chk"><input type="checkbox" id="phA" checked> A: keep bigger</label><label class="chk"><input type="checkbox" id="phB"> B: keep new</label></div></div>
           <label class="chk" hidden><input type="checkbox" id="eqbot"> Play with the Equalizer Bot 🤖</label>
           <label class="chk"><input type="checkbox" id="pause" checked> Pause on my money moves and on each bot step (press Continue)</label>
           <label for="speed">Bot speed
@@ -343,10 +345,10 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
         <li><b>West Side</b> (30–39, 0–9): small coins on top; pay coin value with any coins, change from the bank. <b>Toll Bridge (10):</b> first you may put coins in savings, but keep at least 1. Then coin up: every pair you carry trades up (two 1s make a 2, two 2s make a 4), and the stack flips, big coins on top. <b>East Side</b> (10–29): always pay just your top coin, whatever it's worth, even if a card says 2. East pay arrives in 1s at the bottom. <b>Crony Island (30):</b> flip back, small on top.</li>
         <li><b>Paying a player on the other side:</b> they roll a die for each 1 and take that coin, counting from the top. Landing on your 0 coin takes nothing.</li>
         <li><b>Head start:</b> the first player starts on START, the second 2 squares ahead, the third 4 and the fourth 6, to make up for going later.</li>
-        <li><b>START:</b> lap +1. First you may take <b>all</b> your savings back, or none, only if they all fit in your stack. Then you may pair up coins (two 1s make a 2, two 2s make a 4). Then collect a 1, a 1 and a 2, and give your heart to a player behind you.</li>
+        <li><b>START:</b> lap +1. First you may take <b>all</b> your savings back, or none, only if they all fit in your stack. Then (unless you picked B for this in the setup) you may pair up coins (two 1s make a 2, two 2s make a 4). Then collect a 1, a 1 and a 2, and give your heart to a player behind you.</li>
         <li><b>West property:</b> land on an unowned one with the money and you buy it for 2 (you must keep a coin). Others pay you 1 rent, and each one adds 1 to your West job pay (up to 3 in all). <b>With 2 players,</b> each starts with 2 properties, free.</li>
-        <li><b>Ration cards:</b> there are always 4. Everyone starts with 1, and any left over start in the Slush Fund. Pass the Toll Bridge (10) or the Lake House (20) and take one from the Slush Fund, if there is one. Owe an East fee? Hand in a card instead of your top coin; it goes to the Slush Fund. A card can pay the Clinic bribe too. At Crony Island (30), turn in any you still hold.</li>
-        <li><b>Bling:</b> there is only one of each: 👟 Sneakers, 2: 1 extra square. 📱 Smartphone, 2: roll again, keep the bigger total. 🔗 Gold chain, 4: just for show. Unsold pieces wait in the East. You may only buy when you <b>land on a payday</b> (7, 13, 24, 27, 33, 39) on the <b>opposite side</b> from the piece (with 2 players, either side will do), and only after you have been through the East once. Buy an unsold one from the bank, or <b>take one over</b>: pay its owner 1 more than it last cost, and they must hand it over. Pay its number with any coins, on either side. You must keep a coin. One deal per payday, two pieces at most, and a perk works once a lap even if you own two. The bank never buys bling back. It can be stolen at 26 or 36, and drawing a Price Hike sends one of your pieces back to the bank at its starting price.</li>
+        <li><b>Ration cards:</b> there are always 4. Everyone starts with 1, and any left over start in the Slush Fund. You can only <b>carry one</b>. Pick one way to get another in the setup: <b>A</b>, pass the Toll Bridge (10), or <b>B</b>, pass the Lake House (20). Already carrying one? You don't get another. Owe an East fee? Hand in a card instead of your top coin; it goes to the Slush Fund. A card can pay the Clinic bribe too. At Crony Island (30), turn in any you still hold.</li>
+        <li><b>Bling:</b> there is only one of each: 👟 Sneakers, 2: 1 extra square. 📱 Smartphone, 2: roll again, keep the bigger total (setup choice B: keep the new one). 🔗 Gold chain, 4: just for show. Unsold pieces wait in the East (setup choice B: the West). You may only buy when you <b>land on a payday</b> (7, 13, 24, 27, 33, 39) on the <b>opposite side</b> from the piece (with 2 players, either side will do), and only after you have been through the East once (B: once you reach the East). Buy an unsold one from the bank, or <b>take one over</b>: pay its owner 1 more than it last cost, and they must hand it over. Pay its number with any coins, on either side. You must keep a coin. One deal per payday, two pieces at most, and a perk works once a lap even if you own two. The bank never buys bling back. It can be stolen at 26 or 36, and drawing a Price Hike sends one of your pieces back to the bank at its starting price.</li>
         <li><b>Funds:</b> East fees go into the Slush Fund; the Lake House (20) splits it (lander 2 shares, everyone else 1) in the biggest coins; the bank makes change so every share is paid, and what doesn't fit your stack stays in the fund. West insider fees go into the Crony Fund; Crony Island pays it to a lander who owns a West property, and what doesn't fit your stack stays in the fund. When the bank runs low, the Slush Fund feeds it.</li>
         <li><b>Clinic (29):</b> wait a turn and also take 1 coin, or bribe your top coin into the Slush Fund, for a Protected token that blocks one bad thing. <b>Stock Exchange (32):</b> invest 1–3 coins; each later turn roll: 1–2 crash, 3–6 double, then cash out or ride; cash out at 12.</li>
         <li><b>Price Hike</b> (8 of 30 cards): the card sits face up on the West Side, and West prices double, until the drawer's next turn, and every Stock Exchange pile crashes. Inflation: if the drawer holds 4 or more coins in savings, they lose their smallest one.</li>
@@ -466,12 +468,15 @@ class Abort extends Error {}
 function check(g){ if (g !== gid) throw new Abort(); }
 
 // Owner, 2026-12-25 (log #167): each later player starts 2 squares further ahead, to even out going first.
+// Open questions to compare, picked in the setup. false = A, true = B.
+const AB = [['rat','Ration card','from the Toll Bridge','from the Lake House'],['pr','pair up at START','yes','no'],['blw','bling starts in the','East','West'],['ph','smartphone','keep the bigger roll','keep the new roll']];
+const abText = () => AB.map(x => `${x[1]}: ${S.ab[x[0]] ? 'B, ' + x[3] : 'A, ' + x[2]}`).join('; ');
 function newState(seats, laps, simple){
   const bank = {...BOX};
   const players = seats.map((s, i) => {
     for (const c of START_CARRY.concat(START_SAVE)) bank[c]--;
     return {id:i, name:s.name, bot:s.bot, color:COLORS[i], stack:[...START_CARRY], vault:[...START_SAVE], pile:0,
-      pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, perk:true};
+      pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, east:false, perk:true};
   });
   return { players, bank, slush:0, crony:0, cards:Math.max(0, 4 - seats.length), price:{}, owners:{}, bot:20, target:laps, simple, turn:0, endRound:false, over:false,
     deck:shuffle([...CARDS.keys()]), discard:[], log:[], card:null, pause:true, notes:[] };
@@ -571,12 +576,14 @@ function gain(p, amt, why){
 // Owner, 2026-12-24 (log #157): one ration card per player, and no new ones ever come in. Take one from the Slush Fund
 // as you pass the Toll Bridge and the Lake House, if there is one. Hand one in instead of an East fee.
 // Leftover cards go back at Crony Island. The Lake House splits only the coins.
+// Owner, 2026-12-25 (log #169): carry only one. One or the other, picked in the setup: A, get one at the Toll Bridge, or B, get one at the Lake House.
 function takeCard(p, where){
   if (p.out) return;
+  if (p.rc > 0) { log(`${p.name} already carries a ration card, so gets no other ${where}.`); return; }
   if (S.cards > 0) { S.cards--; p.rc++; log(`${p.name} takes a ration card from the Slush Fund ${where}.`); }
   else log(`No ration cards left in the Slush Fund: ${p.name} gets none ${where}.`);
 }
-function passLake(p){ if (p.pos.path === 'L' && p.pos.i === 20) takeCard(p, 'at the Lake House'); }
+function passLake(p){ if (S.ab.rat && p.pos.path === 'L' && p.pos.i === 20) takeCard(p, 'at the Lake House'); }
 function syncSide(p){
   const s = side(p);
   if (s === p.mode || p.out) return;
@@ -595,9 +602,9 @@ function pairUp(p){
   while (cnt(1) >= 2 && S.bank[2] > 0) trade(1, 2);
   while (cnt(2) >= 2 && S.bank[4] > 0) trade(2, 4);
   const short = (cnt(1) >= 2 && !S.bank[2]) || (cnt(2) >= 2 && !S.bank[4]);
-  p.mode = 'E'; sortStack(p);
+  p.mode = 'E'; p.east = true; sortStack(p);
   log(`${p.name} coins up at the Toll Bridge: ${n ? `pairs trade up (${before} becomes ${listCoins(p.stack)})` : 'no pairs to trade'}${short ? ', and the bank is out of bigger coins for the rest' : ''}. The stack flips: big coins on top.`, 'big');
-  takeCard(p, 'at the Toll Bridge');
+  if (!S.ab.rat) takeCard(p, 'at the Toll Bridge');
 }
 // Before coining up you may put coins in savings, so they don't get carried (and wasted) on the East.
 async function crossEast(p){
@@ -605,7 +612,7 @@ async function crossEast(p){
   while (p.vault.length < SAVE && p.stack.length > 1) {
     const vals = [...new Set(p.stack)].sort((a, b) => b - a);
     const opts = vals.map(c => ({label:`Save a ${c}`, v:c})).concat([{label:`Carry the rest (${listCoins(p.stack)})`, v:0, alt:true}]);
-    const pick = await choose(p, `Toll Bridge: save a coin, keep your options! You're crossing to the East, where every coin counts 1. You carry ${listCoins(p.stack)}; savings ${listCoins(p.vault)} (up to 6). Save coins first? Next, every pair you carry trades up (two 1s make a 2, two 2s make a 4), then big coins go on top. You also take a ration card, if the Slush Fund has one. You must carry at least 1. If your stack runs out, your biggest savings coin comes out, and on the East it counts only 1.`, opts,
+    const pick = await choose(p, `Toll Bridge: save a coin, keep your options! You're crossing to the East, where every coin counts 1. You carry ${listCoins(p.stack)}; savings ${listCoins(p.vault)} (up to 6). Save coins first? Next, every pair you carry trades up (two 1s make a 2, two 2s make a 4), then big coins go on top. ${S.ab.rat || p.rc ? '' : 'You also get a ration card. '} You must carry at least 1. If your stack runs out, your biggest savings coin comes out, and on the East it counts only 1.`, opts,
       () => p.stack.includes(4) && p.stack.length > 4 ? 4 : 0);
     if (!pick) break;
     p.stack.splice(p.stack.indexOf(pick), 1); p.vault.unshift(pick); log(`${p.name} saves ${coinWord(pick)} before the bridge.`);
@@ -808,8 +815,8 @@ function squareHelp(i, short){
     car:'Self-driving car. Ride ahead to the Toll Bridge (10), where you coin up for the East.',
     R:'Snitch square. The next player ahead of you on the board: send them back 3 (they do the square they land on), or take the top coin of their stack and keep it (never their last coin). A Protected token blocks it.',
     F: h === 'W' ? 'City fine. Pay 1 into the Crony Fund.' : 'Paperwork fee. Pay 1 token into the Slush Fund. A Protected token blocks it.',
-    bridge:'Save a coin, keep your options! Toll Bridge into the East. First you may put coins in savings. Then every pair you carry trades up (two 1s make a 2, two 2s make a 4) and your stack flips, big coins on top. Take a ration card from the Slush Fund, if there is one. On the East every coin counts 1.',
-    lake:"The Commissioner's Lake House. Split the Slush Fund: you take 2 shares and everyone else takes 1. Only the coins are split. Everyone who passes takes a ration card, if the fund has one." + (S && S.bot === null ? '' : ' The Equalizer Bot starts here.'),
+    bridge:'Save a coin, keep your options! Toll Bridge into the East. First you may put coins in savings. Then every pair you carry trades up (two 1s make a 2, two 2s make a 4) and your stack flips, big coins on top. ' + (S && S.ab && S.ab.rat ? '' : 'Get a ration card, unless you carry one. ') + 'On the East every coin counts 1.',
+    lake:"The Commissioner's Lake House. Split the Slush Fund: you take 2 shares and everyone else takes 1. Only the coins are split." + (S && S.ab && S.ab.rat ? ' Pass or land here and get a ration card, unless you carry one.' : '') + (S && S.bot === null ? '' : ' The Equalizer Bot starts here.'),
     clinic:'Hospital Clinic. Wait in line (skip your next turn, then take 1 coin too) or bribe the official 1 (your top coin, whatever it is worth). Either way you get a Protected token that blocks one bad thing: being sent back by a player, a robbery or a fee' + (S && S.bot === null ? '.' : ', or the Equalizer Bot.'),
     crony:'Crony Island, the crossing back to the West. Your stack flips back, small coins on top. Land here owning a West property? Take the Crony Fund; what does not fit your stack stays in the fund.',
     stock:'Stock Exchange. Invest 1 to 3 coins in your own pile. At the start of each later turn roll a die: 1–2 it crashes and is lost, 3–6 it doubles. Cash out or let it ride; at 12 you must cash out.'})[s.t] + (GOOD.has(i) && !short && !(S && S.bot === null) ? ' 🤖 The Equalizer Bot pays the player who moves it here.' : '');
@@ -854,7 +861,7 @@ function renderBoard(){
     if (now) cell.classList.add('hi');
   }
   $('#slush').textContent = S.slush; $('#rcards').textContent = plural(S.cards, 'ration card');
-  $('#blingRow').innerHTML = S.bling ? Object.keys(BLING).map(k => { const h = holder(k); return `<span title="${BLING[k].n}: ${BLING[k].d}">${BLING[k].e} ${h ? `${esc(h.name)} (${side(h) === 'E' ? 'East' : 'West'}), paid ${S.price[k]}` : `in the East, ${BLING[k].c * mult()}`}</span>`; }).join('') : ''; $('#crony').textContent = S.crony;
+  $('#blingRow').innerHTML = S.bling ? Object.keys(BLING).map(k => { const h = holder(k); return `<span title="${BLING[k].n}: ${BLING[k].d}">${BLING[k].e} ${h ? `${esc(h.name)} (${side(h) === 'E' ? 'East' : 'West'}), paid ${S.price[k]}` : `in the ${S.ab.blw ? 'West' : 'East'}, ${BLING[k].c * mult()}`}</span>`; }).join('') : ''; $('#crony').textContent = S.crony;
   $('#cnt').textContent = S.deck.length + ' left';
   const hk = S.players.filter(q => q.hike !== null);
   const el = $('#hike');
@@ -1150,15 +1157,15 @@ const holder = k => S.players.find(q => !q.out && q.bling.includes(k));
 const blingCost = k => holder(k) ? S.price[k] + 1 : BLING[k].c * mult();
 // Owner, 2026-12-25 (log #163): only when you land on a payday, and only from the opposite side. Unsold pieces wait in the East.
 // Nobody buys until they have been through the East and back to the West once.
-const blingAt = k => { const h = holder(k); return h ? side(h) : 'E'; };
+const blingAt = k => { const h = holder(k); return h ? side(h) : S.ab.blw ? 'W' : 'E'; };
 // With only two players, either side will do (log #168).
 const anySide = () => S.players.length === 2;
 async function shop(p){
-  if (!S.bling || p.out || p.fin || !p.been || p.bling.length >= 2) return;
+  if (!S.bling || p.out || p.fin || !(S.ab.blw ? p.east : p.been) || p.bling.length >= 2) return;
   const can = Object.keys(BLING).filter(k => { const h = holder(k); return h !== p && !(h && h.fin) && (anySide() || blingAt(k) !== side(p)) && sum(p.stack) > blingCost(k); });
   if (!can.length) return;
   const hk = mult() > 1 ? ' Price Hike: the bank charges double.' : '';
-  const pick = await choose(p, `Payday! Want some bling${anySide() ? '' : ` from the ${side(p) === 'W' ? 'East' : 'West'} Side`}?${hk} It's now or wait for your next payday. You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and ${anySide() ? 'the other player' : 'a player on the opposite side'} can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
+  const pick = await choose(p, `Payday! Want some bling${anySide() ? '' : ` from the ${side(p) === 'W' ? 'East' : 'West'} Side`}?${hk} It's now or wait for your next payday. You carry ${listCoins(p.stack)}, and pay its number with any coins. There's only one of each, and ${anySide() ? 'the other player' : 'a player on the opposite side'} can take yours on a payday by paying you 1 more than it last cost.\n\n${can.map(k => `${BLING[k].n}: ${k === 't' && S.ab.ph ? 'once a lap, roll again but keep the new total' : BLING[k].d}.`).join(' ')}${p.bling.length ? ' You already own a piece: only one perk works each lap.' : ''}`,
     [{label:'No thanks', v:'none', alt:true}].concat(can.map(k => { const h = holder(k); return {label:h ? `Take ${h.name}'s ${BLING[k].e} ${BLING[k].n} (pay them ${blingCost(k)})` : `${BLING[k].e} ${BLING[k].n} (${blingCost(k)})`, v:k}; })),
     () => botBling(p, can));
   if (pick === 'none') return;
@@ -1212,7 +1219,7 @@ async function passStart(p){
     if (pick === 'back') { const v = p.vault; p.vault = []; addCoins(p, v, true); log(`${p.name} takes all savings back.`); }
   }
   // optional pairing at START (owner, Dec 21): trade two 1s for a 2, or two 2s for a 4, to make room in your stack
-  for (let guard = 0; guard < 8; guard++) {
+  for (let guard = 0; guard < 8 && !S.ab.pr; guard++) {
     const ones = p.stack.filter(c => c === 1).length, twos = p.stack.filter(c => c === 2).length;
     const po = [{label:'Done pairing', v:'none', alt:true}];
     if (ones >= 2 && S.bank[2] > 0) po.push({label:'Pair two 1s into a 2', v:1});
@@ -1385,9 +1392,9 @@ async function playTurn(){
     if (use) { S.discard.push(p.again); p.again = null; const d2 = await roll(2, 'Do-Over'); const t2 = d2[0] + d2[1]; log(`${p.name} plays the Do-Over Pass: ${t2}, keeps ${Math.max(total, t2)}.`); total = Math.max(total, t2); }
   }
   if (S.bling && p.perk && p.bling.includes('t')) {
-    const use = await choose(p, `You rolled ${total}. Check your smartphone for a better route? Roll 2 dice again and keep the bigger total. Works once a lap.`,
+    const use = await choose(p, `You rolled ${total}. Check your smartphone for a better route? Roll 2 dice again and ${S.ab.ph ? 'you must keep the new total' : 'keep the bigger total'}. Works once a lap.`,
       [{label:'📱 Roll again', v:true}, {label:'Keep ' + total, v:false, alt:true}], total <= 6);
-    if (use) { p.perk = false; const d3 = await roll(2, 'Smartphone'); const t3 = d3[0] + d3[1]; log(`${p.name} checks the smartphone: ${t3}, keeps ${Math.max(total, t3)}.`); total = Math.max(total, t3); }
+    if (use) { p.perk = false; const d3 = await roll(2, 'Smartphone'); const t3 = d3[0] + d3[1]; log(`${p.name} checks the smartphone: ${t3}, keeps ${S.ab.ph ? t3 : Math.max(total, t3)}.`); total = S.ab.ph ? t3 : Math.max(total, t3); }
   }
   if (S.bling && p.perk && p.bling.includes('s') && p.pos.path === 'L') {
     const at = k => { const i = (p.pos.i + total + k) % 40; return `${i} ${name(i)}`; };
@@ -1444,7 +1451,7 @@ function finish(reason){
   render();
   say(null, isTVView() ? 'Game over.' : 'Game over. Start a new game below.');
   $('#winner').innerHTML = `<div class="winner"><div class="box"><h2>${esc(shared.map(q => q.name).join(' & '))} win${shared.length > 1 ? '' : 's'}!</h2>
-    <p>${esc(why)}. It gets you there. You can’t take it with you.</p><ol>${[...S.players].sort(order).map(q => `<li>${esc(q.name)}: ${q.out ? 'out' : q.fin ? `finished, holding ${listCoins(q.stack)}` : `${plural(q.laps, 'lap')}, at ${esc(where(q))}`}</li>`).join('')}</ol>
+    <p>${esc(why)}. It gets you there. You can’t take it with you.</p><p><small>Played with ${esc(abText())}.</small></p><ol>${[...S.players].sort(order).map(q => `<li>${esc(q.name)}: ${q.out ? 'out' : q.fin ? `finished, holding ${listCoins(q.stack)}` : `${plural(q.laps, 'lap')}, at ${esc(where(q))}`}</li>`).join('')}</ol>
     <button class="btn" id="closeWin">Close</button></div></div>`;
   $('#closeWin').onclick = () => { $('#winner').innerHTML = ''; $('#setup').open = true; if (isTVView()) tvSetup(true); };
   if (isTVView()) $('#closeWin').focus();
@@ -1456,6 +1463,7 @@ function testCheck(){
   for (const p of S.players) for (const c of p.stack.concat(p.vault)) coins[c]++;
   if (coins[1] !== 40 || coins[2] !== 14 || coins[4] !== 10) throw new Error('coin count off: ' + JSON.stringify(coins));
   if (S.cards < 0 || S.cards + sum(S.players.map(q => q.rc)) !== 4) throw new Error('ration cards off');
+  if (S.players.some(q => q.rc > 1)) throw new Error('more than one ration card');
   if (S.slush < 0 || S.crony < 0 || S.slush + S.crony > bankValue()) throw new Error('fund earmark off ' + S.slush + ' ' + S.crony + ' ' + bankValue());
   for (const p of S.players) if (!p.out && (p.stack.length > CARRY || p.vault.length > SAVE)) throw new Error('cap off ' + p.name + ' ' + p.stack + ' | ' + p.vault);
   { const all = S.players.flatMap(q => q.bling); if (new Set(all).size !== all.length) throw new Error('two of one bling ' + all); }
@@ -1515,13 +1523,13 @@ function setSpeed(v){
   if (v === 'fast') { BOT_THINK_MS = 160; BOT_PICK_MS = 90; STEP_MS = 45; ROLL_MS = 40; }
   else { BOT_THINK_MS = 650; BOT_PICK_MS = 320; STEP_MS = 150; ROLL_MS = 85; }
 }
-function startGame(seats, laps, simple, pause = true, eq = false, bling = true){
+function startGame(seats, laps, simple, pause = true, eq = false, bling = true, ab = {}){
   gid++;
   S = newState(seats, laps, simple);
-  S.pause = pause; S.bling = bling;
+  S.pause = pause; S.bling = bling; S.ab = ab;
   if (!eq) S.bot = null;
   if (!TEST) { buildBoard(); S.card = null; renderCard(); $('#winner').innerHTML = ''; }
-  log(`New game: ${seats.map(s => s.name).join(', ')}. ${laps} laps${simple ? ', simple first game' : ''}. Everyone starts on START with a stack of 1, 1, 1, 2, 2, 4 and savings of 1, 1, 1, 2.`, 'big');
+  log(`New game: ${seats.map(s => s.name).join(', ')}. ${laps} laps${simple ? ', simple first game' : ''}. ${abText()}. Later players start a little ahead. Everyone starts with a stack of 1, 1, 1, 2, 2, 4 and savings of 1, 1, 1, 2.`, 'big');
   // Owner, 2026-12-22: with 2 players, each starts with 2 of the 6 West properties, free.
   if (seats.length === 2) {
     const deal = shuffle([1, 3, 5, 31, 35, 38]);
@@ -1545,12 +1553,14 @@ if (TEST) {
 } else {
   $('#nPlayers').onchange = seatForm; seatForm();
   $('#speed').onchange = e => setSpeed(e.target.value);
+  // A/B boxes: ticking one unticks the other
+  document.querySelectorAll('.abr').forEach(d => { const [a, b] = d.querySelectorAll('input'); a.onchange = () => { b.checked = !a.checked; }; b.onchange = () => { a.checked = !b.checked; }; });
   $('#setupForm').onsubmit = e => {
     e.preventDefault();
     const seats = [...document.querySelectorAll('#seats .seat')].map((r, i) => ({name:r.querySelector('input').value.trim() || DEF_NAMES[i], bot:r.querySelector('select').value === 'bot'}));
     setSpeed($('#speed').value);
     $('#setup').open = false; document.documentElement.classList.remove('tvsetup');
-    startGame(seats, +$('#laps').value, $('#simple').checked, $('#pause').checked, $('#eqbot').checked, $('#bling').checked);
+    startGame(seats, +$('#laps').value, $('#simple').checked, $('#pause').checked, $('#eqbot').checked, $('#bling').checked, Object.fromEntries(AB.map(x => [x[0], $('#' + x[0] + 'B').checked])));
   };
   startGame([{name:'Sam', bot:false}, {name:'Ava', bot:true}], 3, true, true, false);
 }
