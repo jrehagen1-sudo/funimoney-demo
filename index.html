@@ -96,13 +96,14 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .die i.on{visibility:visible}
 .die.rolling{animation:shake .45s ease-in-out}
 @keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-18deg) translateY(-.6cqw)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg) translateY(-.3cqw)}100%{transform:rotate(0)}}
-.dicecap{font:600 1.05cqw/1.2 var(--f-mono);color:var(--muted);max-width:12cqw;text-align:right}
+.dicecap{font:700 1.5cqw/1.15 var(--f-mono);color:var(--ink);max-width:12cqw;text-align:right}
+.dtot{font:800 4.4cqw/1 var(--f-mono);color:#fff;background:var(--ink);border-radius:.6cqw;padding:.35cqw .7cqw;min-width:1.7em;text-align:center}
 .mid{display:grid;grid-template-columns:auto 1fr;gap:1.3cqw;align-items:center;min-height:0}
 .ring{display:grid;grid-template-columns:7cqw minmax(0,1fr) 7cqw;grid-template-rows:7cqw minmax(0,1fr) 7cqw;gap:.5cqw;min-height:0}
 .ring .mid{grid-row:2;grid-column:2;gap:1cqw}
 .lap{width:6.8cqw;height:6.8cqw;place-self:center;display:grid;place-items:center;border:.2cqw solid var(--ink);border-radius:.5cqw;background:#fff;font:700 3.8cqw/1 var(--f-mono)}
 .lap.end{background:var(--ink);color:#fff}
-.lap.past{background:var(--line)}
+.lap.past{background:#f3e3ac;color:var(--ink)}
 .lap.on{background:var(--gold);color:#fff;border-radius:50%;outline:.3cqw solid var(--ink)}
 .hikeCard{grid-row:9/11;grid-column:9/11;z-index:4;margin:.5cqw;border:.25cqw solid var(--ink);border-radius:.9cqw;background:#fffdf6;box-shadow:.4cqw .4cqw 0 rgba(27,32,35,.4);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5cqw;padding-bottom:.6cqw;overflow:hidden;font:600 1.25cqw/1.2 var(--f-body)}
 .hikeCard[hidden]{display:none}
@@ -278,7 +279,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25g</span>
+  <span class="draft">Demo · v12.25h</span>
 </header>
 
 <div class="wrap">
@@ -291,7 +292,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25g</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25h</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -812,7 +813,7 @@ async function roll(n, caption){
   $('#diceCap').textContent = caption || '';
   const d = $('#dice');
   for (let f = 0; f < 5; f++) { d.innerHTML = [...Array(n)].map(() => dieHTML(rnd(6))).join(''); d.querySelectorAll('.die').forEach(x => x.classList.add('rolling')); await sleep(ROLL_MS); check(g); }
-  d.innerHTML = vals.map(dieHTML).join('');
+  d.innerHTML = vals.map(dieHTML).join('') + `<b class="dtot">${sum(vals)}</b>`;
   await sleep(300); check(g);
   return vals;
 }
@@ -1509,7 +1510,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.25g', n:S.players.length, laps:S.target, ab:{...S.ab}, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), v:'v12.25h', n:S.players.length, laps:S.target, ab:{...S.ab}, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, lost:t.lost, out:t.out.length,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
