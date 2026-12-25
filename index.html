@@ -62,8 +62,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .board{position:relative;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);aspect-ratio:1;width:100%;container-type:inline-size;background:var(--paper);border:3px solid var(--ink);box-shadow:0 10px 30px rgba(20,25,28,.18)}
 .cell{position:relative;z-index:2;border:1px solid var(--line);padding:.35cqw .4cqw;font:600 1.25cqw/1.06 var(--f-cell);overflow:hidden;display:flex;flex-direction:column;gap:.15cqw;min-width:0}
 .cell.W{background:var(--west-tint)} .cell.E{background:var(--east-tint)}
-.cell .tp{font:600 .9cqw/1 var(--f-mono);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
-.cell .nm{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.cell .tp{font:600 1.08cqw/1 var(--f-mono);letter-spacing:-.02em;white-space:nowrap;color:var(--muted);text-transform:uppercase}
+.cell .nm{font-size:var(--nf,1.5cqw);line-height:.98;font-weight:700;letter-spacing:-.01em}
 .cell.corner{color:#fff;font-size:1.25cqw}
 .cell.corner.W{background:var(--west)} .cell.corner.E{background:var(--east)}
 .cell.corner .tp{color:rgba(255,255,255,.85)}
@@ -71,12 +71,13 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .cell.short{border:1.5px dashed var(--ink);font-size:1.1cqw}
 .cell.short.W{background:#c4d3e3} .cell.short.E{background:#e8c7c0}
 .cell.fork::after{content:"";position:absolute;inset:auto 0 0 0;height:.5cqw;background:var(--gold)}
-.cell .nudge{font-size:1.1cqw;line-height:1.1;font-weight:500}
+.cell .nudge{font-size:1.15cqw;line-height:1.05;font-weight:600}
 .cell .dyn{display:flex;gap:.3cqw;align-items:center;margin-top:auto;min-height:2cqw}
 .good{position:absolute;top:.25cqw;right:.3cqw;font-size:1.1cqw;line-height:1}
 .owner{display:inline-grid;place-items:center;width:2.1cqw;height:2.1cqw;border-radius:.4cqw;color:#fff;font:700 1.15cqw/1 var(--f-body)}
-.pcs{position:absolute;right:.3cqw;bottom:.3cqw;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:.2cqw;max-width:88%}
-.piece{width:2.7cqw;height:2.7cqw;border-radius:50%;border:.3cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 1.2cqw/1 var(--f-body)}
+.pcs{position:absolute;left:0;right:0;bottom:.3cqw;display:flex;justify-content:center;pointer-events:none}
+.pcs .piece+.piece{margin-left:-.7cqw} .pcs:has(.piece:nth-child(3)) .piece+.piece{margin-left:-.85cqw} .pcs:has(.piece:nth-child(4)) .piece{width:2.9cqw;height:2.9cqw;font-size:1.6cqw} .pcs:has(.piece:nth-child(4)) .piece+.piece{margin-left:-.85cqw} .pcs .now{z-index:1}
+.piece{flex:none;width:3.5cqw;height:3.5cqw;border-radius:50%;border:.3cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:800 1.9cqw/1 var(--f-body)}
 .piece.now{outline:.3cqw solid var(--ink);outline-offset:.15cqw}
 .eqbot{width:3cqw;height:3cqw;border-radius:.6cqw;background:var(--bot);border:.3cqw solid #fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.4);display:grid;place-items:center;font-size:1.6cqw;line-height:1}
 .cell.hi{box-shadow:inset 0 0 0 .35cqw var(--gold)}
@@ -84,7 +85,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .overlay{position:absolute;inset:0;pointer-events:none;z-index:1}
 .overlay text{font-family:var(--f-display);font-weight:800;letter-spacing:.08em}
 
-.center{grid-row:3/9;grid-column:3/9;z-index:3;margin:.6cqw;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:.8cqw;padding:1.1cqw;font-size:1.3cqw;min-height:0}
+.center{grid-row:4/10;grid-column:4/10;z-index:3;margin:.6cqw;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:.8cqw;padding:1.1cqw;font-size:1.3cqw;min-height:0}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
 .pot{display:flex;flex-direction:column;gap:.25cqw}
 .pot b{font:800 1.9cqw/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
@@ -105,7 +106,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .lap.end{background:var(--ink);color:#fff}
 .lap.past{background:#f3e3ac;color:var(--ink)}
 .lap.on{background:var(--gold);color:#fff;border-radius:50%;outline:.3cqw solid var(--ink)}
-.hikeCard{grid-row:9/11;grid-column:9/11;z-index:4;margin:.5cqw;border:.25cqw solid var(--ink);border-radius:.9cqw;background:#fffdf6;box-shadow:.4cqw .4cqw 0 rgba(27,32,35,.4);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5cqw;padding-bottom:.6cqw;overflow:hidden;font:600 1.25cqw/1.2 var(--f-body)}
+.hikeCard{grid-row:2/4;grid-column:2/4;z-index:4;margin:.5cqw;border:.25cqw solid var(--ink);border-radius:.9cqw;background:#fffdf6;box-shadow:.4cqw .4cqw 0 rgba(27,32,35,.4);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5cqw;padding-bottom:.6cqw;overflow:hidden;font:600 1.25cqw/1.2 var(--f-body)}
 .hikeCard[hidden]{display:none}
 .hikeCard b{align-self:stretch;background:var(--gold);color:#fff;font:800 1.7cqw/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:.6cqw 0}
 .hikeCard .pic{font-size:3.4cqw;line-height:1}
@@ -214,7 +215,6 @@ html.tv .wrap{display:flex;gap:0;max-width:none;margin:0;height:var(--tvh,100vh)
 html.tv .wrap>div{flex:none;width:var(--tvb,100vh)}
 html.tv .board{box-shadow:none;border-width:2px}
 html.tv .cell{font-size:1.42cqw;line-height:1.02}
-html.tv .cell .tp{font-size:1.02cqw;letter-spacing:0;white-space:nowrap}
 html.tv .cell.corner{font-size:1.5cqw}
 html.tv .center{gap:.5cqw;padding:.8cqw 1cqw;grid-template-rows:auto auto minmax(0,1fr) auto}
 html.tv .tvTitle{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw;border-bottom:.25cqw solid var(--ink);padding-bottom:.5cqw}
@@ -279,7 +279,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.25h</span>
+  <span class="draft">Demo · v12.25i</span>
 </header>
 
 <div class="wrap">
@@ -287,12 +287,12 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <div class="board" id="board">
       <svg class="overlay" viewBox="0 0 110 110" preserveAspectRatio="none" aria-hidden="true">
         <line x1="10" y1="100" x2="100" y2="10" stroke="#1b2023" stroke-width=".9" stroke-dasharray="2.4 1.4"/>
-        <text x="15.4" y="15.8" font-size="2" fill="#a3352a" text-anchor="middle" transform="rotate(-45 15.4 15.8)">EAST SIDE</text>
-        <text x="89" y="90" font-size="2.3" fill="#2c5a87" text-anchor="middle" transform="rotate(-45 89 90)">WEST SIDE</text>
+        <text x="16.6" y="16.8" font-size="2.8" fill="#2c5a87" text-anchor="middle" transform="rotate(-45 16.6 16.8)">WEST SIDE</text>
+        <text x="95.2" y="95.6" font-size="2.8" fill="#a3352a" text-anchor="middle" transform="rotate(-45 95.2 95.6)">EAST SIDE</text>
       </svg>
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25h</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.25i</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -819,8 +819,9 @@ async function roll(n, caption){
 }
 
 /* =================== RENDER =================== */
-function rc(i){ if (i <= 10) return [10, 10 - i]; if (i <= 20) return [10 - (i - 10), 0]; if (i <= 30) return [0, i - 20]; return [i - 30, 10]; }
-const SC_RC = { W:k => [6 + k, 9 - k], E:k => [4 - k, 1 + k] };
+// Owner, 2026-12-25: half turn, so West is on the left and East on the right, like a map. START is top left; play still runs clockwise.
+function rc(i){ if (i <= 10) return [0, i]; if (i <= 20) return [i - 10, 10]; if (i <= 30) return [10, 30 - i]; return [40 - i, 0]; }
+const SC_RC = { W:k => [4 - k, 1 + k], E:k => [6 + k, 9 - k] };
 function squareHelp(i, short){
   const s = SQ[i], h = sideAt(i);
   return ({start:'START (Union Station). Every time you pass or land here: +1 lap. First you may take all your savings back if they all fit, then pair up coins (two 1s make a 2, two 2s make a 4), then collect a 1, a 1 and a 2 from the bank and give your heart to a player behind you.',
@@ -838,6 +839,16 @@ function squareHelp(i, short){
     stock:'Stock Exchange. Invest 1 to 3 coins in your own pile. At the start of each later turn roll a die: 1–2 it crashes and is lost, 3–6 it doubles. Cash out or let it ride; at 12 you must cash out.'})[s.t] + (GOOD.has(i) && !short && !(S && S.bot === null) ? ' 🤖 The Equalizer Bot pays the player who moves it here.' : '');
 }
 function cellId(pos){ return pos.path === 'L' ? 'L' + pos.i : pos.i < 0 ? 'L' + FORK[pos.path] : pos.path + pos.i; }
+// The biggest type that fits each square, leaving the lower part for tokens. Sizes are in cqw, so they hold at any screen size.
+function fitNames(){
+  const w = $('#board').clientWidth / 100; if (!w) return;
+  document.querySelectorAll('.cell .nm').forEach(n => {
+    const room = n.parentElement.querySelector('.nudge') ? 2.6 : 4;
+    for (let f = 2.6; f >= 1.2; f -= .05) { n.style.setProperty('--nf', f.toFixed(2) + 'cqw'); if (n.scrollWidth <= n.clientWidth && n.offsetHeight <= room * w) break; }
+  });
+}
+document.fonts?.ready.then(() => { if ($('.cell')) fitNames(); });
+document.fonts?.addEventListener?.('loadingdone', () => { if ($('.cell')) fitNames(); });
 function buildBoard(){
   const b = $('#board');
   b.querySelectorAll('.cell').forEach(c => c.remove());
@@ -845,7 +856,7 @@ function buildBoard(){
     const el = document.createElement('div');
     el.className = 'cell ' + cls; el.id = id; el.title = title;
     el.style.gridRow = r + 1; el.style.gridColumn = c + 1;
-    el.innerHTML = `<span class="tp">${tp}</span><span class="nm">${esc(nm)}</span>${id === 'L10' ? '<span class="nudge">Save a coin, keep your options.</span>' : ''}${good ? '<span class="good" aria-hidden="true">🤖</span>' : ''}<span class="dyn"></span><span class="pcs"></span>`;
+    el.innerHTML = `<span class="tp">${tp}</span><span class="nm">${esc(nm).replace(/\S+-\S+/g, "<span style=\"white-space:nowrap\">$&</span>")}</span>${id === 'L10' ? '<span class="nudge">Save a coin, keep your options.</span>' : ''}${good ? '<span class="good" aria-hidden="true">🤖</span>' : ''}<span class="dyn"></span><span class="pcs"></span>`;
     el.onclick = () => { if (!S) return; const sq = id[0] === 'L' ? +id.slice(1) : null;
       S.card = sq !== null ? {k:'square', i:sq, side:sideAt(sq), h:SQ[sq].n, t:sq === 32 && S.simple ? 'Rest square in the simple game: nothing happens.' : squareHelp(sq)}
         : {k:'square', i:id, side:id[0], h:SHORT[id[0]][+id.slice(1)].n, t:'Shortcut square: ' + SHORT[id[0]][+id.slice(1)].d};
@@ -861,6 +872,7 @@ function buildBoard(){
     if (i === 32 && S.simple) tp = '32 · Rest';
     add('L' + i, r, c, cls, tp, s.nm || s.n, s.n + ': ' + (i === 32 && S.simple ? 'Rest square in the simple game.' : squareHelp(i)), S.bot !== null && GOOD.has(i));
   });
+  fitNames();
   if (SHORTCUTS && !S.simple) for (const sd of ['W','E']) SHORT[sd].forEach((s, k) => {
     const [r, c] = SC_RC[sd](k);
     add(sd + k, r, c, 'short ' + sd, sd + (k + 1) + ' · Shortcut', s.n, s.n + ': ' + s.d);
@@ -1510,7 +1522,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.25h', n:S.players.length, laps:S.target, ab:{...S.ab}, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), v:'v12.25i', n:S.players.length, laps:S.target, ab:{...S.ab}, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, lost:t.lost, out:t.out.length,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
