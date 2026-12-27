@@ -73,7 +73,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .cell.fork::after{content:"";position:absolute;inset:auto 0 0 0;height:.5cqw;background:var(--gold)}
 .cell .nudge{font-size:1.15cqw;line-height:1.05;font-weight:600}
 .cell .dyn{display:flex;gap:.3cqw;align-items:center;margin-top:auto;min-height:2cqw}
-.payt{position:absolute;left:0;right:0;bottom:0;background:#1f6b45;color:#fff;font:700 1.1cqw/1.35 var(--f-body);text-align:center} .take{position:absolute;left:0;right:0;bottom:0;background:#8a241b;color:#fff;font:700 1.15cqw/1.35 var(--f-body);text-align:center} .good{position:absolute;top:.25cqw;right:.3cqw;font-size:1.1cqw;line-height:1}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;color:#fff;font:800 3cqw/1 var(--f-display);padding:.6cqw .9cqw;border-radius:.8cqw;border:.25cqw solid #fff;box-shadow:.2cqw .2cqw .6cqw rgba(0,0,0,.5);animation:pop 1.8s ease-out forwards;pointer-events:none} @keyframes pop{0%{transform:translate(-50%,-20%) scale(.6);opacity:0} 15%{transform:translate(-50%,-50%) scale(1.15);opacity:1} 75%{opacity:1} 100%{transform:translate(-50%,-95%) scale(1);opacity:0}} .payt{position:absolute;left:0;right:0;bottom:0;background:#1f6b45;color:#fff;font:700 1.1cqw/1.35 var(--f-body);text-align:center} .take{position:absolute;left:0;right:0;bottom:0;background:#8a241b;color:#fff;font:700 1.15cqw/1.35 var(--f-body);text-align:center} .good{position:absolute;top:.25cqw;right:.3cqw;font-size:1.1cqw;line-height:1}
 .owner{display:inline-grid;place-items:center;width:2.1cqw;height:2.1cqw;border-radius:.4cqw;color:#fff;font:700 1.15cqw/1 var(--f-body)}
 .pcs{position:absolute;left:0;right:0;bottom:.3cqw;display:flex;justify-content:center;pointer-events:none}
 .pcs .piece+.piece{margin-left:-.7cqw} .pcs:has(.piece:nth-child(3)) .piece+.piece{margin-left:-.85cqw} .pcs:has(.piece:nth-child(4)) .piece{width:2.9cqw;height:2.9cqw;font-size:1.6cqw} .pcs:has(.piece:nth-child(4)) .piece+.piece{margin-left:-.85cqw} .pcs .now{z-index:1}
@@ -280,7 +280,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side every coin counts 1. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.32</span>
+  <span class="draft">Demo · v12.33</span>
 </header>
 
 <div class="wrap">
@@ -294,7 +294,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.32</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.33</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -343,7 +343,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
             <div class="pre"><button class="btn" type="button" id="saveOk">Save</button><button class="btn alt" type="button" id="saveNo">Cancel</button></div></div>
           <button class="btn alt moreb" type="button" id="moreBtn" aria-expanded="false" aria-controls="more">More settings</button>
           <div id="more" hidden>
-          <div class="ab" id="abRows"><div class="abr"><span>Going broke</span><label class="chk"><input type="checkbox" id="bkA"> A: out of the game</label><label class="chk"><input type="checkbox" id="bkB"> B: hop jobs to 10</label></div><div class="abr c3"><span>Starting money</span><label class="chk"><input type="checkbox" id="smA"> A: 16</label><label class="chk"><input type="checkbox" id="smB"> B: 11, no savings</label><label class="chk"><input type="checkbox" id="smC"> C: 8, save 3</label></div><div class="abr c3"><span>Transit card costs</span><label class="chk"><input type="checkbox" id="tfA"> A: 1 a trip</label><label class="chk"><input type="checkbox" id="tfB"> B: 1 a ride</label><label class="chk"><input type="checkbox" id="tfC"> C: none</label></div><div class="abr c3"><span>Transit not running</span><label class="chk"><input type="checkbox" id="tnA"> A: on a 1</label><label class="chk"><input type="checkbox" id="tnB"> B: on odd rolls</label><label class="chk"><input type="checkbox" id="tnC"> C: none</label></div><div class="abr"><span>Transit adds</span><label class="chk"><input type="checkbox" id="tsA"> A: 5 squares</label><label class="chk"><input type="checkbox" id="tsB"> B: 8 squares</label></div><div class="abr c3"><span>West rent</span><label class="chk"><input type="checkbox" id="rnA"> A: 1</label><label class="chk"><input type="checkbox" id="rnB"> B: 2</label><label class="chk"><input type="checkbox" id="rnC"> C: none</label></div><div class="abr c3"><span>Train Outage cards</span><label class="chk"><input type="checkbox" id="ouA"> A: 4 cards</label><label class="chk"><input type="checkbox" id="ouB"> B: 2 cards</label><label class="chk"><input type="checkbox" id="ouC"> C: none</label></div><div class="abr"><span>Sneakers in the East</span><label class="chk"><input type="checkbox" id="swA"> A: run 3 if no Transit</label><label class="chk"><input type="checkbox" id="swB"> B: run 2 when not riding</label></div><div class="abr c3"><span>Extra card draw</span><label class="chk"><input type="checkbox" id="cdA"> A: passing START</label><label class="chk"><input type="checkbox" id="cdB"> B: every round</label><label class="chk"><input type="checkbox" id="cdC"> C: none</label></div><div class="abr c3"><span>Fund seats</span><label class="chk"><input type="checkbox" id="mbA"> A: land on 4 or 12</label><label class="chk"><input type="checkbox" id="mbB"> B: draw the card</label><label class="chk"><input type="checkbox" id="mbC"> C: none</label></div><div class="abr"><span>Fund seats take</span><label class="chk"><input type="checkbox" id="saA"> A: 1 a pass</label><label class="chk"><input type="checkbox" id="saB"> B: 2 Slush, 4 Crony</label></div><div class="abr"><span>Transit line</span><label class="chk"><input type="checkbox" id="lnA"> A: last stop at 29</label><label class="chk"><input type="checkbox" id="lnB"> B: runs into the West</label></div><div class="abr c3"><span>Bullet Train ticket</span><label class="chk"><input type="checkbox" id="buA"> A: both sides</label><label class="chk"><input type="checkbox" id="buB"> B: West only</label><label class="chk"><input type="checkbox" id="buC"> C: none</label></div><div class="abr"><span>Final sprint</span><label class="chk"><input type="checkbox" id="skA"> A: none</label><label class="chk"><input type="checkbox" id="skB"> B: many coins, last lap</label></div><div class="abr"><span>How you move</span><label class="chk"><input type="checkbox" id="mvA"> A: 2 dice</label><label class="chk"><input type="checkbox" id="mvB"> B: 1 die, coins, Transit</label></div><div class="abr c3"><span>START pays</span><label class="chk"><input type="checkbox" id="spA"> A: 4</label><label class="chk"><input type="checkbox" id="spB"> B: 8</label><label class="chk"><input type="checkbox" id="spC"> C: none</label></div><div class="abr c3"><span>Job pay</span><label class="chk"><input type="checkbox" id="jbA"> A: land only</label><label class="chk"><input type="checkbox" id="jbB"> B: East pass 4, land 8</label><label class="chk"><input type="checkbox" id="jbC"> C: both sides pass</label></div><div class="abr"><span>Transit riders</span><label class="chk"><input type="checkbox" id="rpA"> A: skip job pay</label><label class="chk"><input type="checkbox" id="rpB"> B: get paid too</label></div><div class="abr c3"><span>West speed coin</span><label class="chk"><input type="checkbox" id="wcA"> A: before roll</label><label class="chk"><input type="checkbox" id="wcB"> B: after roll</label><label class="chk"><input type="checkbox" id="wcC"> C: none</label></div><div class="abr"><span>Insurance after lap 2</span><label class="chk"><input type="checkbox" id="insA"> A: none</label><label class="chk"><input type="checkbox" id="insB"> B: buy for 4</label></div><div class="abr"><span>Insurance pays if broke</span><label class="chk"><input type="checkbox" id="ipA"> A: 10</label><label class="chk"><input type="checkbox" id="ipB"> B: 6</label></div><div class="abr"><span>Bling downsides</span><label class="chk"><input type="checkbox" id="bdA"> A: none</label><label class="chk"><input type="checkbox" id="bdB"> B: upkeep, cards</label></div><div class="abr"><span>Toll Bridge stack</span><label class="chk"><input type="checkbox" id="flA"> A: flips</label><label class="chk"><input type="checkbox" id="flB"> B: no flip</label></div><div class="abr"><span>Coin up at Toll Bridge</span><label class="chk"><input type="checkbox" id="cuA"> A: yes</label><label class="chk"><input type="checkbox" id="cuB"> B: no</label></div><div class="abr"><span>Save at Toll Bridge</span><label class="chk"><input type="checkbox" id="svA"> A: yes</label><label class="chk"><input type="checkbox" id="svB"> B: no</label></div><div class="abr"><span>Pair up at START</span><label class="chk"><input type="checkbox" id="prA"> A: yes</label><label class="chk"><input type="checkbox" id="prB"> B: no</label></div><div class="abr c3"><span>Ration card (2 dice)</span><label class="chk"><input type="checkbox" id="ratA"> A: Toll Bridge</label><label class="chk"><input type="checkbox" id="ratB"> B: Lake House</label><label class="chk"><input type="checkbox" id="ratC"> C: none</label></div><div class="abr"><span>Bling starts in the</span><label class="chk"><input type="checkbox" id="blwA"> A: East</label><label class="chk"><input type="checkbox" id="blwB"> B: West</label></div><div class="abr"><span>Smartphone roll</span><label class="chk"><input type="checkbox" id="phA"> A: keep bigger</label><label class="chk"><input type="checkbox" id="phB"> B: keep new</label></div><div class="abr"><span>Ending</span><label class="chk"><input type="checkbox" id="endA"> A: first to finish</label><label class="chk"><input type="checkbox" id="endB"> B: under 16</label></div><p class="prn">With 1 die, turning off both START pay and job pay knocks almost everyone out.</p></div>
+          <div class="ab" id="abRows"><div class="abr"><span>Going broke</span><label class="chk"><input type="checkbox" id="bkA"> A: out of the game</label><label class="chk"><input type="checkbox" id="bkB"> B: hop jobs to 10</label></div><div class="abr c3"><span>Starting money</span><label class="chk"><input type="checkbox" id="smA"> A: 16</label><label class="chk"><input type="checkbox" id="smB"> B: 11, no savings</label><label class="chk"><input type="checkbox" id="smC"> C: 8, save 3</label></div><div class="abr c3"><span>Transit card costs</span><label class="chk"><input type="checkbox" id="tfA"> A: 1 a trip</label><label class="chk"><input type="checkbox" id="tfB"> B: 1 a ride</label><label class="chk"><input type="checkbox" id="tfC"> C: none</label></div><div class="abr c3"><span>Transit not running</span><label class="chk"><input type="checkbox" id="tnA"> A: on a 1</label><label class="chk"><input type="checkbox" id="tnB"> B: on odd rolls</label><label class="chk"><input type="checkbox" id="tnC"> C: none</label></div><div class="abr"><span>Transit adds</span><label class="chk"><input type="checkbox" id="tsA"> A: 5 squares</label><label class="chk"><input type="checkbox" id="tsB"> B: 8 squares</label></div><div class="abr c3"><span>West rent</span><label class="chk"><input type="checkbox" id="rnA"> A: 1</label><label class="chk"><input type="checkbox" id="rnB"> B: 2</label><label class="chk"><input type="checkbox" id="rnC"> C: none</label></div><div class="abr c3"><span>Train Outage cards</span><label class="chk"><input type="checkbox" id="ouA"> A: 4 cards</label><label class="chk"><input type="checkbox" id="ouB"> B: 2 cards</label><label class="chk"><input type="checkbox" id="ouC"> C: none</label></div><div class="abr"><span>Sneakers in the East</span><label class="chk"><input type="checkbox" id="swA"> A: run 3 if no Transit</label><label class="chk"><input type="checkbox" id="swB"> B: run 2 when not riding</label></div><div class="abr c3"><span>Extra card draw</span><label class="chk"><input type="checkbox" id="cdA"> A: passing START</label><label class="chk"><input type="checkbox" id="cdB"> B: every round</label><label class="chk"><input type="checkbox" id="cdC"> C: none</label></div><div class="abr c3"><span>Fund seats</span><label class="chk"><input type="checkbox" id="mbA"> A: land on 4 or 12</label><label class="chk"><input type="checkbox" id="mbB"> B: draw the card</label><label class="chk"><input type="checkbox" id="mbC"> C: none</label></div><div class="abr"><span>Fund seats take</span><label class="chk"><input type="checkbox" id="saA"> A: 1 a pass</label><label class="chk"><input type="checkbox" id="saB"> B: 2 Slush, 4 Crony</label></div><div class="abr"><span>Third East job at 21</span><label class="chk"><input type="checkbox" id="jtA"> A: no</label><label class="chk"><input type="checkbox" id="jtB"> B: yes</label></div><div class="abr"><span>Passing an East job</span><label class="chk"><input type="checkbox" id="npA"> A: pays 4</label><label class="chk"><input type="checkbox" id="npB"> B: pays nothing</label></div><div class="abr"><span>Get off at a job you'd pass</span><label class="chk"><input type="checkbox" id="goA"> A: no</label><label class="chk"><input type="checkbox" id="goB"> B: yes</label></div><div class="abr"><span>Broke players hop</span><label class="chk"><input type="checkbox" id="hsA"> A: every turn</label><label class="chk"><input type="checkbox" id="hsB"> B: every other turn</label></div><div class="abr c3"><span>Slush Fund</span><label class="chk"><input type="checkbox" id="sfA"> A: pays East jobs</label><label class="chk"><input type="checkbox" id="sfB"> B: split at 20</label><label class="chk"><input type="checkbox" id="sfC"> C: as before</label></div><div class="abr"><span>Transit line</span><label class="chk"><input type="checkbox" id="lnA"> A: last stop at 29</label><label class="chk"><input type="checkbox" id="lnB"> B: runs into the West</label></div><div class="abr c3"><span>Bullet Train ticket</span><label class="chk"><input type="checkbox" id="buA"> A: both sides</label><label class="chk"><input type="checkbox" id="buB"> B: West only</label><label class="chk"><input type="checkbox" id="buC"> C: none</label></div><div class="abr"><span>Final sprint</span><label class="chk"><input type="checkbox" id="skA"> A: none</label><label class="chk"><input type="checkbox" id="skB"> B: many coins, last lap</label></div><div class="abr"><span>How you move</span><label class="chk"><input type="checkbox" id="mvA"> A: 2 dice</label><label class="chk"><input type="checkbox" id="mvB"> B: 1 die, coins, Transit</label></div><div class="abr c3"><span>START pays</span><label class="chk"><input type="checkbox" id="spA"> A: 4</label><label class="chk"><input type="checkbox" id="spB"> B: 8</label><label class="chk"><input type="checkbox" id="spC"> C: none</label></div><div class="abr c3"><span>Job pay</span><label class="chk"><input type="checkbox" id="jbA"> A: land only</label><label class="chk"><input type="checkbox" id="jbB"> B: East pass 4, land 8</label><label class="chk"><input type="checkbox" id="jbC"> C: both sides pass</label></div><div class="abr"><span>Transit riders</span><label class="chk"><input type="checkbox" id="rpA"> A: skip job pay</label><label class="chk"><input type="checkbox" id="rpB"> B: get paid too</label></div><div class="abr c3"><span>West speed coin</span><label class="chk"><input type="checkbox" id="wcA"> A: before roll</label><label class="chk"><input type="checkbox" id="wcB"> B: after roll</label><label class="chk"><input type="checkbox" id="wcC"> C: none</label></div><div class="abr"><span>Insurance after lap 2</span><label class="chk"><input type="checkbox" id="insA"> A: none</label><label class="chk"><input type="checkbox" id="insB"> B: buy for 4</label></div><div class="abr"><span>Insurance pays if broke</span><label class="chk"><input type="checkbox" id="ipA"> A: 10</label><label class="chk"><input type="checkbox" id="ipB"> B: 6</label></div><div class="abr"><span>Bling downsides</span><label class="chk"><input type="checkbox" id="bdA"> A: none</label><label class="chk"><input type="checkbox" id="bdB"> B: upkeep, cards</label></div><div class="abr"><span>Toll Bridge stack</span><label class="chk"><input type="checkbox" id="flA"> A: flips</label><label class="chk"><input type="checkbox" id="flB"> B: no flip</label></div><div class="abr"><span>Coin up at Toll Bridge</span><label class="chk"><input type="checkbox" id="cuA"> A: yes</label><label class="chk"><input type="checkbox" id="cuB"> B: no</label></div><div class="abr"><span>Save at Toll Bridge</span><label class="chk"><input type="checkbox" id="svA"> A: yes</label><label class="chk"><input type="checkbox" id="svB"> B: no</label></div><div class="abr"><span>Pair up at START</span><label class="chk"><input type="checkbox" id="prA"> A: yes</label><label class="chk"><input type="checkbox" id="prB"> B: no</label></div><div class="abr c3"><span>Ration card (2 dice)</span><label class="chk"><input type="checkbox" id="ratA"> A: Toll Bridge</label><label class="chk"><input type="checkbox" id="ratB"> B: Lake House</label><label class="chk"><input type="checkbox" id="ratC"> C: none</label></div><div class="abr"><span>Bling starts in the</span><label class="chk"><input type="checkbox" id="blwA"> A: East</label><label class="chk"><input type="checkbox" id="blwB"> B: West</label></div><div class="abr"><span>Smartphone roll</span><label class="chk"><input type="checkbox" id="phA"> A: keep bigger</label><label class="chk"><input type="checkbox" id="phB"> B: keep new</label></div><div class="abr"><span>Ending</span><label class="chk"><input type="checkbox" id="endA"> A: first to finish</label><label class="chk"><input type="checkbox" id="endB"> B: under 16</label></div><p class="prn">With 1 die, turning off both START pay and job pay knocks almost everyone out.</p></div>
           <label class="chk"><input type="checkbox" id="bling" checked> Bling (sneakers, smartphone, gold chain)</label>
           <label class="chk"><input type="checkbox" id="simple" checked> No Stock Exchange (32 is a rest square)</label>
           <label class="chk" hidden><input type="checkbox" id="eqbot"> Play with the Equalizer Bot 🤖</label>
@@ -375,19 +375,20 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       <h2>One-hour game: what changes</h2>
       <ul>
         <li><b>4 laps, and start with 11:</b> carry 1, 1, 2, 4 and save 1, 2.</li>
-        <li><b>Toll Bridge, two steps.</b> First, your smallest coin buys a <b>Transit card</b> for the whole East trip; each ride is a roll plus 5. The state can still take it on 17, 19 and 23. Then <b>coin up</b>: every pair you carry trades up (two 1s make a 2, two 2s make a 4). Small coins stay on top, so the East costs you more the longer you stay.</li>
+        <li><b>Toll Bridge, two steps.</b> First you get a <b>Transit card</b> for the East trip. <b>Each ride costs your top coin</b>, whatever its number, and moves you a roll plus 5. Down to 1 coin? You can't afford to ride, so you walk. The state can take the card on 17, 19 and 23. Then <b>coin up</b>: every pair you carry trades up (two 1s make a 2, two 2s make a 4). Small coins stay on top, so the East costs you more the longer you stay.</li>
         <li><b>No Transit on a roll of 1.</b> You just walk 1. Own the 📱 phone? Roll again for another ride, free, every time. Own the 👟 sneakers? Run instead.</li>
         <li><b>Train Outage</b> (2 cards, in place of 2 Price Hikes): no Transit for anyone until the drawer's next turn. The phone still finds a ride.</li>
-        <li><b>👟 Sneakers in the East:</b> any turn you aren't riding, you may run 2 extra squares. So you can skip the Transit card.</li>
-        <li><b>🚇 Last stop, 29 Transit Depot.</b> Transit can't go past it, so everyone gets off there and draws a card. It pays nothing. Next turn, before you roll, you may buy the ticket for your next trip with your smallest coin, or wait and buy at the Toll Bridge. The Clinic is now at 27.</li>
+        <li><b>👟 Sneakers in the East:</b> any turn you aren't riding, you may run 2 extra squares. So you can skip the fare.</li>
+        <li><b>🚇 Last stop, 29 Transit Depot.</b> Transit can't go past it, so everyone gets off there and draws a card. It pays nothing. The Clinic is now at 27.</li>
+        <li><b>💼 East jobs: 13, 21 and 24.</b> They pay 8, but only if you stop there. If your move would take you past one, you may <b>get off and work</b>, and give up the rest of your move. The pay comes out of the Slush Fund first, and the bank covers the rest.</li>
         <li><b>🚄 Bullet Train:</b> at the start of your turn, if a player a lap ahead of you is on your row, you may buy a ticket. The West charges 4. The East takes your top 2 tokens, whatever their numbers. Don't roll: jump 20 squares. You get no pay for jobs you pass. One ticket each, per game.</li>
         <li><b>Fund seats:</b> land on 4 Lobbyist Lunch to become the 🎩 Lobbyist, and take 1 from the Crony Fund each time you pass Crony Island. Land on 12 Planning Commission to join the 🏛️ Planning Committee, and take 1 from the Slush Fund each time you pass the Lake House. One player per seat, and you can hold only one. The next player to land there takes it.</li>
         <li><b>West rent is 2.</b></li>
-        <li><b>Out of coins and savings? You're broke, not out.</b> Each turn, hop to the next job (7, 13, 24, 33, 39) with no dice, and keep the pay. At 10 coins you roll again. You may spend your last coin on speed.</li>
+        <li><b>Out of coins and savings? You're broke, not out.</b> Stay put one turn, then hop to the next job (7, 13, 21, 24, 33, 39) on the next, with no dice, and keep the pay. At 10 coins you roll again. You may spend your last coin on speed.</li>
       </ul>
       <details><summary>All rules and settings</summary>
       <ul>
-        <li><b>Test settings:</b> Going broke: A, out of the game, or B, hop jobs until you have 10. Starting money: A, 16, or B, 11 with no savings, or C, carry 8 and save 3. Transit card costs: A, your smallest coin once a trip, before you coin up, B, your top coin each ride, or C, none. Transit not running: A, on a 1, B, on any odd roll, or C, none. Transit adds: A, 5, or B, 8. West rent: A, 1, B, 2, or C, none. Train Outage cards: A, 4, B, 2, or C, none. Sneakers in the East: A, run 3 when Transit isn't running, or B, run 2 on any turn you aren't riding. Extra card draw: A, when you pass START, B, one card for the table each round, players taking turns, or C, none. Fund seats: A, land on 4 or 12, B, draw the seat card, or C, none. Fund seats take: A, 1 on each pass, or B, 2 from the Slush Fund or 4 from the Crony Fund. Transit line: A, last stop at 29 Transit Depot, or B, it runs on into the West. Bullet Train ticket: A, sold on both sides (4 in the West, your top 2 tokens in the East), B, West Side only, or C, none. <b>Final sprint:</b> A, none, or B, on the West Side of your last lap you may pay as many coins as you like for speed.</li>
+        <li><b>Test settings:</b> Going broke: A, out of the game, or B, hop jobs until you have 10. Starting money: A, 16, or B, 11 with no savings, or C, carry 8 and save 3. Transit card costs: A, your smallest coin once a trip, before you coin up, B, your top coin each ride, or C, none. Transit not running: A, on a 1, B, on any odd roll, or C, none. Transit adds: A, 5, or B, 8. West rent: A, 1, B, 2, or C, none. Train Outage cards: A, 4, B, 2, or C, none. Sneakers in the East: A, run 3 when Transit isn't running, or B, run 2 on any turn you aren't riding. Extra card draw: A, when you pass START, B, one card for the table each round, players taking turns, or C, none. Fund seats: A, land on 4 or 12, B, draw the seat card, or C, none. Fund seats take: A, 1 on each pass, or B, 2 from the Slush Fund or 4 from the Crony Fund. Third East job at 21: A, no, or B, yes. Passing an East job: A, pays 4, or B, pays nothing. Get off at an East job you'd pass: A, no, or B, yes. Broke players hop: A, every turn, or B, every other turn. Slush Fund: A, pays East jobs first, B, splits when someone passes the Lake House and it holds 20 or more, or C, as before. Transit line: A, last stop at 29 Transit Depot, or B, it runs on into the West. Bullet Train ticket: A, sold on both sides (4 in the West, your top 2 tokens in the East), B, West Side only, or C, none. <b>Final sprint:</b> A, none, or B, on the West Side of your last lap you may pay as many coins as you like for speed.</li>
         <li><b>Coins:</b> 1, 2 and 4, a box of 64 (40 ones, 14 twos, 10 fours). You carry up to <b>6 coins</b> in your stack, with your <b>0 coin</b> in the middle, and keep up to 6 more in <b>savings</b>. Stack full? The smallest coin goes back to the bank (not to savings). <b>Stack runs out?</b> Pull your biggest savings coin, one at a time. Start: carry 1, 1, 1, 2, 2, 4 and save 1, 1, 1, 2.</li>
         <li><b>Your turn:</b> roll 2 dice (setup choice B: 1 die, see New speed rules). Then you may spend up to 2 hearts you hold (+1 square each; the giver takes a 1 coin, worth 1, from the bank), and move. Do your square.</li>
         <li><b>West Side</b> (30–39, 0–9): small coins on top; pay coin value with any coins, change from the bank. <b>Toll Bridge (10):</b> first you may put coins in savings, but keep at least 1. Then coin up: every pair you carry trades up (two 1s make a 2, two 2s make a 4), and the stack flips, big coins on top (setup choice B: no flip, small coins stay on top). <b>East Side</b> (10–29): always pay just your top coin, whatever it's worth, even if a card says 2. East pay arrives in 1s at the bottom. <b>Crony Island (30):</b> flip back, small on top.</li>
@@ -464,7 +465,8 @@ const GOOD = new Set([7, 33, 39, 13, 24, 27, 20, 30]);
 // Owner, 2026-12-27: the Transit line runs from the Toll Bridge (10) to the Transit Depot. The Depot swaps places with the Clinic, and is a card square, not a job.
 const OLD27 = SQ[27], OLD29 = SQ[29], DEPOT = {n:'Transit Depot', t:'C'}, LAST = 29;
 const lineEnds = () => !!S && !!S.ab && !!S.ab.mv && S.ab.ln === 0;
-function setLine(){ const d = lineEnds(); SQ[27] = d ? OLD29 : OLD27; SQ[LAST] = d ? DEPOT : OLD29; if (d) GOOD.delete(27); else GOOD.add(27); }
+const OLD21 = SQ[21], JOB21 = {n:'State University Job', t:'J', nm:'State University'};
+function setLine(){ const d = lineEnds(); SQ[21] = on('jt') ? JOB21 : OLD21; if (on('jt')) GOOD.add(21); else GOOD.delete(21); SQ[27] = d ? OLD29 : OLD27; SQ[LAST] = d ? DEPOT : OLD29; if (d) GOOD.delete(27); else GOOD.add(27); }
 const TYPE_LABEL = {start:'Corner',P:'Property',C:'Card',X:'Insider',J:'Job',car:'Car',bridge:'Crossing',F:'Fine',lake:'Corner',R:'Bump',clinic:'Clinic',crony:'Crossing',stock:'Invest'};
 const SHORTCUTS = false;   // Owner, 2026-12-22: shortcuts are shelved
 const FORK = {W:35, E:15}, REJOIN = {W:5, E:25};
@@ -550,15 +552,16 @@ const AB = [['mv','how you move','2 dice','1 die, plus coins or the Transit card
   ['blw','bling starts in the','East','West'],['bk','going broke','out of the game','hop job to job until you have 10'],['sm','starting money','16','11 with no savings','8 with 3 in savings'],
   ['tf','Transit card costs','1 token a trip','1 token a ride','nothing'],['tn','Transit not running','on a roll of 1','on any odd roll','never'],['ts','Transit adds','5','8'],['rn','West rent','1','2','none'],['ou','Train Outage cards','4','2','none'],['sw','sneakers in the East','run 3 if there is no Transit','run 2 whenever you are not riding'],['cd','extra card draw','when you pass START','every round','none'],['mb','fund seats','land on 4 or 12','draw the card','none'],
   ['sa','fund seats take','1 a pass','2 from the Slush Fund, 4 from the Crony Fund'],
+  ['jt','third East job at 21','no','yes'],['np','passing an East job','pays 4','pays nothing'],['go','get off at an East job you would pass','no','yes'],['hs','broke players hop','every turn','every other turn'],['sf','Slush Fund','pays East jobs first','split when someone passes the Lake House and it holds 20','as before'],
   ['ln','Transit line','last stop at 29','runs on into the West'],['bu','Bullet Train ticket','both sides: 4 in the West, 2 tokens in the East','West only','none'],
   ['sk','final sprint','none','many coins on the last lap'],['ph','smartphone','keep the bigger roll','keep the new roll'],['end','ending','first to finish','finish and get under 16']];
-const AB_SHORT = {ln:'Transit line', bu:'Bullet Train', sa:'seats take more', ou:'outage cards', sw:'sneakers run 2', cd:'extra cards', mb:'fund seats', bk:'job hopping', sm:'starting money', tf:'Transit cost', tn:'Transit not running', ts:'Transit +8', rn:'rent', sk:'final sprint', rat:'ration', pr:'pair up', blw:'bling side', ph:'smartphone', end:'ending', mv:'1 die', wc:'speed coin', sp:'START pay', fl:'no flip', ins:'insurance', ip:'insurance pays 6', jb:'jobs pay as you pass', rp:'riders paid', bd:'bling downsides', cu:'no coin up', sv:'no saving'};
+const AB_SHORT = {jt:'job at 21', np:'no passing pay', go:'get off to work', hs:'slower hopping', sf:'Slush Fund', ln:'Transit line', bu:'Bullet Train', sa:'seats take more', ou:'outage cards', sw:'sneakers run 2', cd:'extra cards', mb:'fund seats', bk:'job hopping', sm:'starting money', tf:'Transit cost', tn:'Transit not running', ts:'Transit +8', rn:'rent', sk:'final sprint', rat:'ration', pr:'pair up', blw:'bling side', ph:'smartphone', end:'ending', mv:'1 die', wc:'speed coin', sp:'START pay', fl:'no flip', ins:'insurance', ip:'insurance pays 6', jb:'jobs pay as you pass', rp:'riders paid', bd:'bling downsides', cu:'no coin up', sv:'no saving'};
 // Owner, 2026-12-26 (log #188): earn on the East, spend on the West. One button; everything else is under More settings.
-const SIMPLE = {mv:1, sp:2, jb:1, ins:1, bd:1, fl:1, cu:1, sv:1, pr:1, rat:2, tf:2, tn:2, ou:2, cd:2, mb:2, bu:2, ln:1}, CLASSIC = {tf:2, tn:2, ou:2, cd:2, mb:2, bu:2, ln:1};
+const SIMPLE = {mv:1, sp:2, jb:1, ins:1, bd:1, fl:1, cu:1, sv:1, pr:1, rat:2, tf:2, tn:2, ou:2, cd:2, mb:2, bu:2, ln:1, sf:2}, CLASSIC = {tf:2, tn:2, ou:2, cd:2, mb:2, bu:2, ln:1, sf:2};
 // Settings added after someone saved a group stay off in that group.
-const LATER = {ou:2, cd:2, mb:2, bu:2, ln:1};
+const LATER = {ou:2, cd:2, mb:2, bu:2, ln:1, sf:2};
 // Owner, 2026-12-27: the one-hour game to test. Broke players hop jobs, less money to start, Transit costs a token and can fail.
-const HOUR = {...SIMPLE, bk:1, sm:2, cu:0, tf:0, tn:0, ts:0, rn:1, ou:1, sw:1, cd:2, mb:0, bu:0, ln:0};
+const HOUR = {...SIMPLE, bk:1, sm:2, cu:0, tf:1, tn:0, ts:0, rn:1, ou:1, sw:1, cd:2, mb:0, bu:0, ln:0, jt:1, np:1, go:1, hs:1, sf:0};
 const HOP_GOAL = 10;
 const sameAs = m => AB.every(x => (S.ab[x[0]] || 0) === (m[x[0]] || 0));
 // Squares where the state takes your Transit card, and what the card adds to your roll.
@@ -577,7 +580,7 @@ function newState(seats, laps, simple, ab = {}){
   const players = seats.map((s, i) => {
     for (const c of startCarry(ab).concat(startSave(ab))) bank[c]--;
     return {id:i, name:s.name, bot:s.bot, color:COLORS[i], stack:[...startCarry(ab)], vault:[...startSave(ab)], pile:0,
-      pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, east:false, perk:true, tc:false, ins:false, hop:false, debts:0, hops:0, ticket:false, next:false, n:{ride:0, walk:0, stuck:0}};
+      pos:{path:'L', i:i * 2}, mode:'W', laps:0, heartAt:null, prot:false, skip:false, again:null, hike:null, out:false, rc:1, fin:0, bling:[], been:false, east:false, perk:true, tc:false, ins:false, hop:false, debts:0, hops:0, ticket:false, next:false, wait:false, n:{ride:0, walk:0, stuck:0, job:0, off:0}};
   });
   return { players, bank, slush:0, crony:0, cards:Math.max(0, 4 - seats.length), price:{}, owners:{}, bot:20, target:laps, simple, turn:0, endRound:false, over:false,
     st:newStats(), deck:shuffle([...CARDS.keys()]), discard:[], outage:null, seat:{E:null, W:null}, round:0, log:[], card:null, pause:true, notes:[] };
@@ -590,7 +593,7 @@ const side = p => sideOf(p.pos);
 const cur = () => S.players[S.turn];
 const alive = () => S.players.filter(p => !p.out);
 // Owner, 2026-12-25: statistics for the recap page.
-const newStats = () => ({t0:Date.now(), turns:0, fee:0, card:0, debts:0, hopT:0, fail:0, failFix:0, sprint:0, cards:0, extra:0, outages:0, nextT:0, bullet:[], stuck:0, runs:0, seat:0, sOut:0, sFed:0, cOut:0, trips:0, eNet:0, legs:0, wNet:0, buy:0, take:0, moves:{s:0, t:0, g:0}, bought:{}, top:null, steal:0, phone:0, shoes:0, hearts:0, hikes:0, splits:0, split:0, lake:null, lost:0, tl:0, tr:0, up:0, bc:0, coin:0, coinV:0, insB:0, insT:0, insC:0, first:null, worst:null, best:null, out:[]});
+const newStats = () => ({t0:Date.now(), turns:0, fee:0, card:0, debts:0, hopT:0, fail:0, failFix:0, sprint:0, cards:0, extra:0, outages:0, nextT:0, wage:0, bullet:[], stuck:0, runs:0, seat:0, sOut:0, sFed:0, cOut:0, trips:0, eNet:0, legs:0, wNet:0, buy:0, take:0, moves:{s:0, t:0, g:0}, bought:{}, top:null, steal:0, phone:0, shoes:0, hearts:0, hikes:0, splits:0, split:0, lake:null, lost:0, tl:0, tr:0, up:0, bc:0, coin:0, coinV:0, insB:0, insT:0, insC:0, first:null, worst:null, best:null, out:[]});
 const mult = () => S.players.some(q => q.hike !== null) ? 2 : 1;
 const props = p => Object.values(S.owners).filter(id => id === p.id).length;
 const money = p => sum(p.stack) + sum(p.vault) + p.pile;
@@ -668,11 +671,23 @@ function addCoins(p, cs, quiet){
   while (p.stack.length > CARRY) { const c = Math.min(...p.stack); p.stack.splice(p.stack.lastIndexOf(c), 1); putCoins([c]); gone.push(c); back++; }
   if (!quiet && back) log(`${p.name}'s stack is full (6): the smallest ${back === 1 ? 'coin goes' : 'coins go'} back to the bank (${listCoins(gone)}).`);
 }
+// Owner, 2026-12-27: East wages come out of the Slush Fund first, and the bank covers what it can't.
+function wage(p, n, why){
+  if (p.out || p.fin) return;
+  const f = S.ab.sf === 0 ? Math.min(S.slush, n) : 0; S.slush -= f; S.st.sOut += f; S.st.wage += f;
+  gain(p, n, why + (f ? f < n ? ` (${f} from the Slush Fund)` : ' (from the Slush Fund)' : ''));
+}
+// Show the money on the board where the player stands.
+function popPay(p, n){
+  if (TEST || !n || p.out || p.pos.path !== 'L') return;
+  const c = document.getElementById(cellId(p.pos)); if (!c) return;
+  const e = document.createElement('span'); e.className = 'pop'; e.textContent = '+' + n; e.style.background = p.color; c.appendChild(e); setTimeout(() => e.remove(), 1800);
+}
 function gain(p, amt, why){
   if (p.out || p.fin || amt <= 0) return;
   const cs = bankPay(amt, side(p) === 'E' && !S.ab.jb);
   if (!cs.length) return;
-  addCoins(p, cs);
+  addCoins(p, cs); popPay(p, sum(cs));
   log(`${p.name} takes ${sum(cs)}${side(p) === 'E' && cs.length > 1 ? ` (${cs.length} coins)` : ''}${why ? ' — ' + why : ''}.`);
 }
 // The stack follows the side you stand on.
@@ -687,7 +702,9 @@ function takeCard(p, where){
   if (S.cards > 0) { S.cards--; p.rc++; log(`${p.name} takes a ration card from the Slush Fund ${where}.`); }
   else log(`No ration cards left in the Slush Fund: ${p.name} gets none ${where}.`);
 }
-function passLake(p){ if (S.ab.rat === 1 && p.pos.path === 'L' && p.pos.i === 20) takeCard(p, 'at the Lake House'); }
+function passLake(p){
+  if (on('sf') === 1 && p.pos.path === 'L' && p.pos.i === 20 && !p.out && S.slush >= 20) splitSlush(p);
+  if (S.ab.rat === 1 && p.pos.path === 'L' && p.pos.i === 20) takeCard(p, 'at the Lake House'); }
 function syncSide(p){
   const s = side(p);
   if (s === p.mode || p.out) return;
@@ -768,7 +785,7 @@ function checkOut(p){
     if (cs.length) { p.ins = false; S.st.insC++; addCoins(p, cs, true); sortStack(p); log(`${p.name} is broke, but insured! Insurance pays ${listCoins(cs)}, and the card is used up.`, 'big'); render(); return; }
   }
   if (on('bk')) {
-    if (!p.hop) { p.hop = true; p.debts++; S.st.debts++; log(`${p.name} is broke! No more dice: ${p.name} hops to the next job each turn, keeps the pay, and rolls again at ${HOP_GOAL} coins.`, 'big'); render(); }
+    if (!p.hop) { p.hop = true; p.wait = false; p.debts++; S.st.debts++; log(`${p.name} is broke! No more dice: ${p.name} hops to the next job every ${on('hs') ? 'other turn' : 'turn'}, keeps the pay, and rolls again at ${HOP_GOAL} coins.`, 'big'); render(); }
     return;
   }
   p.out = true;
@@ -786,14 +803,14 @@ function checkOut(p){
 }
 // What a job pays. Owner, 2026-12-26 (log #185): jobs pay as you pass instead of START. Pay comes in big coins.
 const jobPay = (p, i, land) => {
-  if (sideAt(i) === 'E') return land ? (S.ab.jb ? 8 : 2) : S.ab.jb ? 4 : 0;
+  if (sideAt(i) === 'E') return land ? (S.ab.jb ? 8 : 2) : S.ab.jb && !on('np') ? 4 : 0;
   return land ? Math.max(S.ab.jb === 2 ? 4 : 0, Math.min(3, 1 + props(p))) : S.ab.jb === 2 ? 2 : 0;
 };
 function passJob(p){
   if (p.pos.path !== 'L' || SQ[p.pos.i].t !== 'J') return;
   const n = jobPay(p, p.pos.i, false); if (!n) return;
   if (p.riding && !S.ab.rp && side(p) === 'E') { log(`${p.name} rides past ${name(p.pos.i)}: no pay.`); return; }
-  gain(p, n, `pay for passing ${name(p.pos.i)}`);
+  if (side(p) === 'E') { p.n.job += n; wage(p, n, `pay for passing ${name(p.pos.i)}`); } else gain(p, n, `pay for passing ${name(p.pos.i)}`);
 }
 function overflowFix(p){ addCoins(p, [], true); while (p.stack.length > CARRY) addCoins(p, []); }
 
@@ -997,7 +1014,7 @@ function buildBoard(){
     const el = document.createElement('div');
     el.className = 'cell ' + cls; el.id = id; el.title = title;
     el.style.gridRow = r + 1; el.style.gridColumn = c + 1;
-    el.innerHTML = `<span class="tp">${tp}</span><span class="nm">${esc(nm).replace(/\S+-\S+/g, "<span style=\"white-space:nowrap\">$&</span>")}</span>${id === 'L10' ? `<span class="nudge">${S.ab.sv ? S.ab.mv ? on('tf') ? 'Take your Transit card.' : 'Buy Transit card.' : '' : 'Save a coin, keep your options.'}</span>` : ''}${id[0] === 'L' && S.ab.jb && SQ[+id.slice(1)].t === 'J' && (sideAt(+id.slice(1)) === 'E' || S.ab.jb === 2) ? `<span class="payt">${sideAt(+id.slice(1)) === 'E' ? 'Pass 4 · land 8' : 'Pass 2 · land 4'}</span>` : ''}${good ? '<span class="good" aria-hidden="true">🤖</span>' : ''}${id[0] === 'L' && S.ab.mv && TAKE[id.slice(1)] ? '<span class="take">Lose Transit</span>' : ''}${id === 'L29' && lineEnds() ? '<span class="payt">Last stop</span>' : ''}<span class="dyn"></span><span class="pcs"></span>`;
+    el.innerHTML = `<span class="tp">${tp}</span><span class="nm">${esc(nm).replace(/\S+-\S+/g, "<span style=\"white-space:nowrap\">$&</span>")}</span>${id === 'L10' ? `<span class="nudge">${S.ab.sv ? S.ab.mv ? on('tf') ? 'Take your Transit card.' : 'Buy Transit card.' : '' : 'Save a coin, keep your options.'}</span>` : ''}${id[0] === 'L' && S.ab.jb && SQ[+id.slice(1)].t === 'J' && (sideAt(+id.slice(1)) === 'E' || S.ab.jb === 2) ? `<span class="payt">${sideAt(+id.slice(1)) === 'E' ? on('np') ? 'Stop: 8' : 'Pass 4 · land 8' : 'Pass 2 · land 4'}</span>` : ''}${good ? '<span class="good" aria-hidden="true">🤖</span>' : ''}${id[0] === 'L' && S.ab.mv && TAKE[id.slice(1)] ? '<span class="take">Lose Transit</span>' : ''}${id === 'L29' && lineEnds() ? '<span class="payt">Last stop</span>' : ''}<span class="dyn"></span><span class="pcs"></span>`;
     el.onclick = () => { if (!S) return; const sq = id[0] === 'L' ? +id.slice(1) : null;
       S.card = sq !== null ? {k:'square', i:sq, side:sideAt(sq), h:SQ[sq].n, t:sq === 32 && S.simple ? 'Rest square in the simple game: nothing happens.' : squareHelp(sq)}
         : {k:'square', i:id, side:id[0], h:SHORT[id[0]][+id.slice(1)].n, t:'Shortcut square: ' + SHORT[id[0]][+id.slice(1)].d};
@@ -1286,8 +1303,8 @@ async function landLoop(p, noMove = false){
     case 'J':
       if (h === 'W') gain(p, jobPay(p, i, true), `${name(i)} pay`);
       else {
-        gain(p, jobPay(p, i, true), `payday at ${name(i)}`);
-        for (const q of alive()) if (q !== p && side(q) === 'E') gain(q, 1, 'East Side payday share');
+        p.n.job += jobPay(p, i, true); wage(p, jobPay(p, i, true), `payday at ${name(i)}`);
+        for (const q of alive()) if (q !== p && side(q) === 'E') wage(q, 1, 'East Side payday share');
       }
       await shop(p); break;
     case 'car':
@@ -1609,7 +1626,7 @@ async function moveBot(p, n){
 /* =================== TURN =================== */
 function nextSeat(id){ for (let j = 1; j <= S.players.length; j++) { const q = S.players[(id + j) % S.players.length]; if (!q.out) return q; } return null; }
 // One coin, any size, buys its number in extra squares. Price Hikes don't change it. rolled: the die, or null before the roll.
-const nextJob = p => [13, 24, 27].find(j => j > p.pos.i && SQ[j].t === 'J') || 0;
+const nextJob = p => [13, 21, 24, 27].find(j => j > p.pos.i && SQ[j].t === 'J') || 0;
 async function speedCoin(p, rolled, got = 0){
   if (S.ab.wc === 2) return 0;
   const vals = [...new Set(p.stack)].sort((a, b) => b - a);
@@ -1635,6 +1652,13 @@ async function speedCoin(p, rolled, got = 0){
 }
 // Owner, 2026-12-27: broke players aren't out. They hop to the next job every turn until they have 10.
 async function hopTurn(p){
+  if (on('hs')) {
+    p.wait = !p.wait;
+    if (p.wait) {
+      if (!p.bot && !TEST) await choose(p, `You're broke, with ${money(p)} of the ${HOP_GOAL} coins you need. This turn you stay put. Next turn you hop to the next job.`, [{label:'OK', v:1}]);
+      log(`${p.name} is broke and stays put this turn. Next turn: hop to the next job.`); render(); await sleep(BOT_THINK_MS); await flushNotes(); return;
+    }
+  }
   let d = 1; while (SQ[(p.pos.i + d) % 40].t !== 'J') d++;
   const j = (p.pos.i + d) % 40, pay = jobPay(p, j, true);
   if (!p.bot && !TEST) await choose(p, `You're broke, with ${money(p)} of the ${HOP_GOAL} coins you need. No dice this turn: hop ${plural(d, 'square')} to ${j} ${name(j)} and work for ${pay}.`, [{label:'Go to work', v:1}]);
@@ -1642,8 +1666,8 @@ async function hopTurn(p){
   log(`${p.name} hops to work at ${j} ${name(j)}.`);
   p.riding = true; await moveLoop(p, d); p.riding = false; p.owes = false;
   if (p.fin || S.over) return;
-  gain(p, pay, `work at ${name(j)}`);
-  if (sideAt(j) === 'E') for (const q of alive()) if (q !== p && side(q) === 'E') gain(q, 1, 'East Side payday share');
+  if (sideAt(j) === 'E') { p.n.job += pay; wage(p, pay, `work at ${name(j)}`); } else gain(p, pay, `work at ${name(j)}`);
+  if (sideAt(j) === 'E') for (const q of alive()) if (q !== p && side(q) === 'E') wage(q, 1, 'East Side payday share');
   await dueCard(p); offHop(p); render(); await sleep(BOT_THINK_MS); await flushNotes();
 }
 function offHop(p){ if (p.hop && money(p) >= HOP_GOAL) { p.hop = false; log(`${p.name} has ${money(p)} and is back to rolling dice.`, 'big'); } }
@@ -1734,8 +1758,8 @@ async function playTurn(){
   if (S.ab.mv && west && !S.ab.wc) { boost = await speedCoins(p, null); check(g); asked = true; }
   else if (trip) {
     asked = true;
-    if (await choose(p, `You're on ${where(p)}, with a Transit card. Ride for ${TRANSIT} extra squares?${S.ab.jb && !S.ab.rp ? ` Riding skips the pay for any job you pass; walking 1 die, you collect ${jobPay(p, 13, false)}.${nextJob(p) ? ` Next job: ${nextJob(p)} ${name(nextJob(p))}, ${plural(nextJob(p) - p.pos.i, 'square')} away. Landing on one always pays ${jobPay(p, 13, true)}.` : ' No jobs left on this side.'}` : on('tf') === 1 ? '' : ' It costs nothing.'}${on('tf') === 1 ? ` This ride costs your top coin (${coinWord(p.stack[0])}).` : ''}${on('tn') === 2 ? '' : ` Transit doesn't run ${failTxt()}.`} The state can take the card on ${Object.keys(TAKE).join(', ')}.`,
-      [{label:`🚇 Ride: roll + ${TRANSIT}`, v:true}, {label:'Walk: just roll', v:false, alt:true}], () => !(S.ab.jb && !S.ab.rp && nextJob(p) && nextJob(p) - p.pos.i <= 6 && money(p) < 12))) { if (on('tf') === 1) { payEast(p, 1, 'slush', 'for the ride'); checkOut(p); } boost = TRANSIT; S.st.tr++; p.riding = true; }
+    if (await choose(p, `You're on ${where(p)}, with a Transit card. Ride for ${TRANSIT} extra squares?${S.ab.jb && !S.ab.rp ? ` ${on('np') ? 'Jobs only pay if you stop there.' : `Riding skips the pay for any job you pass; walking 1 die, you collect ${jobPay(p, 13, false)}.`}${on('go') ? ' You may get off at any job you would pass.' : ''}${nextJob(p) ? ` Next job: ${nextJob(p)} ${name(nextJob(p))}, ${plural(nextJob(p) - p.pos.i, 'square')} away. Stopping there pays ${jobPay(p, 13, true)}.` : ' No jobs left on this side.'}` : on('tf') === 1 ? '' : ' It costs nothing.'}${on('tf') === 1 ? ` This ride costs your top coin (${coinWord(p.stack[0])}).` : ''}${on('tn') === 2 ? '' : ` Transit doesn't run ${failTxt()}.`} The state can take the card on ${Object.keys(TAKE).join(', ')}.`,
+      [{label:`🚇 Ride: roll + ${TRANSIT}`, v:true}, {label:'Walk: just roll', v:false, alt:true}], () => on('go') || !(S.ab.jb && !S.ab.rp && nextJob(p) && nextJob(p) - p.pos.i <= 6 && money(p) < 12))) { if (on('tf') === 1) { payEast(p, 1, 'slush', 'for the ride'); checkOut(p); } boost = TRANSIT; S.st.tr++; p.riding = true; }
   }
   if (!asked && !p.bot && !TEST) await choose(p, `Your turn. You're on ${where(p)}.`, [{label:'Roll the dice', v:1}]);
   let dice = await roll(ND, `${p.name} rolls`, boost); check(g);
@@ -1777,7 +1801,19 @@ async function playTurn(){
     if (use) { S.st.shoes++; p.perk = false; total++; log(`${p.name} runs in the sneakers: +1 square.`); }
   }
   // 4. hearts, after the roll (owner proposal under test, Dec 21): see where you'd land, then spend up to 2 for +1 square each
-  const held = heldBy(p), room = p.riding && lineEnds() ? Math.max(0, LAST - p.pos.i - total) : 2;
+  // Owner, 2026-12-27: nobody has to ride past the job market. Get off at any East job on the way, and work.
+  let gotOff = false;
+  if (on('go') && !west && S.ab.jb && p.pos.path === 'L') {
+    const jobs = []; for (let k = p.pos.i + 1; k < p.pos.i + total && k < 30; k++) if (SQ[k].t === 'J') jobs.push(k);
+    if (jobs.length) {
+      const pay = jobPay(p, jobs[0], true), end = (p.pos.i + total) % 40;
+      const at = await choose(p, `You ${p.riding ? 'ride' : 'walk'} ${total}, which takes you past ${jobs.map(name).join(' and ')}. Get off and work for ${pay}? You give up the rest of your move. You carry ${listCoins(p.stack)}${p.vault.length ? `; savings ${listCoins(p.vault)}` : ''}.`,
+        jobs.map(k => ({label:`💼 Work at ${k} ${name(k)}: +${pay}`, v:k})).concat([{label:`Keep going to ${end} ${name(end)}`, v:0, alt:true}]), () => money(p) < 10 ? jobs[0] : 0);
+      check(g);
+      if (at) { total = at - p.pos.i; boost = Math.min(boost, total); gotOff = true; p.n.off++; log(`${p.name} gets off at ${at} ${name(at)} to work.`, 'big'); }
+    }
+  }
+  const held = heldBy(p), room = gotOff ? 0 : p.riding && lineEnds() ? Math.max(0, LAST - p.pos.i - total) : 2;
   let extra = 0;
   if (held.length && room) {
     const max = Math.min(2, held.length, room);
@@ -1857,8 +1893,8 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.32', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
-    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), outages:t.outages, stuck:t.stuck, runs:t.runs, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
+  return {at:Date.now(), v:'v12.33', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
 const signed = x => x === null ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
@@ -1874,6 +1910,9 @@ const REC_ROWS = [
   ['Laps done when it ended', x => x.dist ? x.who.map((n, i) => `${n} ${Math.floor(x.dist[i] / 40)}`).join(', ') : '–'],
   ['Transit rides, each player', x => x.rideN ? x.who.map((n, i) => `${n} ${x.rideN[i]}`).join(', ') : '–'],
   ['Turns walking the East', x => x.walkN ? x.who.map((n, i) => `${n} ${x.walkN[i]}`).join(', ') : '–'],
+  ['East job pay, each player', x => x.jobN ? x.who.map((n, i) => `${n} ${x.jobN[i]}`).join(', ') : '–'],
+  ['Got off to work', x => x.offN ? x.who.map((n, i) => `${n} ${x.offN[i]}`).join(', ') : '–'],
+  ['Job pay from the Slush Fund', x => x.wage === undefined ? '–' : x.wage],
   ['Turns Transit let them down', x => x.stuckN ? x.who.map((n, i) => `${n} ${x.stuckN[i]}`).join(', ') : '–'],
   ['Transit tickets bought at the Depot', x => x.nextT === undefined ? '–' : x.nextT],
   ['Bullet Train tickets', x => x.bullet || '–'],
@@ -2062,7 +2101,7 @@ if (TEST) {
     const g = groups.find(isGroup);
     document.querySelectorAll('#mine button').forEach(b => { const hit = !!g && b.dataset.n === g.n; b.classList.toggle('on', hit); b.setAttribute('aria-pressed', hit); });
     $('#delBtn').hidden = !g; if (g) $('#delBtn').textContent = `Delete ${g.n}`;
-    $('#preNote').textContent = g ? `Your group: ${g.n}, ${plural(g.laps, 'lap')}.` : sm ? 'Simple: 1 die. Earn on the East, spend on the West.' : hr ? 'One-hour: 4 laps, carry 8 and save 3, Transit to the Depot, a Bullet Train ticket, fund seats, and hop jobs if you go broke.' : cl ? 'Classic: 2 dice, START pay, ration cards, and the stack flip.' : 'Custom: your own mix from More settings.'; };
+    $('#preNote').textContent = g ? `Your group: ${g.n}, ${plural(g.laps, 'lap')}.` : sm ? 'Simple: 1 die. Earn on the East, spend on the West.' : hr ? 'One-hour: 4 laps, carry 8 and save 3, pay for each Transit ride, get off to work, and hop jobs if you go broke.' : cl ? 'Classic: 2 dice, START pay, ration cards, and the stack flip.' : 'Custom: your own mix from More settings.'; };
   const preset = m => { AB.forEach(x => [0, 1, 2].forEach(k => { const e = $('#' + x[0] + letters[k]); if (e) e.checked = k === (m[x[0]] || 0); })); $('#bling').checked = true; showMode(); };
   document.querySelectorAll('.abr').forEach(d => { const a = [...d.querySelectorAll('input')]; a.forEach(x => x.onchange = () => { a.forEach(y => y.checked = y === x); showMode(); }); });
   $('#preS').onclick = () => preset(SIMPLE); $('#preH').onclick = () => { $('#laps').value = '4'; preset(HOUR); }; $('#preC').onclick = () => preset(CLASSIC); $('#bling').onchange = showMode;
