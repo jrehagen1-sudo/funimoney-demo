@@ -280,7 +280,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side you always pay your top coin. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.37</span>
+  <span class="draft">Demo · v12.38</span>
 </header>
 
 <div class="wrap">
@@ -294,7 +294,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.37</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.38</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -381,7 +381,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
         <li><b>👟 Sneakers in the East:</b> any turn you aren't riding, you may run 2 extra squares. So you can skip the fare.</li>
         <li><b>🚇 Last stop, 29 Transit Depot.</b> Transit can't go past it, so everyone gets off there and draws a card. It pays nothing. The Clinic is now at 27.</li>
         <li><b>💼 East jobs: 13, 21 and 24.</b> They pay 8, but only if you stop there. If your move would take you past one, you may <b>get off and work</b>, and give up the rest of your move. The pay comes out of the Slush Fund first, and the bank covers the rest.</li>
-        <li><b>🚄 Bullet Train:</b> at the start of your turn, if a player a lap ahead of you is on your row, you may buy a ticket. The West charges 4. The East takes your top 2 tokens, whatever their numbers. Don't roll: jump 20 squares. You get no pay for jobs you pass. One ticket each, per game.</li>
+        <li><b>🚄 Bullet Train:</b> at the start of your turn, if a player has lapped you, or is on a later lap and behind you on your row, you may buy a ticket. The West charges 4. The East takes your top 2 tokens, whatever their numbers. Don't roll: jump 20 squares. You get no pay for jobs you pass. One ticket each, per game.</li>
         <li><b>Fund seats:</b> land on 4 Lobbyist Lunch to become the 🎩 Lobbyist, and take 1 from the Crony Fund each time you pass Crony Island. Land on 12 Planning Commission to join the 🏛️ Planning Committee, and take 1 from the Slush Fund each time you pass the Lake House. One player per seat, and you can hold only one. The next player to land there takes it.</li>
         <li><b>West rent is 2.</b></li>
         <li><b>Out of coins and savings? You're broke, not out.</b> Stay put one turn, then hop to the next job (7, 13, 21, 24, 33, 39) on the next, with no dice, and keep the pay. At 10 coins you roll again. You may spend your last coin on speed.</li>
@@ -1718,13 +1718,15 @@ function lapper(p){
   if (![0, 1].includes(S.ab.bu) || p.ticket || p.pos.path !== 'L' || (S.ab.bu === 1 && side(p) === 'E')) return null;
   if (side(p) === 'E' ? p.stack.length <= TOKENS : sum(p.stack) < TICKET || money(p) <= TICKET) return null;
   const row = q => Math.floor(q.pos.i / 10);
-  return S.players.find(q => q !== p && !q.out && !q.fin && q.pos.path === 'L' && q.laps > p.laps && row(q) === row(p)) || null;
+  // Owner, 2026-12-27 (log #230): behind you on your row, or has lapped you. The offer stays open while you're a lap down (#231 B).
+  const on = S.players.filter(q => q !== p && !q.out && !q.fin && q.pos.path === 'L');
+  return on.find(q => dist(q) - dist(p) >= 40) || on.find(q => q.laps > p.laps && row(q) === row(p) && q.pos.i < p.pos.i) || null;
 }
 async function bulletTrain(p, g){
   const q = lapper(p); if (!q) return false;
   const to = (p.pos.i + BULLET) % 40;
   const east = side(p) === 'E', cost = east ? `your top ${TOKENS} tokens (${listCoins(p.stack.slice(0, TOKENS))})` : `${TICKET}`;
-  const go = await choose(p, `🚄 Bullet Train! ${q.name} is a lap ahead and on your row. Buy a ticket for ${cost}? You don't roll: you jump ${BULLET} squares to ${to} ${name(to)}, with no pay for jobs you pass. You get only one ticket a game. You carry ${listCoins(p.stack)}.`,
+  const go = await choose(p, `🚄 Bullet Train! ${q.name} ${dist(q) - dist(p) >= 40 ? 'has lapped you' : 'is on a later lap and right behind you'}. Buy a ticket for ${cost}? You don't roll: you jump ${BULLET} squares to ${to} ${name(to)}, with no pay for jobs you pass. You get only one ticket a game. You carry ${listCoins(p.stack)}.`,
     [{label:`🚄 Buy it: go to ${to} ${name(to)}`, v:true}, {label:'Not now', v:false, alt:true}], true);
   check(g); if (!go) return false;
   p.ticket = true; S.st.bullet.push(p.name);
@@ -2135,7 +2137,7 @@ async function t2Turn(p, g){
 const t2BotSpeed = (p, vals) => { const m = sum(p.stack), left = 40 - p.pos.i;
   if (p.laps === S.target - 1 && p.pos.i >= 30) return p.stack.length > 1 || left <= p.stack[0] + 3 ? vals[0] : 0;   // money is no use after the finish
   return vals.find(c => m - c >= 4 && !(p.pos.i < 10 && p.pos.i + 1 + c > 10)) || 0; };
-const t2BotTrain = (p, n) => n >= 10 && (side(p) === 'E' ? p.stack[0] <= 2 || p.laps === S.target - 1 : sum(p.stack) >= t2Cost(p, T2.ticket) + 2);
+const t2BotTrain = (p, n) => n >= 10 && (S.players.some(q => dist(q) - dist(p) >= 40) || (side(p) === 'E' ? p.stack[0] <= 2 || p.laps === S.target - 1 : sum(p.stack) >= t2Cost(p, T2.ticket) + 2));
 async function loop(){
   const g = gid;
   try {
@@ -2193,7 +2195,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.37', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), v:'v12.38', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
