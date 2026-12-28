@@ -2134,7 +2134,7 @@ async function t2Turn(p, g){
 }
 const t2BotSpeed = (p, vals) => { const m = sum(p.stack), left = 40 - p.pos.i;
   if (p.laps === S.target - 1 && p.pos.i >= 30) return p.stack.length > 1 || left <= p.stack[0] + 3 ? vals[0] : 0;   // money is no use after the finish
-  return vals.find(c => m - c >= 4 && !(p.pos.i < 10 && p.pos.i + 1 + c > 10)) || 0;   // hold on to coins just before the East };
+  return vals.find(c => m - c >= 4 && !(p.pos.i < 10 && p.pos.i + 1 + c > 10)) || 0; };
 const t2BotTrain = (p, n) => (S.players.some(q => dist(q) - dist(p) >= 40) || (side(p) === 'E' ? p.stack[0] <= 2 || p.laps === S.target - 1 : sum(p.stack) >= t2Cost(p, T2.ticket) + 2));
 async function loop(){
   const g = gid;
