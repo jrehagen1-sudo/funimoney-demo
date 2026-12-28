@@ -237,7 +237,7 @@ html.tv .prompt .msg{flex:0 1 auto;min-height:0;overflow:auto;margin:6px 0 8px;f
 html.tv .prompt .opts{flex:none;gap:8px}
 html.tv .prompt .btn{flex:1 1 40%;min-height:46px;padding:8px 10px;font-size:16px;line-height:1.15}
 html.tv .prompt .opts:has(button:nth-child(4)) .btn{min-height:36px;padding:5px 8px;font-size:14px}
-html.tv .btn:focus{outline:4px solid var(--gold);outline-offset:1px}
+html.tv .btn:focus,html.tv .tvNew:focus{outline:5px solid var(--gold);outline-offset:1px}
 html.tv .pbox{flex:none} html.tv .pbox>h2{display:none} html.tv .side-panel .pbox{padding:0;border:0;background:none}
 html.tv .players{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 html.tv .pl{padding:5px 6px;min-width:0} html.tv .pl.now{box-shadow:none;outline:2px solid var(--gold)}
@@ -253,7 +253,9 @@ html.tv.tvsetup .nbox{display:block;position:absolute;inset:6px 8px;z-index:60;o
 html.tv .side-panel{position:relative}
 html.tv details.setup summary{pointer-events:none} html.tv details.setup summary::after{content:""}
 html.tv .form{gap:8px;margin-top:8px} html.tv .form input,html.tv .form select{padding:5px 8px}
-html.tv .form :focus{outline:3px solid var(--gold)}
+html.tv .form :focus{outline:5px solid var(--gold);outline-offset:1px;box-shadow:0 0 0 8px var(--ink)}
+.tvScroll{display:none} html.tv.tvscrolls .tvScroll{display:flex;flex-direction:column;gap:8px;position:fixed;right:calc(var(--tvb,50vh)*.02 + 14px);bottom:26px;z-index:90}
+.tvScroll button{width:46px;height:46px;border:3px solid var(--ink);border-radius:8px;background:var(--gold);color:#fff;font:800 22px/1 var(--f-body)}
 html.tv #seats{display:grid;gap:5px}
 html.tv .form{grid-template-columns:1fr 1fr} html.tv #seats,html.tv .form .chk{grid-column:1/-1}
 html.tv .form select{width:100%;min-width:0} html.tv .form input:not([type=checkbox]){min-width:0} html.tv .form input[type=checkbox]{flex:none}
@@ -280,7 +282,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side you always pay your top coin. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.46</span>
+  <span class="draft">Demo · v12.47</span>
 </header>
 
 <div class="wrap">
@@ -294,7 +296,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.46</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.47</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -2316,7 +2318,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.46', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), v:'v12.47', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
@@ -2428,8 +2430,27 @@ function stopGame(){
   saveRecap(makeRecap(w)); $('#opts').innerHTML = ''; render(); say(null, 'Game stopped.'); showPause(); openRecap();
 }
 function tvSetup(open){
-  document.documentElement.classList.toggle('tvsetup', open); $('#setup').open = open;
-  (open ? $('#nPlayers') : $('#opts button:not(:disabled)') || $('#tvNew'))?.focus({preventScroll:true});
+  document.documentElement.classList.toggle('tvsetup', open); $('#setup').open = open; $('.nbox').scrollTop = 0; tvScrolls();
+  (open ? $('#nPlayers') : $('#opts button:not(:disabled)') || $('#tvNew'))?.focus({preventScroll:true}); tvSee();
+}
+// Owner, 2026-12-28: the outline must never leave the screen. After every move, scroll the menu until the picked button shows.
+const tvPane = () => $('#recap').firstElementChild ? $('#recap .box') : document.documentElement.classList.contains('tvsetup') ? $('.nbox') : null;
+function tvSee(){
+  if (!isTVView()) return;
+  scrollTo(0, 0); document.body.scrollTop = document.documentElement.scrollTop = 0;
+  const at = document.activeElement, box = tvPane(); if (!box || !box.contains(at) || at === box) return;
+  const a = at.getBoundingClientRect(), b = box.getBoundingClientRect(), z = b.height / (box.offsetHeight || 1) || 1, pad = 40;
+  if (a.top < b.top + pad) box.scrollTop -= (b.top + pad - a.top) / z; else if (a.bottom > b.bottom - pad) box.scrollTop += (a.bottom - b.bottom + pad) / z;
+}
+// Up and down buttons for the pointer, whenever a menu or the recap is taller than the screen.
+function tvScrolls(){ const b = tvPane(); document.documentElement.classList.toggle('tvscrolls', isTVView() && !!b && b.scrollHeight > b.clientHeight + 4); }
+// Nothing picked, or the picked button is gone? Pick one that shows, so there is always an outline.
+function tvKeep(){
+  if (!isTVView()) return; tvScrolls();
+  const at = document.activeElement; if (at && at !== document.body && !at.disabled && at.getClientRects().length) return;
+  const root = $('#recap').firstElementChild || $('#winner').firstElementChild || (document.documentElement.classList.contains('tvsetup') ? $('.nbox') : null);
+  const x = root ? [...root.querySelectorAll('button,select')].find(e => !e.disabled && e.getClientRects().length) : $('#opts button:not(:disabled)') || $('#tvPause:not(:disabled)') || $('#tvNew');
+  x?.focus({preventScroll:true});
 }
 // Arrow buttons jump from button to button; OK (Enter) presses.
 function tvKeys(e){
@@ -2442,15 +2463,19 @@ function tvKeys(e){
   if (dir[0] && at.matches('select')) { const n = at.selectedIndex + dir[0]; if (n >= 0 && n < at.options.length) { at.selectedIndex = n; at.dispatchEvent(new Event('change', {bubbles:true})); } return; }
   // Name boxes are skipped: on a TV they open the keyboard and hold on to the arrow keys. The pointer can still edit them.
   const all = [...root.querySelectorAll('button,select,input[type=checkbox]')].filter(x => !x.disabled && x.getClientRects().length);
-  if (!all.includes(at)) { all[0]?.focus(); return; }
+  if (!all.includes(at)) { all[0]?.focus({preventScroll:true}); tvSee(); return; }
   const mid = x => { const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, a = mid(at);
   let best = null;
   for (const x of all) { if (x === at) continue; const b = mid(x), dx = b[0] - a[0], dy = b[1] - a[1], f = dx * dir[0] + dy * dir[1], o = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
     if (f < 6 || (dir[0] && o > f)) continue; const sc = dir[1] ? f * 10 + o : f + o * .4; if (!best || sc < best.sc) best = {x, sc}; }
-  best?.x.focus();
+  // Nothing further that way: scroll the menu instead, so its first and last lines can be read.
+  if (best) best.x.focus({preventScroll:true}); else if (dir[1] && tvPane()) { tvPane().scrollTop += dir[1] * 70; return; }
+  tvSee();
 }
 if (!TEST) {
-  addEventListener('keydown', tvKeys);
+  addEventListener('keydown', tvKeys); setInterval(tvKeep, 400); addEventListener('focusin', () => setTimeout(tvSee, 0));
+  document.body.insertAdjacentHTML('beforeend', '<div class="tvScroll"><button type="button" tabindex="-1" data-d="-1" aria-label="Scroll up">▲</button><button type="button" tabindex="-1" data-d="1" aria-label="Scroll down">▼</button></div>');
+  document.querySelectorAll('.tvScroll button').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const p = tvPane(); if (p) p.scrollTop += b.dataset.d * p.clientHeight * .6; }; });
   new MutationObserver(tvFit).observe($('#opts'), {childList:true});
   new MutationObserver(tvFit).observe($('#msg'), {childList:true, characterData:true, subtree:true});
   new MutationObserver(tvFit).observe($('#players'), {childList:true});
