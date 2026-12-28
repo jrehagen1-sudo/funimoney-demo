@@ -280,7 +280,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side you always pay your top coin. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.45</span>
+  <span class="draft">Demo · v12.46</span>
 </header>
 
 <div class="wrap">
@@ -294,7 +294,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.45</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.46</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span></div>
@@ -334,7 +334,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
             <select id="nPlayers"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select></label>
           <div id="seats"></div>
           <label for="laps">Game length
-            <select id="laps"><option value="3">Quick demo: 3 laps</option><option value="4" selected>4 laps</option><option value="5">5 laps</option><option value="6">6 laps</option><option value="7">Full game: 7 laps (about 75 minutes)</option></select></label>
+            <select id="laps"><option value="3">Quick demo: 3 laps</option><option value="4" selected>Main game: 4 laps</option><option value="5">5 laps</option><option value="6">Long game: 6 laps</option><option value="7">7 laps</option></select></label>
           <div class="pre" id="pre"><button class="btn alt" type="button" id="preD">Double</button><button class="btn alt" type="button" id="preS">Simple</button><button class="btn alt" type="button" id="preT">Team 2</button><button class="btn alt" type="button" id="preH">One-hour</button><button class="btn alt" type="button" id="preC">Classic</button></div>
           <div class="pre" id="mine"></div>
           <p class="prn" id="preNote" aria-live="polite"></p>
@@ -387,8 +387,8 @@ html.tv .players:has(.pl:nth-child(3)) .row:last-child .lbl{display:none}
         <li><b>Out of coins and savings? You're broke, not out.</b> Stay put one turn, then hop to the next job (7, 13, 21, 24, 33, 39) on the next, with no dice, and keep the pay. At 10 coins you roll again. You may spend your last coin on speed.</li>
       </ul>
       <h2>Double game</h2>
-      <p>The 15 Team 2 rules below, with five changes. This is the game the page opens on.</p>
-      <ul><li><b>Double Shift cards:</b> Four of the event cards. Draw one and keep it. At the next free East job you reach, stop and choose. Work it: take the pay, miss your next turn, then take half the pay again. Or quit: take nothing. Then discard the card. The Bullet Train doesn't stop for it.</li><li><b>Bullet Train ticket:</b> This replaces rule 15. There is only one. At a West job you may buy it, instead of bling, for 2. Someone owns it? Pay them 1 more than they paid, and they must sell. When you reach the Toll Bridge you may hand it in and ride straight to 29, passing the East jobs. Then it's for sale again for 2. It runs on the last lap too.</li><li><b>West Side cards:</b> Four of the event cards. <b>Scary Neighbor</b> (2): keep it. While you're on the West Side, when a player lands right next to another there, you may move one of them to 3 squares behind the other. They don't do that square, and nobody goes back past START or into the East. Taken? Go back to the next free one. <b>Your Dog Bit You</b>: pay 4. <b>Tip for Our Wonderful Service</b>: for every 5 you hold, tip 1 to the player in last place. If you draw a bill on the East, keep it and pay when you cross to the West.</li><li><b>West jobs:</b> They pay 3, plus 1 for each property you own.</li><li><b>24 Farmers Market:</b> It pays 12. The other East jobs still pay 8.</li></ul>
+      <p>The 15 Team 2 rules below, with seven changes. This is the game the page opens on.</p>
+      <ul><li><b>Double Shift cards:</b> Four of the event cards. Draw one and keep it. At the next free East job you reach, stop and choose. Work it: take the pay, miss your next turn, then take half the pay again. Or quit: take nothing. Then discard the card. The Bullet Train doesn't stop for it.</li><li><b>Bullet Train ticket:</b> This replaces rule 15. There is only one. At a West job you may buy it, instead of bling, for 2. Someone owns it? Pay them 1 more than they paid, and they must sell. When you reach the Toll Bridge you may hand it in and ride straight to 29, passing the East jobs. Then it's for sale again for 2. It runs on the last lap too.</li><li><b>No One Left Behind:</b> This replaces rule 11. If you reach 29 while anyone is still in the West on that lap, stop there. If someone is still there when your next turn starts, the player in last place moves up to right behind the next-to-last player, but never past the Toll Bridge. Then you take your turn.</li><li><b>Free property:</b> Before the first turn, deal each player one of the six West properties. It's yours to keep, and rent starts right away.</li><li><b>West Side cards:</b> Four of the event cards. <b>Scary Neighbor</b> (2): keep it. While you're on the West Side, when a player lands right next to another there, you may move one of them to 3 squares behind the other. They don't do that square, and nobody goes back past START or into the East. Taken? Go back to the next free one. <b>Your Dog Bit You</b>: pay 4. <b>Tip for Our Wonderful Service</b>: for every 5 you hold, tip 1 to the player in last place. If you draw a bill on the East, keep it and pay when you cross to the West.</li><li><b>West jobs:</b> They pay 3, plus 1 for each property you own.</li><li><b>24 Farmers Market:</b> It pays 12. The other East jobs still pay 8.</li></ul>
       <h2>Team 2 game: 15 rules</h2>
       <ol><li><b>Goal:</b> Go around the city four times. The first player to finish lap 4 wins, right then. START pays nothing and coins don't count at the end: money gets you there, and you leave it behind.</li><li><b>Set up:</b> Everyone starts with coins 1, 1, 2 and 4. The bank holds the rest. Shuffle the cards. The first player starts on START, and each later player starts 2 squares further ahead.</li><li><b>Your turn:</b> Roll one die, move, and do what the square says. If you draw a card, do what the card says. If either moves you, do that square too. Taken? Move ahead to the next free square instead. START, 10 and 29 can be shared.</li><li><b>Your stack:</b> Keep your coins in a stack. New coins go on the bottom, in the biggest coins the bank has. Hold six at most: extra coins go back to the bank, smallest first.</li><li><b>Paying:</b> On the West Side, pay the exact number, or get change. On the East Side, every payment is just your top coin, whatever its number. Can't pay it all? Pay what you have.</li><li><b>The two funds:</b> West payments go into the Crony Fund. East payments go into the Slush Fund. What you earn comes out of your side's fund first, then the bank, then the other fund. Rent, or bling bought from a player, is paid to that player.</li><li><b>West speed:</b> On the West Side, before you roll, you may pay one coin. Move your roll plus the coin's number.</li><li><b>West property:</b> Land on a West property nobody owns and you may buy it for 2. After that, anyone else who lands there pays you 2.</li><li><b>Toll Bridge:</b> When you reach the Toll Bridge, trade up every pair you can: two 1s make a 2, two 2s make a 4. Stack your coins smallest on top, take a Transit card, and keep moving.</li><li><b>East Transit:</b> With a Transit card, before you roll on the East Side, you may pay your top coin to ride. Move your roll plus 5. Roll a 1 and it breaks down: move just 1. The last stop is 29.</li><li><b>The border:</b> Nobody leaves the East while any player still hasn't reached it on that lap. You stop at 29 and miss your turns until everyone is in. Not even the Bullet Train gets you out.</li><li><b>Jobs:</b> You may stop at any free job you would pass, and give up the rest of your move. West jobs pay 1, plus 1 for each property you own. East jobs pay 8, and everyone else on the East gets 1.</li><li><b>Bling:</b> At a West job you may buy one piece. The bank, or its owner, must sell. Sneakers, 2: walking the East, move 2 extra if you like. Smartphone, 2: on a 1 or 2, you may roll again once. Gold chain, 4: just for show.</li><li><b>Going broke:</b> Lose your last coin and you're broke. Miss your next turn. On the turn after that, don't roll: go straight to the next free job and take its pay.</li><li><b>Bullet Train:</b> Anyone 20 or more squares ahead when your turn starts? You may pay 4 and ride 20 squares instead of rolling. You can't stop at a job on the way. One ticket each per game.</li></ol>
       <details><summary>All rules and settings</summary>
@@ -529,7 +529,7 @@ const CARD_WHY = {
   up: () => 'Good news for investors: every Stock Exchange pile grows by 1. No pile? You take 1 coin instead.'
 };
 const DBL_OUT = ['Drone Delivery Fee','Video Game Costs More','Wrong Turn','Library Late Fee'], WEST_CARDS = ['scare','dog','tip'], WEST_OUT = ['Surprise Vet Bill','Pothole Pops a Tire','Forgot Your Backpack','Road Closed'];
-const KIND = {scare:'Keep it', dog:'Loss', tip:'Loss', dbl:'Double Shift', outage:'Train Outage', seat:'Fund seat', bl:'Bling', hike:'Price Hike', gain:'Gain', rent:'Gain', loss:'Loss', tax:'Loss', move:'Move', again:'Roll Again', up:'Stocks up'};
+const KIND = {scare:'Keep it', nolb:'The East Side', dog:'Loss', tip:'Loss', dbl:'Double Shift', outage:'Train Outage', seat:'Fund seat', bl:'Bling', hike:'Price Hike', gain:'Gain', rent:'Gain', loss:'Loss', tax:'Loss', move:'Move', again:'Roll Again', up:'Stocks up'};
 const COLORS = ['#c8891a','#2f7a4b','#6b4c9a','#1b2023'];
 const DEF_NAMES = ['Sam','Ava','Jake','Mia'];
 const START_CARRY = [1,1,1,2,2,4], START_SAVE = [1,1,1,2];
@@ -575,8 +575,8 @@ const LATER = {ou:2, cd:2, mb:2, bu:2, ln:1, sf:2};
 const HOUR = {...SIMPLE, bk:1, sm:2, cu:0, tf:1, tn:0, ts:0, rn:1, ou:1, sw:1, cd:2, mb:0, bu:0, ln:0, jt:1, np:1, go:1, hs:1, sf:0};
 // Team 2 (blue): the 14-rule game. t2_core switches to its own turn, square, card and money code (the t2 functions, further down).
 const TEAM2 = {...HOUR, t2_core:1, t2_gate:1};
-// Owner, 2026-12-28 (log #242 C, #243 B): Double is Team 2 plus four Double Shift cards (#244 A), West jobs from 3, and Farmers Market at 12. Since v12.45: one Bullet Train ticket sold like bling (#253 C), and the owner's three West cards (#246 to #248). The game the page opens on.
-const DOUBLE = {...TEAM2, t2_dbl:1, t2_west:3, t2_market:12, t2_tix:1, t2_cards:1};
+// Owner, 2026-12-28 (log #242 C, #243 B): Double is Team 2 plus four Double Shift cards (#244 A), West jobs from 3, and Farmers Market at 12. Since v12.45: one Bullet Train ticket sold like bling (#253 C), and the owner's three West cards (#246 to #248). Since v12.46: one free West property each (#256 A), and No One Left Behind in place of the border wait (#258 B). The game the page opens on.
+const DOUBLE = {...TEAM2, t2_dbl:1, t2_west:3, t2_market:12, t2_tix:1, t2_cards:1, t2_deal:1, t2_nolb:1};
 const T2 = {start:[1,1,2,4], insider:4, ticket:4, train:20, east:8,
   bling:{s:'when you walk on the East, you may move 2 extra', t:'roll a 1 or 2 and you may roll again, once a turn', g:'just for show'}};
 const HOP_GOAL = 10;
@@ -1092,7 +1092,7 @@ function renderBoard(){
 }
 // Lap Clock: squares 1 to the last lap around the event cards; the chip shows the lap the leader is on (owner, 2026-12-26).
 function renderRing(lead){
-  const ring = $('#ring'), at = {7:[[1,1],[1,2],[1,3],[2,3],[3,3],[3,2],[3,1]], 5:[[1,1],[1,3],[2,3],[3,3],[3,1]], 3:[[1,2],[2,3],[3,2]]}[S.target];
+  const ring = $('#ring'), at = {7:[[1,1],[1,2],[1,3],[2,3],[3,3],[3,2],[3,1]], 5:[[1,1],[1,3],[2,3],[3,3],[3,1]], 6:[[1,1],[1,2],[1,3],[3,3],[3,2],[3,1]], 4:[[1,1],[1,3],[3,3],[3,1]], 3:[[1,2],[2,3],[3,2]]}[S.target];
   ring.querySelectorAll('.lap').forEach(e => e.remove());
   if (!at) return;
   at.forEach(([r, c], j) => { const k = j + 1; ring.insertAdjacentHTML('beforeend', `<span class="lap ${k === lead ? 'on' : k < lead ? 'past' : k === S.target ? 'end' : ''}" style="grid-row:${r};grid-column:${c}" title="Lap Clock: ${k === lead ? 'the leader is on lap ' + k : 'lap ' + k}">${k}</span>`); });
@@ -1929,21 +1929,21 @@ function t2Pay(p, n, why, to){
 const t2East = i => i === 24 && on('t2_market') || T2.east;
 const t2Text = i => { const s = SQ[i], W = sideAt(i) === 'W'; return ({
   0:'START. You finish a lap here. It pays nothing.', 4:`Take ${T2.insider} from the Crony Fund.`, 12:`Take ${T2.insider} from the Slush Fund.`, 8:'Ride to the Toll Bridge.',
-  29:on('t2_gate') ? 'Draw a card. The border: wait here until everyone has reached the East.' : 'Draw a card.', 10:`Land or pass: trade up your pairs and take a Transit card.${on('t2_tix') ? ' Got the Bullet Train ticket? Hand it in and ride to 29.' : ''}`, 17:'The state takes your Transit card. Then draw a card.', 19:'The state takes your Transit card. Then draw a card.', 23:'The state takes your Transit card. Then pay 1.',
+  29:on('t2_nolb') ? 'Draw a card. No One Left Behind: stop here if anyone is still in the West. If they are when your next turn starts, last place moves up. Then you go.' : on('t2_gate') ? 'Draw a card. The border: wait here until everyone has reached the East.' : 'Draw a card.', 10:`Land or pass: trade up your pairs and take a Transit card.${on('t2_tix') ? ' Got the Bullet Train ticket? Hand it in and ride to 29.' : ''}`, 17:'The state takes your Transit card. Then draw a card.', 19:'The state takes your Transit card. Then draw a card.', 23:'The state takes your Transit card. Then pay 1.',
   20:'Split the Slush Fund: 2 shares for you, 1 for everyone else. Leftovers stay.', 30:'Own West property? Take the whole Crony Fund.', 27:'Pay 1 to be seen now, or miss your next turn.', 32:'Rest. Nothing happens.'})[i]
   || {P:W ? 'For sale: 2. Rent: 2.' : 'State rent: pay 1.', C:'Draw a card.', X:'Pay 1.', F:'Pay 1.', R:'Take the top coin of any player.', J:W ? `Work: take ${on('t2_west') || 1}, plus 1 for each property you own.` : `Work: take ${t2East(i)}. Everyone else on the East takes 1.`}[s.t]; };
 const t2Help = i => t2Text(i);
 const t2Tag = id => { if (id[0] !== 'L') return ''; const i = +id.slice(1), W = sideAt(i) === 'W';
-  const t = ({4:`Take ${T2.insider}`, 12:`Take ${T2.insider}`, 8:'Go to 10', 20:'Split Slush', 30:'Owners: Crony', 27:'Pay 1 or wait', 23:'Pay 1', 29:on('t2_gate') ? 'Border' : ''})[i] || {P:W ? '' : 'Rent 1', X:'Pay 1', F:'Pay 1', R:'Rob a coin', J:W ? `${on('t2_west') || 1} + yours` : `Work: ${t2East(i)}`}[SQ[i].t] || '';
+  const t = ({4:`Take ${T2.insider}`, 12:`Take ${T2.insider}`, 8:'Go to 10', 20:'Split Slush', 30:'Owners: Crony', 27:'Pay 1 or wait', 23:'Pay 1', 29:on('t2_nolb') ? 'All in?' : on('t2_gate') ? 'Border' : ''})[i] || {P:W ? '' : 'Rent 1', X:'Pay 1', F:'Pay 1', R:'Rob a coin', J:W ? `${on('t2_west') || 1} + yours` : `Work: ${t2East(i)}`}[SQ[i].t] || '';
   return t ? `<span class="payt">${t}</span>` : ''; };
 const t2JobPay = (p, i) => sideAt(i) === 'E' ? t2East(i) : (on('t2_west') || 1) + props(p);
 // What is printed on each card.
 function t2CardOf(id){
   const c = CARDS[id], t = c.h === 'Rocket Launch Day' ? 'Everyone takes 1.' : {hike:'Until your next turn, everything on the West costs double, except speed.', outage:'Until your next turn, nobody can ride Transit.',
-    scare:'Keep this card. While you are on the West Side, when a player lands right next to another there, you may move one of them to 3 squares behind the other. That square does nothing to them.',
-    dog:`Pay ${c.v}, on the West Side. Drawn on the East? Keep this card, and pay when you cross to the West.`,
-    tip:'Count your money. For every 5, tip 1 to the player in last place. If that is you, no tip. Drawn on the East? Keep this card, and tip when you cross to the West.',
-    dbl:'Keep this card. At the next East job you reach, stop and choose. Work a double shift: take the pay, miss your next turn, then take half the pay again. Or quit: take nothing.',
+    scare:'Keep this. On the West, when a player lands right next to another, you may move one of them 3 squares behind the other.',
+    dog:`Pay ${c.v}. On the East? Keep this, and pay when you reach the West.`,
+    tip:'For every 5 you hold, tip 1 to last place. On the East? Keep this, and pay when you reach the West.',
+    dbl:'Keep this. Stop at your next East job. Work it: take the pay, miss a turn, then take half again. Or quit: take nothing.',
     gain:`Take ${c.v}.`, loss:`Pay ${c.v}.`, rent:'Take 1 for each property you own.', tax:'Own property? Pay 1 for each one.', again:'Keep this card. Use it once to roll again and keep the better roll.',
     move:c.v > 0 ? 'Move ahead 2 and do that square.' : 'Go back 3, but not past START, and do that square.',
     bl:c.v === 'all' ? 'Own bling? Pay 1 for each piece.' : ''}[c.k];
@@ -2033,11 +2033,27 @@ function t2TradeUp(p){
 }
 // Rule (owner, 2026-12-28, log #241): the East moves as a group. Nobody leaves it, past 29, while any player hasn't reached it on that lap.
 const t2Late = p => on('t2_gate') ? S.players.filter(q => q !== p && !q.out && dist(q) < p.laps * 40 + 10) : [];
-const t2Shut = p => t2Late(p).length > 0;
+const t2Shut = p => !p.pass && t2Late(p).length > 0;
+// Owner, 2026-12-28 (log #258 B): No One Left Behind, in Double, in place of the wait. p starts a turn on 29 while someone is still in the West:
+// last place moves up to right behind the next-to-last player, never past the Toll Bridge. Then p goes.
+async function t2NoOne(p){
+  const q = t2Late(p).sort((a, b) => dist(a) - dist(b))[0], from = dist(q), gate = p.laps * 40 + 10;
+  const back = Math.min(gate, ...S.players.filter(x => x !== q && !x.out).map(dist));
+  let to = back === gate ? gate : back - 1;
+  while (to > from && occupied(to % 40, q)) to--;
+  p.pass = true;
+  if (to <= from) { log(`No one left behind! ${q.name} is already right behind the pack.`, 'big'); return; }
+  const i = to % 40; S.st.nolb = (S.st.nolb || 0) + 1; q.laps = Math.floor(to / 40); q.pos = {path:'L', i};
+  S.card = {k:'nolb', pic:'🤝', h:'No One Left Behind', t:`${q.name} moves up to ${i} ${name(i)}. ${p.name} goes on.`}; if (!TEST) renderCard();
+  log(`🤝 No one left behind! ${p.name} is on ${LAST}, so ${q.name} moves up from last place to ${i} ${name(i)}.`, 'big');
+  if (i === 10) t2TradeUp(q);
+  else if (from % 40 < 30 && from % 40 >= 10) { q.tc = false; q.mode = 'W'; q.legM = money(q); while (q.bills.length) { const id = q.bills.shift(); S.discard.push(id); t2Bill(q, CARDS[id]); } }
+  render(); await flushNotes(); await sleep(BOT_THINK_MS * 2);
+}
 const t2Names = a => a.map(q => q.name).join(' and ');
 async function t2Move(p, n){
   for (let k = 0; k < n; k++) {
-    if (p.pos.i === LAST && t2Shut(p)) { log(`The border is closed. ${p.name} stops at ${LAST} until ${t2Names(t2Late(p))} reach${t2Late(p).length > 1 ? '' : 'es'} the East.`, 'big'); render(); return; }
+    if (p.pos.i === LAST && t2Shut(p)) { log(on('t2_nolb') ? `${p.name} stops at ${LAST}: ${t2Names(t2Late(p))} ${t2Late(p).length > 1 ? 'aren\'t' : 'isn\'t'} in the East yet.` : `The border is closed. ${p.name} stops at ${LAST} until ${t2Names(t2Late(p))} reach${t2Late(p).length > 1 ? '' : 'es'} the East.`, 'big'); render(); return; }
     p.pos = {path:'L', i:(p.pos.i + 1) % 40};
     if (p.pos.i === 0) {
       p.laps++; log(p.laps < S.target ? `${p.name} passes START: lap ${p.laps + 1} of ${S.target}.` : `${p.name} finishes lap ${S.target} first and wins!`, 'big');
@@ -2049,7 +2065,7 @@ async function t2Move(p, n){
         if (go) { S.tix = {own:null, paid:0}; S.st.bullet.push(p.name); p.pos = {path:'L', i:LAST}; log(`🚄 ${p.name} rides the Bullet Train to ${LAST} ${name(LAST)}! The ticket is for sale again, for ${TICKET2}.`, 'big'); render(); await sleep(STEP_MS); return; }
       }
     }
-    if (p.pos.i === 30) { p.tc = false; p.mode = 'W'; const m = money(p); if (p.tripM !== undefined) { const d = m - p.tripM; S.st.trips++; S.st.eNet += d; if (!S.st.worst || d < S.st.worst.d) S.st.worst = {n:p.name, d}; } p.legM = m; log(`${p.name} is back on the West Side.`);
+    if (p.pos.i === 30) { p.pass = false; p.tc = false; p.mode = 'W'; const m = money(p); if (p.tripM !== undefined) { const d = m - p.tripM; S.st.trips++; S.st.eNet += d; if (!S.st.worst || d < S.st.worst.d) S.st.worst = {n:p.name, d}; } p.legM = m; log(`${p.name} is back on the West Side.`);
       while (p.bills.length) { const id = p.bills.shift(); S.discard.push(id); log(`${p.name} settles "${CARDS[id].h}".`, 'big'); t2Bill(p, CARDS[id]); } }
     render(); await sleep(STEP_MS);
   }
@@ -2170,6 +2186,7 @@ async function t2Turn(p, g){
   if (p.hike !== null) { S.discard.push(p.hike); p.hike = null; log(`${p.name}'s Price Hike ends.`); }
   if (S.outage && S.outage.by === p.id) { S.discard.push(S.outage.id); S.outage = null; log('The Train Outage is over.'); }
   // At a closed border: miss the turn. A player who just went broke misses this turn for that first.
+  if (on('t2_nolb') && p.pos.i === LAST && !p.wait && t2Shut(p)) await t2NoOne(p);
   if (p.pos.i === LAST && !p.wait && t2Shut(p)) {
     const late = t2Names(t2Late(p)); p.skip = false; p.gw = (p.gw || 0) + 1; S.st.gate = (S.st.gate || 0) + 1; S.st.gateMax = Math.max(S.st.gateMax || 0, p.gw);
     if (!p.bot) await choose(p, `The border is closed. ${late} ${t2Late(p).length > 1 ? 'haven\'t' : 'hasn\'t'} reached the East yet. Nobody leaves until everyone is in, so you miss this turn.`, [{label:'Wait', v:1}]);
@@ -2299,8 +2316,8 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), v:'v12.45', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
-    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
+  return {at:Date.now(), v:'v12.46', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
 const signed = x => x === null ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
@@ -2323,6 +2340,7 @@ const REC_ROWS = [
   ['Transit tickets bought at the Depot', x => x.nextT === undefined ? '–' : x.nextT],
   ['Bullet Train rides', x => x.bullet || '–'],
   ['Train ticket bought / taken over / top price', x => x.ab && x.ab.t2_tix ? `${x.tixB || 0} / ${x.tixT || 0} / ${x.tixTop || 0}` : '–'],
+  ['No One Left Behind', x => x.ab && x.ab.t2_nolb ? x.nolb || 0 : '–'],
   ['Scary Neighbor used / dog and tip bills', x => x.ab && x.ab.t2_cards ? `${x.scares || 0} / ${x.bills || 0}` : '–'],
   ['Cards drawn', x => x.cards === undefined ? '–' : x.extra ? `${x.cards}, ${x.extra} of them extra` : x.cards],
   ['Slush Fund: in / paid out / left', x => x.sIn === undefined ? '–' : `${x.sIn} / ${x.sOut} / ${x.sLeft}`],
@@ -2331,7 +2349,7 @@ const REC_ROWS = [
   ['Train Outages / turns stuck', x => x.outages ? `${x.outages} / ${x.stuck}` : '–'],
   ['Sneaker runs in the East', x => x.runs || '–'],
   ['Double shifts worked / quit', x => x.ab && x.ab.t2_dbl ? `${x.dbl || 0} / ${x.dblQ || 0}` : '–'],
-  ['Turns waiting at the border / longest wait', x => x.ab && x.ab.t2_gate ? `${x.gate || 0} / ${x.gateMax || 0}` : '–'],
+  ['Turns waiting at the border / longest wait', x => x.ab && x.ab.t2_gate && !x.ab.t2_nolb ? `${x.gate || 0} / ${x.gateMax || 0}` : '–'],
   ['Transit not running / saved', x => x.fail ? `${x.fail} / ${x.failFix}` : '–'],
   ['Went broke / job hops', x => x.debts ? `${x.debts} / ${x.hopT}` : '–'],
   ['Speed coins paid', x => x.mv ? `${x.coin}, worth ${x.coinV}` : '–'],
@@ -2471,6 +2489,8 @@ function startGame(seats, laps, simple, pause = true, eq = false, bling = true, 
     const deal = shuffle([1, 3, 5, 31, 35, 38]);
     S.players.forEach((q, k) => { const mine = deal.slice(k * 2, k * 2 + 2); mine.forEach(i => { S.owners[i] = q.id; }); log(`${q.name} starts with ${mine.map(name).join(' and ')}.`); });
   }
+  // Owner, 2026-12-28 (log #256 A): in Double each player starts with one West property, dealt at random, so rent starts on lap 1.
+  if (on('t2_deal')) { const deal = shuffle([...SQ.keys()].filter(i => SQ[i].t === 'P' && sideAt(i) === 'W')); S.players.forEach((q, k) => { S.owners[deal[k]] = q.id; log(`${q.name} starts with ${name(deal[k])}.`); }); }
   S.notes = [];
   if (!TEST) showPause();
   render();
