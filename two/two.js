@@ -33,6 +33,19 @@
   html.join .prompt.mine{outline:6px solid var(--gold)}
   html.join .opts .btn{min-height:60px;font-size:19px}
   html.join .opts .btn:disabled{opacity:.45}
+  @media (max-width:1000px) and (orientation:landscape){html.join .prompt{max-height:none}}
+  .fsBtn{flex:none;align-self:flex-end;right:10px;bottom:10px;z-index:150;min-height:48px;padding:0 16px;border:2px solid #1b2023;border-radius:10px;background:#fff;color:#1b2023;font:700 17px/1 var(--f-body);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .fsBtn[hidden]{display:none}
+  html.join,html.join body{background:#d9dedd}
+  @media (orientation:landscape) and (min-width:900px){
+    html.join,html.join body{height:100%;overflow:hidden;margin:0;padding:0}
+    .fsBtn{position:fixed}
+    html.join .wrap{display:flex;gap:12px;max-width:none;margin:0;padding:8px;box-sizing:border-box;height:100vh;height:100dvh;align-items:stretch}
+    html.join .wrap>div{flex:none;width:min(calc(100vh - 16px),64vw);width:min(calc(100dvh - 16px),64vw)}
+    html.join .board{box-shadow:none}
+    html.join .side-panel{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 8px 66px 6px;box-sizing:border-box}
+    html.join .prompt{position:static}
+  }
   .turnTag{font:800 22px/1.2 var(--f-body);margin:0 0 6px}
   .joinBox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#1b2023;padding:20px}
   .joinBox[hidden]{display:none}
@@ -146,6 +159,15 @@
     document.body.insertAdjacentHTML('beforeend', `<div class="joinBox"><form><h2>Join the game</h2>Type the 4-letter code on the TV
       <input id="jc" aria-label="Code on the TV" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"><button class="btn">Join</button><p id="js" role="status"></p></form></div>`);
     $('.prompt').insertAdjacentHTML('afterbegin', '<p class="turnTag" id="tt"></p>');
+    // Full screen: hides Safari's bars. Opened from the Home Screen there are no bars, so no button.
+    const full = () => document.fullscreenElement || document.webkitFullscreenElement, askFull = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (askFull && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+      $('.side-panel').insertAdjacentHTML('afterbegin', '<button class="fsBtn" id="fs" type="button">⤢ Full screen</button>');
+      const mark = () => { $('#fs').hidden = !!full(); setTimeout(() => { if (S) fitNames(); }, 300); };
+      $('#fs').onclick = () => { try { askFull.call(root)?.catch?.(() => {}); } catch (e) {} };
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, mark));
+    }
+    addEventListener('resize', () => setTimeout(() => { if (S) fitNames(); }, 200));
     $('#jc').value = keep('fmCode') || '';
     const box = $('.joinBox'), tell = t => { $('#js').textContent = t; };
     // Text from the relay never becomes markup.
