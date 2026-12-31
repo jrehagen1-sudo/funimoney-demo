@@ -286,7 +286,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side you always pay your top coin. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.58</span>
+  <span class="draft">Demo · v12.59</span>
 </header>
 
 <div class="wrap">
@@ -300,7 +300,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.58</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.59</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span><span class="rcn" id="fraudC"></span></div>
@@ -360,7 +360,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
             <select id="tvSize"><option value="100">100%</option><option value="99">99%</option><option value="98">98%</option><option value="97">97%</option><option value="96">96%</option><option value="95">95%</option><option value="94">94%</option><option value="93">93%</option><option value="92">92%</option><option value="91">91%</option><option value="90">90%</option><option value="89">89%</option><option value="88">88%</option><option value="87">87%</option><option value="86">86%</option><option value="85">85%</option></select></label>
           </div>
           <button class="btn" type="submit">Start new game</button>
-          <button class="btn alt" id="recapBtn" type="button">Game recap</button>
+          <button class="btn alt" id="recapBtn" type="button">Game recap</button> <a class="btn alt" href="/replay/">Replays</a>
           <button class="btn alt tvNew" id="tvBack" type="button">Back to the game</button>
         </form>
       </details>
@@ -649,6 +649,7 @@ const NOTE_RE = /\b(pays?|takes?|collects|receives?|grabs?|robs?|saves|coins up|
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function log(t, cls){
   if (!S) return; S.log.unshift({t, cls:cls || ''}); if (S.log.length > 160) S.log.length = 160; if (TEST) return;
+  recFrame(t, cls);
   renderLog();
   // Pause mode: money moves that touch a person (not a bot) wait for them to press Continue.
   if (!S.pause) return;
@@ -1006,6 +1007,7 @@ function choose(actor, text, options, bot){
 }
 function say(actor, text){
   if (TEST) return;
+  recSay(actor, text);
   $('#who').innerHTML = actor ? `<span class="dot" style="background:${actor.color}"></span>${esc(actor.name)}${actor.bot ? ' <span class="botTag">bot</span>' : ''}` : '';
   $('#msg').textContent = text; $('#opts').innerHTML = '';
 }
@@ -1161,6 +1163,128 @@ function renderPlayers(){
 }
 function renderLog(){ $('#log').innerHTML = S.log.map(e => `<li class="${e.cls}">${esc(e.t)}</li>`).join(''); }
 function render(){ if (TEST) return; renderBoard(); renderPlayers(); renderLog(); }
+/* =================== GAME RECORD AND REPLAY =================== */
+// Owner, 2026-12-30: record every game a person plays (the play-by-play and the board after each step) on this device,
+// so it can be watched again at /replay and copied out for highlights. Bot-only games aren't kept.
+const RP_KEY = 'fmReplays', RP_SKIP = new Set(['log', 'st', 'snap', 'notes', 'pause']), RP_GAP = 6000, RP_VER = 'v12.59';
+const REPLAY = /[?&]replay\b/.test(location.search);
+let REC = null, rpMem = [];
+function rpCut(){ const o = {}; for (const k of Object.keys(S)) if (!RP_SKIP.has(k)) o[k] = JSON.stringify(S[k]); return o; }
+function rpLoad(){ try { const a = JSON.parse(localStorage.getItem(RP_KEY)); if (Array.isArray(a)) return a; } catch (e) {} return rpMem; }
+function rpSave(g){
+  let a = [g, ...rpLoad().filter(x => x.at !== g.at)].slice(0, 5); rpMem = a;
+  while (a.length) { try { localStorage.setItem(RP_KEY, JSON.stringify(a)); return true; } catch (e) { a = a.slice(0, -1); } }
+  return false;
+}
+function recKeep(done){
+  if (!REC || REC.f.length < 20 || !REC.who.some(p => !p.bot)) return;
+  const g = {v:REC.v, at:REC.at, page:REC.page, who:REC.who, base:REC.base, f:REC.f, done:!!done, win:REC.win || '', mins:Math.round((Date.now() - REC.at) / 60000)};
+  rpSave(g);
+}
+function recStart(){
+  if (REC && !REC.saved) recKeep(false);
+  if (TEST || REPLAY || !S) { REC = null; return; }
+  const cut = rpCut(), base = {}; for (const k in cut) base[k] = JSON.parse(cut[k]);
+  REC = {v:RP_VER, at:Date.now(), page:location.pathname, who:S.players.map(p => ({name:p.name, bot:!!p.bot, color:p.color})), base, last:cut, f:[], q:'', qSent:''};
+}
+function recSay(actor, text){ if (REC) REC.q = (actor ? actor.name + ': ' : '') + text; }
+function recFrame(t, cls){
+  if (!REC || !S) return;
+  const cut = rpCut(), d = {}; let any = false;
+  for (const k in cut) if (cut[k] !== REC.last[k]) { d[k] = JSON.parse(cut[k]); any = true; }
+  REC.last = cut;
+  const fr = {t:Date.now() - REC.at, l:t}; if (cls) fr.c = cls; if (any) fr.d = d;
+  if (REC.q !== REC.qSent) { fr.q = REC.q; REC.qSent = REC.q; }
+  REC.f.push(fr);
+}
+function recEnd(w){ if (!REC) return; REC.win = w ? w.name : ''; recKeep(true); REC.saved = true; }
+// Closing or leaving the page keeps an unfinished game too.
+addEventListener('pagehide', () => { if (REC && !REC.saved) recKeep(false); });
+
+// The play-by-play as plain text, one block per round, ready to paste into a chat.
+function rpText(g){
+  const when = new Date(g.at).toLocaleString([], {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'});
+  const out = [`Funimoney game, ${when} (${g.v})`, `Players, in seat order: ${g.who.map(p => p.name + (p.bot ? ' (bot)' : '')).join(', ')}`, g.done ? `Winner: ${g.win}` : 'Not finished', ''];
+  // A new round starts when the turn comes back around to an earlier seat.
+  let round = 1, turn = g.base.turn || 0, mark = 0;
+  for (const fr of g.f) {
+    if (fr.d && 'turn' in fr.d) { if (fr.d.turn < turn) round++; turn = fr.d.turn; }
+    if (round !== mark) { out.push('', `--- Round ${round} ---`); mark = round; }
+    out.push(fr.l);
+  }
+  return out.join('\n');
+}
+function rpDownload(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+async function rpCopy(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+}
+
+// /replay: watch a saved game with play, pause, speeds, 30-second jumps and a time bar you can drag.
+function rpInit(){
+  document.title = 'Funimoney replay';
+  $('#setup').open = false; document.documentElement.classList.remove('tvsetup');
+  const css = document.createElement('style');
+  css.textContent = `#rpBar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#14181b;color:#f3efe6;padding:8px 12px 10px;font:600 15px/1.2 var(--f-body,system-ui);box-shadow:0 -4px 16px rgba(0,0,0,.35)}
+  #rpBar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center} #rpBar button,#rpBar select{font:inherit;min-height:40px;padding:4px 12px;border-radius:8px;border:2px solid #f3efe6;background:#14181b;color:#f3efe6;cursor:pointer}
+  #rpBar button.main{background:#f3c74f;color:#14181b;border-color:#f3c74f;min-width:96px} #rpBar input[type=range]{width:100%;height:28px;margin:6px 0 0;accent-color:#f3c74f}
+  #rpBar .time{font-variant-numeric:tabular-nums;min-width:120px;text-align:center} #rpBar .sp{flex:1} #rpBar .note{font-weight:500;font-size:13px;opacity:.85}
+  body.rp{padding-bottom:120px}`;
+  document.head.appendChild(css); document.body.classList.add('rp');
+  const bar = document.createElement('div'); bar.id = 'rpBar';
+  bar.innerHTML = `<div class="row"><select id="rpGame" aria-label="Saved game"></select>
+    <button id="rpBack" type="button" aria-label="Back 30 seconds">⏪ 30s</button><button id="rpPlay" class="main" type="button">▶ Play</button><button id="rpFwd" type="button" aria-label="Forward 30 seconds">30s ⏩</button>
+    <select id="rpSpeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+    <span class="time" id="rpTime">0:00 / 0:00</span><span class="sp"></span>
+    <button id="rpCopy" type="button">Copy play-by-play</button><button id="rpSaveTxt" type="button">Download play-by-play</button><button id="rpSaveGame" type="button">Download game</button>
+    <label><button id="rpOpenBtn" type="button">Open game file</button><input id="rpFile" type="file" accept=".json,application/json" hidden></label>
+    <a href="../" style="color:#f3c74f">Back to the game</a></div>
+    <input id="rpSeek" type="range" min="0" max="0" step="100" value="0" aria-label="Time in the game"><div class="note" id="rpNote"></div>`;
+  document.body.appendChild(bar);
+  let g = null, rt = [], marks = [], pos = 0, total = 0, playing = false, idx = -1, last = 0, lastCard = '';
+  const fmt = ms => { const s = Math.floor(ms / 1000), m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const note = t => { $('#rpNote').textContent = t; };
+  const list = () => { const a = rpLoad(); $('#rpGame').innerHTML = a.length ? a.map((x, i) => `<option value="${i}">${esc(new Date(x.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))} · ${esc(x.who.map(p => p.name).join(', '))}${x.done ? ' · ' + esc(x.win) + ' won' : ' · not finished'}</option>`).join('') : '<option>No saved games on this device yet</option>'; return a; };
+  function open(game){
+    g = game; rt = [0]; for (let i = 1; i < g.f.length; i++) rt.push(rt[i - 1] + Math.min(Math.max(g.f[i].t - g.f[i - 1].t, 0), RP_GAP));
+    total = rt[rt.length - 1] || 0;
+    marks = []; let st = clone(g.base);
+    for (let i = 0; i < g.f.length; i++) { if (g.f[i].d) Object.assign(st, g.f[i].d); if (i % 40 === 0) marks.push(clone(st)); }
+    setFuni(g.base.ab && g.base.ab.t2_funi); S = Object.assign(clone(g.base), {log:[], st:{}, notes:[], pause:false}); try { buildBoard(); } catch (e) { console.warn(e); }
+    $('#rpSeek').max = total; pos = 0; lastCard = ''; idx = -1; playing = false; $('#rpPlay').textContent = '▶ Play';
+    note(`${g.who.length} players · ${g.f.length} steps · played in about ${g.mins || Math.round((g.f[g.f.length - 1].t) / 60000)} minutes (long waits are shortened to ${RP_GAP / 1000} seconds)${g.v !== RP_VER ? ` · recorded on ${g.v}` : ''}.`);
+    show(0, true);
+  }
+  function stateAt(i){ const m = Math.floor(i / 40), st = clone(marks[m]); for (let k = m * 40 + 1; k <= i; k++) if (g.f[k].d) Object.assign(st, g.f[k].d); return st; }
+  function show(i, force){
+    if (!g || !g.f.length) return; i = Math.max(0, Math.min(g.f.length - 1, i)); if (i === idx && !force) return; idx = i;
+    const st = stateAt(i); S = Object.assign({}, st);
+    S.log = g.f.slice(Math.max(0, i - 159), i + 1).reverse().map(fr => ({t:fr.l, cls:fr.c || ''})); S.st = S.st || {}; S.notes = []; S.pause = false;
+    let q = ''; for (let k = i; k >= 0; k--) if (g.f[k].q !== undefined) { q = g.f[k].q; break; }
+    try { render(); const c = JSON.stringify(S.card); if (c !== lastCard) { lastCard = c; renderCard(); } } catch (e) { console.warn(e); }
+    $('#who').innerHTML = ''; $('#msg').textContent = q || g.f[i].l; $('#opts').innerHTML = '';
+  }
+  const find = ms => { let lo = 0, hi = rt.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (rt[m] <= ms) lo = m; else hi = m - 1; } return lo; };
+  const seek = ms => { pos = Math.max(0, Math.min(total, ms)); $('#rpSeek').value = pos; $('#rpTime').textContent = `${fmt(pos)} / ${fmt(total)}`; show(find(pos)); };
+  const tick = now => { if (playing) { pos += (now - last) * +$('#rpSpeed').value; if (pos >= total) { pos = total; playing = false; $('#rpPlay').textContent = '▶ Play'; } seek(pos); } last = now; requestAnimationFrame(tick); };
+  $('#rpPlay').onclick = () => { if (!g) return; if (pos >= total) seek(0); playing = !playing; $('#rpPlay').textContent = playing ? '⏸ Pause' : '▶ Play'; };
+  $('#rpBack').onclick = () => seek(pos - 30000); $('#rpFwd').onclick = () => seek(pos + 30000);
+  $('#rpSeek').oninput = e => seek(+e.target.value);
+  $('#rpGame').onchange = e => { const a = rpLoad(); if (a[+e.target.value]) { open(a[+e.target.value]); seek(0); } };
+  $('#rpCopy').onclick = async () => { if (!g) return; note(await rpCopy(rpText(g)) ? 'Play-by-play copied. Paste it into your chat with Claude for highlights.' : 'This browser would not copy. Use Download play-by-play instead.'); };
+  $('#rpSaveTxt').onclick = () => { if (g) rpDownload(`funimoney-play-by-play-${new Date(g.at).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.txt`, rpText(g), 'text/plain'); };
+  $('#rpSaveGame').onclick = () => { if (g) rpDownload(`funimoney-game-${new Date(g.at).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`, JSON.stringify(g), 'application/json'); };
+  $('#rpOpenBtn').onclick = () => $('#rpFile').click();
+  $('#rpFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x.f || !x.base) throw 0; open(x); seek(0); } catch (err) { note('That file is not a saved Funimoney game.'); } };
+  document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return; if (e.key === ' ') { e.preventDefault(); $('#rpPlay').click(); } else if (e.key === 'ArrowLeft') seek(pos - 30000); else if (e.key === 'ArrowRight') seek(pos + 30000); });
+  const a = list(); if (a.length) { open(a[0]); seek(0); } else note('No saved games on this device yet. Finish or play part of a game with at least one person, then come back. You can also open a downloaded game file.');
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+}
 
 /* =================== SQUARES =================== */
 function nextInFront(p){
@@ -2462,7 +2586,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.58', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.59', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, passes:t.passes, fraud:t.fraud, fraudV:t.fraudV, funi:t.funi, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
@@ -2533,13 +2657,13 @@ function finish(reason){
   const rank = [...ins].sort(order), w = rank[0], shared = [w];
   const why = reason === 'last' && !w.fin ? 'last player with coins' : S.ab.end ? `first to finish ${S.target} laps with less than ${LIMIT}` : `first to finish lap ${S.target}`;
   log(`Game over! ${shared.map(q => q.name).join(' and ')} win${shared.length > 1 ? '' : 's'} (${why}).`, 'big');
-  const rec = makeRecap(w); if (TEST) window.__rec = rec; else saveRecap(rec);
+  const rec = makeRecap(w); if (TEST) window.__rec = rec; else { saveRecap(rec); recEnd(w); }
   if (TEST) { window.__done = (window.__done || 0) + 1; window.__winners = (window.__winners || []).concat(w.bot ? 'bot' : 'p'); return; }
   render(); showPause();
   say(null, isTVView() ? 'Game over.' : 'Game over. Start a new game below.');
   $('#winner').innerHTML = `<div class="winner"><div class="box"><h2>${esc(shared.map(q => q.name).join(' & '))} win${shared.length > 1 ? '' : 's'}!</h2>
     <p>${esc(why)}. Funimoney gets you there in time, while you leave your money behind.</p><p><small>Played with ${esc(abText())}.</small></p><ol>${[...S.players].sort(order).map(q => `<li>${esc(q.name)}: ${q.out ? 'out' : q.fin ? `finished, holding ${listCoins(q.stack)}` : `${plural(q.laps, 'lap')} done, at ${esc(where(q))}`}</li>`).join('')}</ol>
-    <button class="btn" id="seeRecap">See the game recap</button> <button class="btn alt" id="closeWin">Close</button></div></div>`;
+    <button class="btn" id="seeRecap">See the game recap</button> <a class="btn alt" href="/replay/">Watch the replay</a> <button class="btn alt" id="closeWin">Close</button></div></div>`;
   $('#seeRecap').onclick = () => { $('#winner').innerHTML = ''; openRecap(); };
   $('#closeWin').onclick = () => { $('#winner').innerHTML = ''; $('#setup').open = true; if (isTVView()) tvSetup(true); };
   if (isTVView()) $('#seeRecap').focus();
@@ -2652,6 +2776,7 @@ function startGame(seats, laps, simple, pause = true, eq = false, bling = true, 
   setFuni(ab.t2_funi);
   S = newState(seats, laps, simple, ab);
   S.pause = pause; S.bling = bling; S.ab = ab; S.group = nextGroup; S.stopped = false; paused = false; setLine();
+  recStart();
   if (S.bling && ab.bd) S.deck = S.deck.filter(i => !BLING_OUT.includes(CARDS[i].h)); else S.deck = S.deck.filter(i => CARDS[i].k !== 'bl');
   const no = on('ou') === 2 ? 0 : on('ou') ? 2 : 4, outs = S.deck.filter(i => CARDS[i].k === 'outage').slice(0, no);
   S.deck = S.deck.filter(i => { const c = CARDS[i]; return WEST_CARDS.includes(c.k) ? !!on('t2_cards') : on('t2_cards') && WEST_OUT.includes(c.h) ? false : c.k === 'dbl' ? !!on('t2_dbl') : on('t2_dbl') && DBL_OUT.includes(c.h) ? false : c.k === 'outage' ? outs.includes(i) : c.k === 'seat' ? on('mb') === 1 : !HIKE_OUT.slice(0, no).includes(c.h) && !(on('mb') === 1 && SEAT_OUT.includes(c.h)); });
@@ -2729,7 +2854,8 @@ if (TEST) {
     $('#setup').open = false; document.documentElement.classList.remove('tvsetup');
     startGame(seats, +$('#laps').value, $('#simple').checked, $('#pause').checked, $('#eqbot').checked, $('#bling').checked, t2on ? {...t2on} : picked());
   };
-  startGame(DEF_NAMES.map(name => ({name, bot:true})), 4, true, true, false, true, {...ALPHA});
+  if (REPLAY) rpInit();
+  else startGame(DEF_NAMES.map(name => ({name, bot:true})), 4, true, true, false, true, {...ALPHA});
 }
 </script>
 </body>
