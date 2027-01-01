@@ -8,7 +8,10 @@
 /* TV view: turned on by ?tv, by a TV browser, or by a TV-shaped screen without touch. ?tv=0 turns it off. */
 (function(){
   var q = /[?&]tv(?:=(\w+))?(?:&|$)/.exec(location.search), ua = navigator.userAgent, h = document.documentElement;
+  var rp = /[?&]replay\b/.test(location.search); if (rp) h.classList.add('rp');
   function isTV(){
+    // The replay uses the one-screen layout on any wide screen, so nothing needs scrolling.
+    if (rp) return innerWidth >= 700 && innerWidth >= innerHeight * 1.2;
     if (q) return q[1] !== '0';
     var w = innerWidth, t = innerHeight;
     if (w < t * 1.45) return false;
@@ -25,7 +28,7 @@
     var f = fit() / 100, H = innerHeight * f, W = innerWidth * f, b = Math.min(H, W * .6);
     h.style.setProperty('--tvh', H + 'px');
     h.style.setProperty('--tvpad', (innerHeight - H) / 2 + 'px ' + (innerWidth - W) / 2 + 'px');
-    h.style.setProperty('--tvb', b + 'px'); h.style.setProperty('--tvz', H / 540);
+    h.style.setProperty('--tvb', b + 'px'); h.style.setProperty('--tvz', rp ? Math.min(H / 540, (W - b) / 383) : H / 540);
     if (window.tvFit) window.tvFit();
   }
   size(); addEventListener('resize', size);
@@ -286,7 +289,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side coins count their number, on the co-op East Side you always pay your top coin. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.59</span>
+  <span class="draft">Demo · v12.60</span>
 </header>
 
 <div class="wrap">
@@ -300,7 +303,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.59</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.60</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span><span class="rcn" id="fraudC"></span></div>
@@ -368,7 +371,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
     <section class="box rules">
       <h2>Alpha1: 14 rules</h2>
       <p>This is the game the page opens on.</p>
-      <ol><li><b>The Race:</b> Go around the city four times. First to finish lap 4 wins, right then. START pays nothing, and coins don't count at the end.</li><li><b>Set Up:</b> Everyone starts on START with coins 1, 1, 2 and 4, plus 2 Transit Passes for the whole game. Deal each player one West property at random. Put the two Vacation Rental cards on two of the leftover ones. Shuffle the 28 event cards.</li><li><b>Your Turn:</b> Roll one die (nobody behind you? Roll twice and keep the better roll), move, and do what the square says, plus any card you draw. If a square or card moves you, do that square too. Taken? Move ahead to the next free square. START, 10 and 29 can be shared.</li><li><b>Your Coin Stack:</b> Stack your coins in front of you. Only your piece moves on the board. New coins go on the bottom, in the biggest coins the bank has. Hold six at most. Extras go to the bank, smallest first.</li><li><b>Paying:</b> West: pay with coins you have. No change: the extra goes to whoever you're paying. East: every payment is your top coin, whatever its number. Can't pay it all? Pay what you have.</li><li><b>The Two Funds:</b> West payments go to the Crony Fund, East payments to the Slush Fund. Earnings come from your side's fund first, then the bank, then the other fund. Rent, or anything bought from a player, is paid to that player.</li><li><b>West Speed:</b> On the West, before you roll, you may pay one coin. Then move your roll plus that coin's number.</li><li><b>West Property:</b> Land on a West property nobody owns, and you may buy it for 2. Anyone else who lands there pays the owner 2. Land on your own and take 2.</li><li><b>Jobs:</b> You may stop at any free job you would pass, giving up the rest of your move. West jobs pay 3, plus 1 per property you own. East jobs pay 4, and other players on the East holding 2 coins or fewer take 1.</li><li><b>Shopping:</b> At a West job, you may buy one thing from the bank or its owner, who must sell. Sneakers 2. Smartphone 2. Gold chain 4. The only Bullet Train ticket 4, or 1 more than its owner paid. Its card says what it does.</li><li><b>Toll Bridge (10):</b> As you land on or pass the Toll Bridge, restack your coins, smallest on top.</li><li><b>Transit:</b> At the Toll Bridge, you may hand in a pass to ride that whole East trip. Each turn you may ride: roll plus 5, no fare. Roll a 1? It breaks down: move 1. Last stop is 29. No pass? You walk.</li><li><b>No One Left Behind:</b> Reach 29 while anyone is still in the West on that lap? Stop. If anyone still is when your next turn starts, move them into the East, as square 10 shows. They skip those squares but may use a pass. Then take your turn.</li><li><b>Going Broke:</b> Lose your last coin? Miss your next turn. The turn after, don't roll: go to the next free job and take its pay.</li></ol>
+      <ol><li><b>The Race:</b> Go around the city four times. First to finish lap 4 wins, right then. START pays nothing, and coins don't count at the end.</li><li><b>Set Up:</b> Everyone starts on START with coins 1, 1, 2 and 4, plus 2 Transit Passes for the whole game. Deal each player one West property at random. Put the two Vacation Rental cards on two of the leftover ones. Shuffle the 28 event cards.</li><li><b>Your Turn:</b> Roll one die (nobody behind you? Roll twice and keep the better roll), move, and do what the square says, plus any card you draw. If a square or card moves you, do that square too. Taken? Move ahead to the next free square. START, 10 and 29 can be shared.</li><li><b>Your Coin Stack:</b> Stack your coins in front of you. Only your piece moves on the board. New coins go on the bottom, in the biggest coins the bank has. Hold six at most. Extras go to the bank, smallest first.</li><li><b>Paying:</b> West: pay with coins you have. No change: the extra goes to whoever you're paying. East: every payment is your top coin, whatever its number. Can't pay it all? Pay what you have.</li><li><b>The Two Funds:</b> West payments go to the Crony Fund, East payments to the Slush Fund. Earnings come from your side's fund first, then the bank, then the other fund. Rent, or anything bought from a player, is paid to that player.</li><li><b>West Speed:</b> On the West, before you roll, you may pay one coin. Then move your roll plus that coin's number.</li><li><b>West Property:</b> Land on a West property nobody owns, and you may buy it for 2. Anyone else who lands there pays the owner 2. Land on your own and take 2.</li><li><b>Jobs:</b> You may stop at any free job you would pass, giving up the rest of your move. West jobs pay 3, plus 1 per property you own. East jobs pay 4, and other players on the East holding 2 coins or fewer take 1.</li><li><b>Shopping:</b> At a West job, you may buy one thing from the bank or its owner, who must sell. Sneakers 2. Smartphone 2. Gold chain 4. The only Bullet Train ticket 4. From its owner, anything costs 1 more than they paid. Its card says what it does.</li><li><b>Toll Bridge (10):</b> As you land on or pass the Toll Bridge, restack your coins, smallest on top.</li><li><b>Transit:</b> At the Toll Bridge, you may hand in a pass to ride that whole East trip. Each turn you may ride: roll plus 5, no fare. Roll a 1? It breaks down: move 1. Last stop is 29. No pass? You walk.</li><li><b>No One Left Behind:</b> Reach 29 while anyone is still in the West on that lap? Stop. If anyone still is when your next turn starts, move them into the East, as square 10 shows. They skip those squares but may use a pass. Then take your turn.</li><li><b>Going Broke:</b> Lose your last coin? Miss your next turn. The turn after, don't roll: go to the next free job and take its pay.</li></ol>
       <p><b>Printed on the board and pieces:</b></p>
       <ul><li><b>Square 2, Funimoney:</b> Did your roll land you here? If the die equals another player's coin count, everyone shouts "Funimoney!" and passes all their coins left. Otherwise nothing.</li><li><b>Both fund tracks (Crony Fund and Slush Fund), beside the 24:</b> Coins go to the bank; the marker shows the fund. At 24, fraud found! Split it equally among all players. Leftovers stay.</li><li><b>Square 10, Toll Bridge:</b> Left behind? Last place goes here, next 11, next 12. Never pass a player who got there on their own. No room? Share 10.</li><li><b>Bullet Train ticket (only one in the box):</b> Last lap only. Is anyone ahead of you before you roll? When you reach the Toll Bridge, or No One Left Behind moves you there, you may ride. Go to the Lake House (20), or to the Transit Depot (29) if someone is already there. Don't do the square you ride to. One ride, then gone for good.</li><li><b>Vacation Rental card (2):</b> Goes with the property to whoever buys it. When a guest lands there, the owner also takes 4 from the Crony Fund, or what it has, and the guest misses a turn. At your own rental, take the 4 too, with no missed turn.</li><li><b>Sneakers card:</b> Walking the East, you may move 2 extra. Use them once, then they go back on sale for 2.</li><li><b>Smartphone card:</b> Roll a 1 or 2? You may roll again, once.</li><li><b>Gold chain card:</b> Just for show.</li></ul>
       <h2>Alpha2: 14 rules</h2>
@@ -597,7 +600,8 @@ const DOUBLE = {...TEAM2, t2_dbl:1, t2_west:3, t2_east:4, t2_tix:1, t2_cards:1, 
 // Owner, 2026-12-29 (log #288): the Bullet Train runs on the last lap only, for anyone who isn't in first. It stops at the Lake House, or at 29 when someone is already there (t2_last).
 // Owner, 2026-12-29 (log #289, #290): Scary Neighbor sends whoever plays it ahead, and they do that square (t2_ahead). Double keeps the old card.
 // Owner, 2026-12-30 (log #299 to #302, flaws F20 to F23): Crony Island pays only what fits (t2_f21), Lake House leftovers go to the lander (t2_f22), Go back 3 doesn't do the square (t2_f23), last place rolls twice and keeps the better roll (t2_low2).
-const ALPHA = {...DOUBLE, t2_alpha:1, t2_wear:1, t2_vac:1, t2_lake:1, t2_last:1, t2_ahead:1, t2_f21:1, t2_f22:1, t2_f23:1, t2_low2:1};
+// Owner, 2026-12-31 (log #306, flaw F24): a broke player misses the next turn no matter where new coins come from (t2_f24). Log #297 (from #165): bling costs 1 more than its owner paid (t2_up).
+const ALPHA = {...DOUBLE, t2_alpha:1, t2_wear:1, t2_vac:1, t2_lake:1, t2_last:1, t2_ahead:1, t2_f21:1, t2_f22:1, t2_f23:1, t2_low2:1, t2_f24:1, t2_up:1};
 // Owner, 2026-12-28 (log #279 C, #282 A): Alpha2 is Alpha1 with a toll. At the Toll Bridge pay your smallest coin into the Slush Fund, never your last coin, then coin up.
 const ALPHA2 = {...ALPHA, t2_toll:1};
 const T2 = {start:[1,1,2,4], insider:4, ticket:4, train:20, east:8,
@@ -1101,7 +1105,7 @@ function renderBoard(){
     if (now) cell.classList.add('hi');
   }
   $('#slush').textContent = on('t2_coin') ? `${S.slush}/${FRAUD}` : S.slush; $('#fraudC').textContent = on('t2_alpha') ? '24: split' : ''; $('#rcards').textContent = on('t2_alpha') ? '24: split' : noRat() ? '' : plural(S.cards, 'ration card');
-  $('#blingRow').innerHTML = S.bling ? Object.keys(BLING).map(k => { const h = holder(k); return `<span title="${BLING[k].n}: ${on('t2_core') ? T2.bling[k] : BLING[k].d}">${BLING[k].e} ${on('t2_core') ? (h ? esc(h.name) : 'bank') + ', price ' + BLING[k].c : h ? `${esc(h.name)} (${side(h) === 'E' ? 'East' : 'West'}), paid ${S.price[k]}` : `in the ${S.ab.blw ? 'West' : 'East'}, ${BLING[k].c * mult()}`}</span>`; }).join('') + (on('t2_tix') ? `<span title="Bullet Train ticket: ride from the Toll Bridge to ${TRAINTO()}${on('t2_last') ? ', or 29 if someone is there. Last lap only, if you are not in first' : ''}">🚄 ${S.tix.gone ? 'ride used' : `${S.tix.own === null ? 'bank' : esc(S.players[S.tix.own].name)}, price ${tixPrice()}`}</span>` : '') : ''; $('#crony').textContent = on('t2_coin') ? `${S.crony}/${FRAUD}` : S.crony;
+  $('#blingRow').innerHTML = S.bling ? Object.keys(BLING).map(k => { const h = holder(k); return `<span title="${BLING[k].n}: ${on('t2_core') ? T2.bling[k] : BLING[k].d}">${BLING[k].e} ${on('t2_core') ? (h ? esc(h.name) : 'bank') + ', price ' + blingNow(k) : h ? `${esc(h.name)} (${side(h) === 'E' ? 'East' : 'West'}), paid ${S.price[k]}` : `in the ${S.ab.blw ? 'West' : 'East'}, ${BLING[k].c * mult()}`}</span>`; }).join('') + (on('t2_tix') ? `<span title="Bullet Train ticket: ride from the Toll Bridge to ${TRAINTO()}${on('t2_last') ? ', or 29 if someone is there. Last lap only, if you are not in first' : ''}">🚄 ${S.tix.gone ? 'ride used' : `${S.tix.own === null ? 'bank' : esc(S.players[S.tix.own].name)}, price ${tixPrice()}`}</span>` : '') : ''; $('#crony').textContent = on('t2_coin') ? `${S.crony}/${FRAUD}` : S.crony;
   $('#cnt').textContent = S.deck.length + ' left';
   const hk = S.players.filter(q => q.hike !== null);
   const el = $('#hike');
@@ -1165,8 +1169,8 @@ function renderLog(){ $('#log').innerHTML = S.log.map(e => `<li class="${e.cls}"
 function render(){ if (TEST) return; renderBoard(); renderPlayers(); renderLog(); }
 /* =================== GAME RECORD AND REPLAY =================== */
 // Owner, 2026-12-30: record every game a person plays (the play-by-play and the board after each step) on this device,
-// so it can be watched again at /replay and copied out for highlights. Bot-only games aren't kept.
-const RP_KEY = 'fmReplays', RP_SKIP = new Set(['log', 'st', 'snap', 'notes', 'pause']), RP_GAP = 6000, RP_VER = 'v12.59';
+// so it can be watched again at /replay and copied out for highlights. Games with only bots are kept too (owner, 2026-12-31, log #308).
+const RP_KEY = 'fmReplays', RP_SKIP = new Set(['log', 'st', 'snap', 'notes', 'pause']), RP_GAP = 6000, RP_VER = 'v12.60';
 const REPLAY = /[?&]replay\b/.test(location.search);
 let REC = null, rpMem = [];
 function rpCut(){ const o = {}; for (const k of Object.keys(S)) if (!RP_SKIP.has(k)) o[k] = JSON.stringify(S[k]); return o; }
@@ -1177,7 +1181,7 @@ function rpSave(g){
   return false;
 }
 function recKeep(done){
-  if (!REC || REC.f.length < 20 || !REC.who.some(p => !p.bot)) return;
+  if (!REC || REC.f.length < 20) return;
   const g = {v:REC.v, at:REC.at, page:REC.page, who:REC.who, base:REC.base, f:REC.f, done:!!done, win:REC.win || '', mins:Math.round((Date.now() - REC.at) / 60000)};
   rpSave(g);
 }
@@ -1229,35 +1233,39 @@ function rpInit(){
   document.title = 'Funimoney replay';
   $('#setup').open = false; document.documentElement.classList.remove('tvsetup');
   const css = document.createElement('style');
-  css.textContent = `#rpBar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#14181b;color:#f3efe6;padding:8px 12px 10px;font:600 15px/1.2 var(--f-body,system-ui);box-shadow:0 -4px 16px rgba(0,0,0,.35)}
-  #rpBar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center} #rpBar button,#rpBar select{font:inherit;min-height:40px;padding:4px 12px;border-radius:8px;border:2px solid #f3efe6;background:#14181b;color:#f3efe6;cursor:pointer}
-  #rpBar button.main{background:#f3c74f;color:#14181b;border-color:#f3c74f;min-width:96px} #rpBar input[type=range]{width:100%;height:28px;margin:6px 0 0;accent-color:#f3c74f}
-  #rpBar .time{font-variant-numeric:tabular-nums;min-width:120px;text-align:center} #rpBar .sp{flex:1} #rpBar .note{font-weight:500;font-size:13px;opacity:.85}
-  body.rp{padding-bottom:120px}`;
-  document.head.appendChild(css); document.body.classList.add('rp');
+  // Owner, 2026-12-31: the controls sit in the empty space beside the board, and everything fits on one screen.
+  css.textContent = `html.rp .tvNew,html.rp .nbox,html.rp .lbox,html.rp .top,html.rp .rules,html.rp #who,html.rp #opts,html.rp .tvScroll{display:none!important}
+  #rpBar{flex:none;background:#14181b;color:#f3efe6;border-radius:8px;padding:8px;font:600 13px/1.15 var(--f-body,system-ui);display:grid;gap:6px}
+  #rpBar .row{display:grid;gap:6px;align-items:center} #rpBar .r1{grid-template-columns:minmax(0,1fr) 64px} #rpBar .r2{grid-template-columns:1fr 1.3fr 1fr} #rpBar .r3{grid-template-columns:minmax(0,1fr) auto} #rpBar .r4{grid-template-columns:repeat(3,1fr)}
+  #rpBar button,#rpBar select{font:inherit;width:100%;min-width:0;min-height:30px;padding:3px 6px;border-radius:6px;border:1.5px solid #f3efe6;background:#14181b;color:#f3efe6;cursor:pointer} #rpBar .r2 button{min-height:38px;font-size:15px} #rpBar .r4 button{font-size:12px}
+  #rpBar button.main{background:#f3c74f;color:#14181b;border-color:#f3c74f} #rpBar input[type=range]{width:100%;height:20px;margin:0;accent-color:#f3c74f}
+  #rpBar :focus{outline:4px solid #fff;outline-offset:1px} #rpBar .time{font-variant-numeric:tabular-nums;text-align:right} #rpBar .note{font-weight:500;font-size:11px;line-height:1.25;opacity:.85}
+  html.rp.tv .prompt{flex:1 1 0;min-height:44px;padding:6px 10px!important} html.rp.tv .prompt .msg{margin:0;flex:1 1 auto}
+  html.rp:not(.tv) body{padding:8px} html.rp:not(.tv) .wrap{display:block;margin:0 auto;max-width:900px} html.rp:not(.tv) .wrap>div{width:min(100%,max(calc(100vh - 700px),340px));margin:0 auto 8px} html.rp:not(.tv) .side-panel{display:grid;gap:8px}
+  html.rp:not(.tv) .prompt{position:static;max-height:none;height:64px;overflow:auto;padding:8px 10px} html.rp:not(.tv) .prompt .msg{margin:0;font-size:15px}
+  html.rp:not(.tv) #rpBar button,html.rp:not(.tv) #rpBar select{min-height:40px} html.rp:not(.tv) .pbox{padding:8px} html.rp:not(.tv) .pbox>h2{display:none} html.rp:not(.tv) .players{display:grid;grid-template-columns:1fr 1fr;gap:6px}`;
+  document.head.appendChild(css);
   const bar = document.createElement('div'); bar.id = 'rpBar';
-  bar.innerHTML = `<div class="row"><select id="rpGame" aria-label="Saved game"></select>
-    <button id="rpBack" type="button" aria-label="Back 30 seconds">⏪ 30s</button><button id="rpPlay" class="main" type="button">▶ Play</button><button id="rpFwd" type="button" aria-label="Forward 30 seconds">30s ⏩</button>
-    <select id="rpSpeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
-    <span class="time" id="rpTime">0:00 / 0:00</span><span class="sp"></span>
-    <button id="rpCopy" type="button">Copy play-by-play</button><button id="rpSaveTxt" type="button">Download play-by-play</button><button id="rpSaveGame" type="button">Download game</button>
-    <label><button id="rpOpenBtn" type="button">Open game file</button><input id="rpFile" type="file" accept=".json,application/json" hidden></label>
-    <a href="../" style="color:#f3c74f">Back to the game</a></div>
-    <input id="rpSeek" type="range" min="0" max="0" step="100" value="0" aria-label="Time in the game"><div class="note" id="rpNote"></div>`;
-  document.body.appendChild(bar);
+  bar.innerHTML = `<div class="row r1"><select id="rpGame" aria-label="Saved game"></select><select id="rpSpeed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select></div>
+    <div class="row r2"><button id="rpBack" type="button" aria-label="Back 30 seconds">⏪ 30s</button><button id="rpPlay" class="main" type="button">▶ Play</button><button id="rpFwd" type="button" aria-label="Forward 30 seconds">30s ⏩</button></div>
+    <div class="row r3"><input id="rpSeek" type="range" min="0" max="0" step="100" value="0" aria-label="Time in the game"><span class="time" id="rpTime">0:00 / 0:00</span></div>
+    <div class="row r4"><button id="rpCopy" type="button">Copy moves</button><button id="rpSaveTxt" type="button">Save moves</button><button id="rpSaveGame" type="button">Save game</button>
+    <button id="rpOpenBtn" type="button">Open game file</button><button id="rpNew" type="button">Check for games</button><button id="rpHome" type="button">Back to the game</button></div><input id="rpFile" type="file" accept=".json,application/json" hidden>
+    <div class="note" id="rpNote"></div>`;
+  $('.side-panel .prompt').after(bar);
   let g = null, rt = [], marks = [], pos = 0, total = 0, playing = false, idx = -1, last = 0, lastCard = '';
   const fmt = ms => { const s = Math.floor(ms / 1000), m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
   const clone = o => JSON.parse(JSON.stringify(o));
   const note = t => { $('#rpNote').textContent = t; };
-  const list = () => { const a = rpLoad(); $('#rpGame').innerHTML = a.length ? a.map((x, i) => `<option value="${i}">${esc(new Date(x.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))} · ${esc(x.who.map(p => p.name).join(', '))}${x.done ? ' · ' + esc(x.win) + ' won' : ' · not finished'}</option>`).join('') : '<option>No saved games on this device yet</option>'; return a; };
+  const list = () => { const a = rpLoad(); $('#rpGame').innerHTML = a.length ? a.map((x, i) => `<option value="${i}">${esc(new Date(x.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}))} · ${esc(x.who.map(p => p.name).join(', '))}${x.done ? ' · ' + esc(x.win) + ' won' : ' · not finished'}</option>`).join('') : '<option>No saved games on this device yet</option>'; if (g && g.fromFile) $('#rpGame').insertAdjacentHTML('afterbegin', `<option value="-1">Opened file: ${esc(g.who.map(p => p.name).join(', '))}${g.done ? ' · ' + esc(g.win) + ' won' : ''}</option>`); return a; };
   function open(game){
     g = game; rt = [0]; for (let i = 1; i < g.f.length; i++) rt.push(rt[i - 1] + Math.min(Math.max(g.f[i].t - g.f[i - 1].t, 0), RP_GAP));
     total = rt[rt.length - 1] || 0;
     marks = []; let st = clone(g.base);
     for (let i = 0; i < g.f.length; i++) { if (g.f[i].d) Object.assign(st, g.f[i].d); if (i % 40 === 0) marks.push(clone(st)); }
-    setFuni(g.base.ab && g.base.ab.t2_funi); S = Object.assign(clone(g.base), {log:[], st:{}, notes:[], pause:false}); try { buildBoard(); } catch (e) { console.warn(e); }
+    setFuni(g.base.ab && g.base.ab.t2_funi); S = Object.assign(clone(g.base), {log:[], st:{}, notes:[], pause:false}); try { setLine(); buildBoard(); } catch (e) { console.warn(e); }
     $('#rpSeek').max = total; pos = 0; lastCard = ''; idx = -1; playing = false; $('#rpPlay').textContent = '▶ Play';
-    note(`${g.who.length} players · ${g.f.length} steps · played in about ${g.mins || Math.round((g.f[g.f.length - 1].t) / 60000)} minutes (long waits are shortened to ${RP_GAP / 1000} seconds)${g.v !== RP_VER ? ` · recorded on ${g.v}` : ''}.`);
+    note(`${g.who.length} players · ${g.f.length} steps · about ${plural(g.mins || Math.round((g.f[g.f.length - 1].t) / 60000), 'minute')} of play${g.v !== RP_VER ? ` · recorded on ${g.v}` : ''}.`);
     show(0, true);
   }
   function stateAt(i){ const m = Math.floor(i / 40), st = clone(marks[m]); for (let k = m * 40 + 1; k <= i; k++) if (g.f[k].d) Object.assign(st, g.f[k].d); return st; }
@@ -1276,13 +1284,26 @@ function rpInit(){
   $('#rpBack').onclick = () => seek(pos - 30000); $('#rpFwd').onclick = () => seek(pos + 30000);
   $('#rpSeek').oninput = e => seek(+e.target.value);
   $('#rpGame').onchange = e => { const a = rpLoad(); if (a[+e.target.value]) { open(a[+e.target.value]); seek(0); } };
-  $('#rpCopy').onclick = async () => { if (!g) return; note(await rpCopy(rpText(g)) ? 'Play-by-play copied. Paste it into your chat with Claude for highlights.' : 'This browser would not copy. Use Download play-by-play instead.'); };
+  $('#rpCopy').onclick = async () => { if (!g) return; note(await rpCopy(rpText(g)) ? 'Play-by-play copied. Paste it into your chat with Claude for highlights.' : 'This browser would not copy. Use Save moves instead.'); };
   $('#rpSaveTxt').onclick = () => { if (g) rpDownload(`funimoney-play-by-play-${new Date(g.at).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.txt`, rpText(g), 'text/plain'); };
-  $('#rpSaveGame').onclick = () => { if (g) rpDownload(`funimoney-game-${new Date(g.at).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`, JSON.stringify(g), 'application/json'); };
-  $('#rpOpenBtn').onclick = () => $('#rpFile').click();
-  $('#rpFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x.f || !x.base) throw 0; open(x); seek(0); } catch (err) { note('That file is not a saved Funimoney game.'); } };
-  document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return; if (e.key === ' ') { e.preventDefault(); $('#rpPlay').click(); } else if (e.key === 'ArrowLeft') seek(pos - 30000); else if (e.key === 'ArrowRight') seek(pos + 30000); });
-  const a = list(); if (a.length) { open(a[0]); seek(0); } else note('No saved games on this device yet. Finish or play part of a game with at least one person, then come back. You can also open a downloaded game file.');
+  $('#rpSaveGame').onclick = () => { if (g) rpDownload(`funimoney-game-${new Date(g.at).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`, JSON.stringify({...g, fromFile:undefined}), 'application/json'); };
+  $('#rpOpenBtn').onclick = () => $('#rpFile').click(); $('#rpHome').onclick = () => { location.href = '../'; };
+  $('#rpFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x.f || !x.base) throw 0; x.fromFile = true; open(x); seek(0); list(); $('#rpGame').selectedIndex = 0; e.target.value = ''; } catch (err) { note('That file is not a saved Funimoney game.'); } };
+  // On the one-screen view, the arrow keys move between the buttons (tvKeys) instead of jumping in time.
+  document.addEventListener('keydown', e => { if (e.target.matches('button,select') || isTVView() || (e.target.tagName === 'INPUT' && e.target.type !== 'range')) return; if (e.key === ' ') { e.preventDefault(); $('#rpPlay').click(); } else if (e.key === 'ArrowLeft') seek(pos - 30000); else if (e.key === 'ArrowRight') seek(pos + 30000); });
+  // The list keeps itself up to date: when another tab saves a game, and when you come back to this page.
+  const sign = a => a.map(x => x.at + ':' + x.f.length + ':' + x.done).join();
+  let seen = '';
+  const check = first => {
+    const a = rpLoad(), now = sign(a); if (!first && now === seen) return false; seen = now;
+    list(); const k = g ? a.findIndex(x => x.at === g.at) : -1;
+    // Nothing open yet, or just looking at the start? Show the newest game. Never interrupt a replay that is under way.
+    if (a.length && (!g || (!playing && pos === 0 && !g.fromFile))) { open(a[0]); seek(0); } else if (k >= 0 && !g.fromFile) $('#rpGame').selectedIndex = k; else if (g) $('#rpGame').selectedIndex = g.fromFile ? 0 : -1;
+    return true;
+  };
+  check(true); if (!g) note('No saved games on this device yet. Play a game, then come back. You can also open a downloaded game file.');
+  addEventListener('storage', e => { if (e.key === RP_KEY) check(); }); addEventListener('pageshow', () => check()); addEventListener('focus', () => check()); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  $('#rpNew').onclick = () => { if (!check()) note(rpLoad().length ? 'No new games. The list is up to date.' : 'No saved games on this device yet. Play a game first.'); };
   requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
 }
 
@@ -2083,7 +2104,7 @@ const isVac = i => S && S.vac && S.vac.includes(i), TRAINTO = p => on('t2_last')
 function t2VacPay(o){
   const cs = takeCoins(Math.min(VAC, S.crony), false), n = sum(cs); S.crony -= n; S.st.cOut += n; S.st.vacV = (S.st.vacV || 0) + n;
   if (!n) return log(`The Crony Fund is empty, so ${o.name} gets nothing extra for the rental.`);
-  log(`🏖️ ${o.name} takes ${n} from the Crony Fund for the Vacation Rental.`, 'big'); popPay(o, n); t2Add(o, cs); if (o.stack.length) o.wait = false;
+  log(`🏖️ ${o.name} takes ${n} from the Crony Fund for the Vacation Rental.`, 'big'); popPay(o, n); t2Add(o, cs); if (o.stack.length && !on('t2_f24')) o.wait = false;
 }
 const t2East = i => on('t2_east') || i === 24 && on('t2_market') || T2.east;
 const t2Text = i => { const s = SQ[i], W = sideAt(i) === 'W'; return ({
@@ -2255,7 +2276,7 @@ async function t2Fraud(){
     S.st.fraud = (S.st.fraud || 0) + 1; S.st.fraudV = (S.st.fraudV || 0) + n * L.length;
     S.card = {k:'fraud', pic:'🕵️', h:'Fraud Found!', t:`The government shuts down the ${t2FundN(f)}. Everyone takes ${n}.`}; if (!TEST) renderCard();
     log(`🕵️ Fraud found! The ${t2FundN(f)} reached ${S[f]}. The government splits it: ${n} for everyone.`, 'big');
-    for (const q of L) { const cs = takeCoins(n, false); S[f] -= sum(cs); S.st[f === 'slush' ? 'sOut' : 'cOut'] += sum(cs); popPay(q, sum(cs)); t2Add(q, cs); if (q.stack.length) q.wait = false; }
+    for (const q of L) { const cs = takeCoins(n, false); S[f] -= sum(cs); S.st[f === 'slush' ? 'sOut' : 'cOut'] += sum(cs); popPay(q, sum(cs)); t2Add(q, cs); if (q.stack.length && !on('t2_f24')) q.wait = false; }
     render(); await flushNotes(); await sleep(BOT_THINK_MS * 2);
   }
 }
@@ -2423,30 +2444,32 @@ async function t2Funimoney(p){
   await sleep(BOT_THINK_MS * 2);
   const st = L.map(q => q.stack);
   L.forEach((q, k) => { const from = (k + L.length - 1) % L.length; q.stack = st[from]; log(`${q.name} takes ${L[from].name}'s coins: ${q.stack.length ? listCoins(q.stack) : 'none'}.`); });
-  for (const q of L) { if (q.stack.length) q.wait = false; else t2Zero(q); }
+  for (const q of L) { if (!q.stack.length) t2Zero(q); else if (!on('t2_f24')) q.wait = false; }
   render(); await flushNotes(); await sleep(BOT_THINK_MS * 3);
 }
 // Rule: at a West job you may buy one piece of bling, from the bank or from its owner, who must sell.
+// What a piece costs right now: its first price at the bank, or 1 more than its owner paid.
+const blingNow = k => on('t2_up') && holder(k) ? S.price[k] + 1 : BLING[k].c;
 async function t2Shop(p){
   if (!S.bling || side(p) === 'E') return;
-  const can = Object.keys(BLING).filter(k => !p.bling.includes(k) && t2Can(p, BLING[k].c)), tix = on('t2_tix') && !S.tix.gone && !(on('t2_last') && t2Final(p) && p.pos.i >= 10) && !hasTix(p) && t2Can(p, tixPrice()); if (!can.length && !tix) return;
-  const bot = () => { const m = sum(p.stack), left = k => m - t2Will(p, BLING[k].c);
+  const can = Object.keys(BLING).filter(k => !p.bling.includes(k) && t2Can(p, blingNow(k))), tix = on('t2_tix') && !S.tix.gone && !(on('t2_last') && t2Final(p) && p.pos.i >= 10) && !hasTix(p) && t2Can(p, tixPrice()); if (!can.length && !tix) return;
+  const bot = () => { const m = sum(p.stack), left = k => m - t2Will(p, blingNow(k));
     // The ticket: worth it when someone is ahead, or on the last run to the bridge. A leader sometimes buys it just to block.
     if (tix && m - t2Will(p, tixPrice()) >= 3 && tixPrice() <= 9 && (S.players.some(q => dist(q) > dist(p)) || p.bot && Math.random() < .3)) return 'b';
     return (!p.bling.some(k => k !== 'g') || Math.random() < .3) && ['t', 's'].find(k => can.includes(k) && left(k) >= 3) || (p.bot && can.includes('g') && left('g') >= 4 && Math.random() < .5 ? 'g' : 'none'); };
   const k = await choose(p, `Payday! Want some bling?${mult() > 1 ? ' The Price Hike doubles its price.' : ''} If someone owns it, they must sell it to you.\n\n${can.map(k => `${BLING[k].n}: ${T2.bling[k]}${k === 's' && on('t2_wear') ? ', once' : ''}.`).join(' ')}${tix ? ` Bullet Train ticket: ride from the Toll Bridge to ${on('t2_last') ? '20, or to 29 if someone is already there. Last lap only, if you are not in first. One ride, then gone' : TRAINTO()}${on('t2_last') ? '' : on('t2_alpha') ? ', if you are last or tied before rolling. One ride, then gone' : on('t2_one') ? ', once a game, only if you are in last place' : ''}.` : ''} You hold ${listCoins(p.stack)}. Spend it all and you go broke.`,
-    [{label:'No thanks', v:'none', alt:true}].concat(can.map(k => ({label:`${BLING[k].e} ${BLING[k].n}${holder(k) ? ` from ${holder(k).name}` : ''}: ${t2Cost(p, BLING[k].c)}${t2Extra(p, BLING[k].c)}`, v:k})), tix ? [{label:`🚄 Bullet Train ticket${S.tix.own !== null ? ` from ${S.players[S.tix.own].name}` : ''}: ${t2Cost(p, tixPrice())}${t2Extra(p, tixPrice())}`, v:'b'}] : []), bot);
+    [{label:'No thanks', v:'none', alt:true}].concat(can.map(k => ({label:`${BLING[k].e} ${BLING[k].n}${holder(k) ? ` from ${holder(k).name}` : ''}: ${t2Cost(p, blingNow(k))}${t2Extra(p, blingNow(k))}`, v:k})), tix ? [{label:`🚄 Bullet Train ticket${S.tix.own !== null ? ` from ${S.players[S.tix.own].name}` : ''}: ${t2Cost(p, tixPrice())}${t2Extra(p, tixPrice())}`, v:'b'}] : []), bot);
   if (k === 'none') return;
   if (k === 'b') {
     const c = tixPrice(), o = S.tix.own === null ? null : S.players[S.tix.own];
     S.st[o ? 'tixT' : 'tixB'] = (S.st[o ? 'tixT' : 'tixB'] || 0) + 1; S.st.tixTop = Math.max(S.st.tixTop || 0, c); S.tix = {own:p.id, paid:c};
     t2Pay(p, c, 'for the Bullet Train ticket', o); log(`${p.name} now has the 🚄 Bullet Train ticket! The next price is ${c + 1}.`, 'big'); render(); return;
   }
-  const h = holder(k), b = BLING[k];
-  S.st[h ? 'take' : 'buy']++; S.st.moves[k]++; S.price[k] = b.c;
-  t2Pay(p, b.c, `for the ${b.n.toLowerCase()}`, h);
+  const h = holder(k), b = BLING[k], cost = blingNow(k);
+  S.st[h ? 'take' : 'buy']++; S.st.moves[k]++; S.price[k] = cost;
+  t2Pay(p, cost, `for the ${b.n.toLowerCase()}`, h);
   if (h) h.bling = h.bling.filter(x => x !== k);
-  p.bling.push(k); log(`${p.name} now has the ${b.e} ${b.n}!`, 'big'); render();
+  p.bling.push(k); log(`${p.name} now has the ${b.e} ${b.n}!${on('t2_up') ? ` The next price is ${cost + 1}.` : ''}`, 'big'); render();
 }
 async function t2Turn(p, g){
   p.wasLast = t2Last(p);
@@ -2471,7 +2494,7 @@ async function t2Turn(p, g){
   if (p.dbl) {
     const i = p.dbl, n = t2East(i) / 2; p.dbl = 0; p.skip = false;
     if (!p.bot) await choose(p, `You're finishing your double shift at ${name(i)}. You miss this turn and take ${n}.`, [{label:`Take ${n}`, v:1}]);
-    t2Earn(p, n, 'the double shift'); if (p.stack.length) p.wait = false;
+    t2Earn(p, n, 'the double shift'); if (p.stack.length && !on('t2_f24')) p.wait = false;
     log(`${p.name} finishes a double shift and misses this turn.`, 'big'); render(); await sleep(BOT_THINK_MS); return;
   }
   t2Zero(p); const broke = p.wait; p.wait = false;
@@ -2586,7 +2609,7 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.59', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+  return {at:Date.now(), vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.60', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
     fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, passes:t.passes, fraud:t.fraud, fraudV:t.fraudV, funi:t.funi, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
@@ -2700,7 +2723,7 @@ function stopGame(){
   if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Sure?'; setTimeout(() => { if (t.dataset.sure) { delete t.dataset.sure; t.textContent = 'Stop'; } }, 4000); return; }
   gid++; S.over = true; S.stopped = true; paused = false;
   const w = [...S.players].sort((a, b) => a.out - b.out || dist(b) - dist(a))[0];
-  saveRecap(makeRecap(w)); $('#opts').innerHTML = ''; render(); say(null, 'Game stopped.'); showPause(); openRecap();
+  saveRecap(makeRecap(w)); recKeep(false); $('#opts').innerHTML = ''; render(); say(null, 'Game stopped.'); showPause(); openRecap();
 }
 function tvSetup(open){
   document.documentElement.classList.toggle('tvsetup', open); $('#setup').open = open; $('.nbox').scrollTop = 0; tvScrolls();
@@ -2721,6 +2744,7 @@ function tvScrolls(){ const b = tvPane(); document.documentElement.classList.tog
 function tvKeep(){
   if (!isTVView()) return; tvScrolls();
   const at = document.activeElement; if (at && at !== document.body && !at.disabled && at.getClientRects().length) return;
+  if (REPLAY) { $('#rpPlay')?.focus({preventScroll:true}); return; }
   const root = $('#recap').firstElementChild || $('#winner').firstElementChild || (document.documentElement.classList.contains('tvsetup') ? $('.nbox') : null);
   const x = root ? [...root.querySelectorAll('button,select')].find(e => !e.disabled && e.getClientRects().length) : $('#opts button:not(:disabled)') || $('#tvPause:not(:disabled)') || $('#tvNew');
   x?.focus({preventScroll:true});
