@@ -96,6 +96,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .pot b.e{color:var(--east)} .pot b.w{color:var(--west)}
 .pot span{font:600 1.5cqw/1.1 var(--f-mono)}
 .dice{display:flex;gap:.8cqw;align-items:center}
+.die,.die i{color-scheme:only light}
 .die{width:4.4cqw;height:4.4cqw;border-radius:.8cqw;background:#fff;border:.15cqw solid #777;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:.5cqw;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.35)}
 .die i{width:1cqw;height:1cqw;border-radius:50%;background:#000;place-self:center;visibility:hidden}
 .die i.on{visibility:visible}
@@ -289,7 +290,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
     <h1>Funi<em>mo</em><span>ney</span></h1>
     <p>Playable demo for 2–4 players on one screen; any seat can be a bot. Quasi Land is split in two: on the free-market West Side you pay in credits, on the co-op East Side you pay in coins. First to finish the last lap wins.</p>
   </div>
-  <span class="draft">Demo · v12.67</span>
+  <span class="draft">Demo · v12.68</span>
 </header>
 
 <div class="wrap">
@@ -303,7 +304,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
       <div class="hikeCard" id="hikeCard" hidden></div>
       <div class="hikeCard outCard" id="outCard" hidden></div>
       <div class="center" id="center">
-        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.67</span></div>
+        <div class="tvTitle"><b>Funi<em>mo</em><i>ney</i></b><span>Playable demo · v12.68</span></div>
         <div class="crow">
           <div class="pot"><b class="e">Slush Fund</b><span id="slush">0</span><span class="rcn" id="rcards"></span></div>
           <div class="pot"><b class="w">Crony Fund</b><span id="crony">0</span><span class="rcn" id="fraudC"></span></div>
@@ -376,7 +377,7 @@ html.tv .players:has(.pl:nth-child(3)) .row:has(.coin:nth-of-type(6)) .coin{widt
       <ul><li><b>Square 2, Funimoney:</b> Did your roll land you here? If the die equals another player's coin count, everyone shouts "Funimoney!" and passes all their coins left. Otherwise nothing.</li><li><b>Both fund tracks (Crony Fund and Slush Fund), beside the 24:</b> Coins go to the bank; the marker shows the fund's credits. At 24, fraud found! Split it equally among all players. Leftovers stay.</li><li><b>Square 10, Toll Bridge:</b> Left behind? Last place goes here, next 11, next 12. Never pass a player who got there on their own. No room? Share 10.</li><li><b>Bullet Train ticket (only one in the box):</b> Last lap only. Is anyone ahead of you before you roll? When you reach the Toll Bridge, or No One Left Behind moves you there, you may ride. Go to the Lake House (20), or to the Transit Depot (29) if someone is already there. Don't do the square you ride to. One ride, then gone for good.</li><li><b>Vacation Rental card (2):</b> Goes with the property to whoever buys it. When a guest lands there, the owner also takes 4 credits from the Crony Fund, or what it has, and the guest misses a turn. At your own rental, take the 4 too, with no missed turn.</li><li><b>Sneakers card:</b> Walking the East, you may move 2 extra. Use them twice, then they go back on sale for 2 credits. Buy them from a player and you get two fresh uses.</li><li><b>Smartphone card:</b> Roll a 1 or 2? You may roll again, once.</li><li><b>Gold chain card:</b> Just for show.</li></ul>
       <h2>Alpha3: 10 rules</h2>
       <p>From the first family table game: simpler words, and nothing stops you.</p>
-      <ol><li><b>The Race:</b> Go around the city four times. First to finish lap 4 wins, right then. Leftover credits don't count. Nothing in this game makes you miss a turn.</li><li><b>Set Up:</b> Everyone starts on START with four coins, worth 1, 1, 2 and 4 credits, plus one Transit Ticket. Deal each player one West property. Put the two Vacation Rental cards on two of the leftover ones. Shuffle the 12 West cards and the 12 East cards into two stacks. Put a 4, 4, 2 and 2 in the Slush Fund. Use one fewer gold chain than players.</li><li><b>Your Turn:</b> Roll the die, move, and do the square you land on. You never do, or get paid for, a square you pass. Nobody behind you? Roll twice and keep the better roll. Square taken? Move ahead to the next free one. START, 10 and 29 can be shared.</li><li><b>Paying:</b> <b>West: pay credits.</b> Use coins that add up to the price. No change. <b>East: lose coins.</b> You never choose: the state always takes your biggest coin. When you earn credits, take the biggest coins the bank has. Hold six coins at most, and give back the smallest first.</li><li><b>The Two Funds:</b> What you pay in the West goes in the Crony Fund. Coins you lose in the East go in the Slush Fund. Only players on that side get paid from it. When a fund reaches 24, everyone on that side shares it. Split the Crony Fund evenly. Deal out the Slush Fund's coins one at a time, biggest first, starting with the player whose turn it is.</li><li><b>Extra Squares:</b> <b>West:</b> before you roll, you may pay 1, 2 or 4 credits for that many extra squares. <b>East:</b> use your Transit Ticket. It's good for two trips through the East Side. Each turn you ride: 5 extra squares, plus your roll. The ride ends at the Transit stop (29).</li><li><b>Paydays:</b> Land on a payday to get paid. <b>East:</b> take one coin from the Slush Fund, the biggest one. Empty? No pay. <b>West:</b> take 3 credits, plus 1 for each property you own. If the Crony Fund was at 12 or more when you landed, take 2 extra. West pay comes from the Crony Fund first, then the bank. Then you may shop.</li><li><b>West Property:</b> Land on one nobody owns and you may buy it for 2 credits. Guests pay you 2. Land on your own and take 2.</li><li><b>Shopping:</b> At a West payday, you may buy one thing from the bank or from its owner, who must sell. In credits: sneakers 2, smartphone 2, Bullet Train ticket 4, gold chain 4. From an owner, pay 1 more than it last cost. <b>Gold chains</b> all share one gold price, which only goes up. On your last lap, before you roll, trade yours in once for that many extra squares.</li><li><b>No Coins?</b> If you have no coins when your turn starts, don't roll. Go straight to the next free payday and take the pay.</li></ol>
+      <ol><li><b>The Race:</b> Go around the city four times. First to finish lap 4 wins, right then. Leftover credits don't count. Nothing in this game makes you miss a turn.</li><li><b>Set Up:</b> Everyone starts on START with four coins, worth 1, 1, 2 and 4 credits, plus one Transit Ticket. Deal each player one West property. Put the two Vacation Rental cards on two of the leftover ones. Shuffle the 12 West cards and the 12 East cards into two stacks. Put a 4, 4, 2 and 2 in the Slush Fund. Use one gold chain.</li><li><b>Your Turn:</b> Roll the die, move, and do the square you land on. You never do, or get paid for, a square you pass. Nobody behind you? Roll twice and keep the better roll. Square taken? Move ahead to the next free one. START, 10 and 29 can be shared.</li><li><b>Paying:</b> <b>West: pay credits.</b> Use coins that add up to the price. No change. <b>East: lose coins.</b> You never choose: the state always takes your biggest coin. When you earn credits, take the biggest coins the bank has. Hold six coins at most, and give back the smallest first.</li><li><b>The Two Funds:</b> What you pay in the West goes in the Crony Fund. Coins you lose in the East go in the Slush Fund. Only players on that side get paid from it. When a fund reaches 24, everyone on that side shares it. Split the Crony Fund evenly. Deal out the Slush Fund's coins one at a time, biggest first, starting with the player whose turn it is.</li><li><b>Extra Squares:</b> <b>West:</b> before you roll, you may pay 1, 2 or 4 credits for that many extra squares. <b>East:</b> use your Transit Ticket. It's good for two trips through the East Side. Each turn you ride: 5 extra squares, plus your roll. The ride ends at the Transit stop (29).</li><li><b>Paydays:</b> Land on a payday to get paid. <b>East:</b> take one coin from the Slush Fund, the biggest one. If it's empty, the richest player on the East puts in all their coins first. A tie? You pick who. <b>West:</b> take 3 credits, plus 1 for each property you own. If the Crony Fund was at 12 or more when you landed, take 2 extra. West pay comes from the Crony Fund first, then the bank. Then you may shop.</li><li><b>West Property:</b> Land on one nobody owns and you may buy it for 2 credits. Guests pay you 2. Land on your own and take 2.</li><li><b>Shopping:</b> At a West payday, you may buy one thing from the bank or from its owner, who must sell. In credits: sneakers 2, smartphone 2, Bullet Train ticket 4, gold chain 4. From an owner, pay 1 more than it last cost. The <b>gold chain's</b> price only goes up. On your last lap, before you roll, trade it in once for that many extra squares.</li><li><b>No Coins?</b> If you have no coins when your turn starts, don't roll. Go straight to the next free payday and take the pay.</li></ol>
       <p><b>Printed on the board and pieces:</b></p>
       <ul><li><b>Squares 17, 19 and 23:</b> The state takes back the Transit trip you're riding on. You walk the rest of this trip.</li><li><b>Square 20, Lake House:</b> Take coins worth up to half the Slush Fund. The rest stays.</li><li><b>Transit Ticket:</b> Good for two trips on the East Side. Each turn: 5 extra squares, plus your roll. Ends at the Transit stop. Costs no coins to ride.</li><li><b>Sneakers:</b> Walking the East? You may move 2 extra squares. Two uses, then they go back on sale for 2.</li><li><b>Smartphone:</b> Rolled a 1 or 2? You may roll again, once a turn.</li><li><b>Gold chain:</b> Last lap only: trade it in for extra squares equal to the gold price.</li><li><b>Bullet Train ticket:</b> Last lap only, if you're not in first. At the Toll Bridge, ride to the Lake House (20), or to 29 if someone is already there. Don't do that square. One ride, then it's gone.</li><li><b>Vacation Rental:</b> When a guest lands here and you're on the West Side, take 4 more from the Crony Fund. At your own rental, take the 4 too.</li><li><b>Square 2, Funimoney:</b> Did your roll land you here? If the die equals another player's coin count, everyone shouts “Funimoney!” and passes all their coins left.</li><li><b>Moved by a card or square:</b> Moved ahead? Do the new square. Moved back? Don't.</li></ul>
       <h2>Alpha2: 14 rules</h2>
@@ -621,7 +622,7 @@ const TOPC = () => on('t2_big') ? 'biggest' : 'top';
 const ALPHA2 = {...ALPHA, t2_toll:1, t2_big:0};
 // Owner, 2027-01-01, after the first family table game (log #312 on): Alpha3 is Alpha1 made simpler, with nothing that stops a player (t3). See the ALPHA 3 block further down.
 // t3_gold: 1 = one gold chain fewer than players, 2 = only one chain.
-const ALPHA3 = {...ALPHA, t3:1, t3_gold:1, t2_gate:0, t2_nolb:0};
+const ALPHA3 = {...ALPHA, t3:1, t3_gold:2, t2_gate:0, t2_nolb:0};
 const T2 = {start:[1,1,2,4], insider:4, ticket:4, train:20, east:8,
   bling:{s:'when you walk on the East, you may move 2 extra', t:'roll a 1 or 2 and you may roll again, once a turn', g:'just for show'}};
 const HOP_GOAL = 10;
@@ -1125,7 +1126,7 @@ function renderBoard(){
     cell.querySelector('.pcs').insertAdjacentHTML('beforeend', `<span class="piece ${now ? 'now' : ''}" style="background:${p.color}" title="${esc(p.name)}">${esc(p.name[0])}</span>`);
     if (now) cell.classList.add('hi');
   }
-  $('#slush').textContent = on('t2_coin') ? `${S.slush}/${FRAUD}` : S.slush; $('#fraudC').textContent = on('t3') ? S.crony >= BONUS_AT ? 'bonus is on' : 'bonus at 12' : on('t2_alpha') ? '24: split' : ''; $('#rcards').textContent = on('t3') ? S.pile.length ? S.pile.join(' ') : 'empty: no pay' : on('t2_alpha') ? '24: split' : noRat() ? '' : plural(S.cards, 'ration card');
+  $('#slush').textContent = on('t2_coin') ? `${S.slush}/${FRAUD}` : S.slush; $('#fraudC').textContent = on('t3') ? S.crony >= BONUS_AT ? 'bonus is on' : 'bonus at 12' : on('t2_alpha') ? '24: split' : ''; $('#rcards').textContent = on('t3') ? S.pile.length ? S.pile.join(' ') : 'empty' : on('t2_alpha') ? '24: split' : noRat() ? '' : plural(S.cards, 'ration card');
   $('#blingRow').innerHTML = S.bling ? Object.keys(BLING).map(k => { const h = holder(k); return `<span title="${BLING[k].n}: ${on('t2_core') ? T2.bling[k] : BLING[k].d}">${BLING[k].e} ${on('t2_core') ? (on('t3') && k === 'g' ? [...S.players.filter(q => q.bling.includes('g')).map(q => esc(q.name)), goldBank() > 0 ? 'bank ' + goldBank() : ''].filter(Boolean).join(', ') || 'all used' : h ? esc(h.name) : 'bank') + ', price ' + blingNow(k) : h ? `${esc(h.name)} (${side(h) === 'E' ? 'East' : 'West'}), paid ${S.price[k]}` : `in the ${S.ab.blw ? 'West' : 'East'}, ${BLING[k].c * mult()}`}</span>`; }).join('') + (on('t2_tix') ? `<span title="Bullet Train ticket: ride from the Toll Bridge to ${TRAINTO()}${on('t2_last') ? ', or 29 if someone is there. Last lap only, if you are not in first' : ''}">🚄 ${S.tix.gone ? 'ride used' : `${S.tix.own === null ? 'bank' : esc(S.players[S.tix.own].name)}, price ${tixPrice()}`}</span>` : '') : ''; $('#crony').textContent = on('t2_coin') ? `${S.crony}/${FRAUD}` : S.crony;
   $('#cnt').textContent = on('t3') ? `West ${S.deck.filter(i => CARDS[i].sd === 'W').length} · East ${S.deck.filter(i => CARDS[i].sd === 'E').length}` : S.deck.length + ' left';
   const hk = S.players.filter(q => q.hike !== null);
@@ -1191,7 +1192,7 @@ function render(){ if (TEST) return; renderBoard(); renderPlayers(); renderLog()
 /* =================== GAME RECORD AND REPLAY =================== */
 // Owner, 2026-12-30: record every game a person plays (the play-by-play and the board after each step) on this device,
 // so it can be watched again at /replay and copied out for highlights. Games with only bots are kept too (owner, 2026-12-31, log #308).
-const RP_KEY = 'fmReplays', RP_SKIP = new Set(['log', 'st', 'snap', 'notes', 'pause']), RP_GAP = 6000, RP_VER = 'v12.67';
+const RP_KEY = 'fmReplays', RP_SKIP = new Set(['log', 'st', 'snap', 'notes', 'pause']), RP_GAP = 6000, RP_VER = 'v12.68';
 const REPLAY = /[?&]replay\b/.test(location.search);
 let REC = null, rpMem = [];
 function rpCut(){ const o = {}; for (const k of Object.keys(S)) if (!RP_SKIP.has(k)) o[k] = JSON.stringify(S[k]); return o; }
@@ -2160,17 +2161,28 @@ const t3Text = i => { const s = SQ[i], W = sideAt(i) === 'W'; return ({
   30:'The West Side starts here. Take the Crony Fund until you hold six coins. The rest stays.'})[i]
   || {P:W ? isVac(i) ? `🏖️ Vacation Rental. For sale: 2 credits. Guests pay the owner 2 credits. If the owner is on the West Side, they also take ${VAC} from the Crony Fund. Your own? Take the 2 and the ${VAC}.` : 'For sale: 2 credits. Guests pay the owner 2 credits. Your own? Take 2 credits.' : 'Lose your biggest coin.',
     C:`Draw ${W ? 'a West' : 'an East'} card.`, X:W ? 'Pay 1 credit.' : 'Lose your biggest coin.', F:W ? 'Pay 1 credit.' : 'Lose your biggest coin.', R:'Take the biggest coin of any player.',
-    J:W ? 'Payday! Take 3 credits, plus 1 for each property you own. Crony Fund at 12 or more when you land? Take 2 extra. Then you may shop.' : 'Payday! Take one coin from the Slush Fund, the biggest one. Empty? No pay.'}[s.t]; };
+    J:W ? 'Payday! Take 3 credits, plus 1 for each property you own. Crony Fund at 12 or more when you land? Take 2 extra. Then you may shop.' : 'Payday! Take one coin from the Slush Fund, the biggest one. Empty? First, the richest player on the East Side puts in all their coins.'}[s.t]; };
 const t3Tag = i => { const W = sideAt(i) === 'W'; return ({4:'Take 4', 12:'Take a coin', 8:'Go to 10', 20:'Take half', 30:'Crony Fund', 2:'Match a stack!', 29:'Transit stop', 23:'Lose a coin'})[i]
   || {P:W ? '' : 'Lose a coin', X:W ? 'Pay 1' : 'Lose a coin', F:W ? 'Pay 1' : 'Lose a coin', R:'Rob a coin', J:W ? 'Payday 3+' : 'Payday: 1 coin'}[SQ[i].t] || ''; };
 const t3CardText = c => c.h === 'Rocket Launch Day' ? 'Everyone on the East Side takes one coin from the Slush Fund, starting with you.' : ({hike:'Until your next turn, everything on the West Side costs double, except speed.', outage:'Until your next turn, nobody can ride Transit. Everyone on the East walks.',
   irs:'Give back one property or one piece of bling. You pick. Have neither? Pay 2 credits.', scare:'Keep this. Next to a player on the West Side? Run ahead until 2 empty squares are between you and anyone. Do that square. You can\'t run past the Toll Bridge.',
   dog:'Medical bill! Pay 4 credits.', tip:'For every 5 credits you hold, give 1 credit to last place.', rent:'Take 1 credit for each property you own.', gain:c.sd === 'E' ? 'Take one coin from the Slush Fund, the biggest one.' : `Take ${cr(c.v)}.`, loss:'Lose your biggest coin.',
   move:c.v > 0 ? 'Move ahead 2 squares and do that square.' : 'Go back 3 squares. Don\'t do that square.', again:'Keep this card. Use it once to roll again and keep the better roll.'})[c.k];
-// Owner, 2027-01-01 (log #324 to #327): on the East the Slush Fund is a real pile of coins, and every time it pays you it's one coin, the biggest. Empty? No pay. The bank never helps.
+// Owner, 2027-01-01 (log #324 to #327): on the East the Slush Fund is a real pile of coins, and every time it pays you it's one coin, the biggest. The bank never helps.
 const SEED = [4, 4, 2, 2], BONUS_AT = 12, BONUS = 2;
 const pileAdd = c => { S.pile.push(c); S.pile.sort((a, b) => b - a); S.slush += c; };
 const pileOut = c => { S.pile.splice(S.pile.indexOf(c), 1); S.slush -= c; S.st.sOut += c; return c; };
+// Owner, 2027-01-02 (log #330): an East payday never goes unpaid. Fund empty? The richest player on the East puts all their coins in, then you take yours. A tie? The player who landed picks.
+async function t3Richest(p){
+  const E = S.players.filter(q => side(q) === 'E'), m = Math.max(...E.map(q => sum(q.stack))); if (!m) return;
+  const T = E.filter(q => sum(q.stack) === m), far = [...T].sort((a, b) => (a === p) - (b === p) || dist(b) - dist(a))[0];
+  const q = T.length === 1 ? T[0] : S.players[await choose(p, `The Slush Fund is empty, and there's a tie for richest on the East Side. Who puts in all their coins?`, T.map(q => ({label:`${q === p ? 'You' : q.name}: ${cr(m)}`, v:q.id})), () => far.id)];
+  const cs = q.stack; q.stack = []; cs.forEach(pileAdd);
+  S.st.rich = (S.st.rich || 0) + 1; S.st.richV = (S.st.richV || 0) + m;
+  S.card = {k:'nolb', pic:'💥', h:'The Fund Is Empty!', t:`${q.name} is the richest player on the East Side, so all ${cr(m)} go in the Slush Fund.`}; if (!TEST) renderCard();
+  log(`💥 The Slush Fund is empty! ${q.name} is the richest on the East Side and puts in everything: ${listCoins(cs)}, worth ${cr(m)}.`, 'big'); render(); await flushNotes(); await sleep(BOT_THINK_MS);
+  return q;
+}
 function pilePay(p, why){
   const c = S.pile[0], job = /^work at/.test(why || ''); if (job) { const k = 'pay' + (c || 0); S.st[k] = (S.st[k] || 0) + 1; }
   if (!c) return log(`The Slush Fund is empty: no pay for ${p.name}${why ? ', ' + why : ''}.`, 'big');
@@ -2238,7 +2250,7 @@ async function t2Card(p, id){
   else if (c.k === 'outage') { if (S.outage) S.discard.push(S.outage.id); S.outage = {id, by:p.id}; keep = true; S.st.outages++; }
   else if (c.all) for (const q of on('t3') ? S.players.map((_, k) => S.players[(p.id + k) % S.players.length]).filter(q => side(q) === side(p)) : S.players) t2Earn(q, 1, c.h);
   else if (c.k === 'gain') t2Earn(p, c.v, c.h);
-  else if (c.k === 'rent') t2Earn(p, props(p), c.h);
+  else if (c.k === 'rent') { t2Earn(p, props(p), c.h); p.n.prop = (p.n.prop || 0) + props(p); }
   else if (c.k === 'loss') t2Pay(p, c.v, 'for ' + c.h);
   else if (c.k === 'tax') t2Pay(p, props(p), 'for ' + c.h);
   else if (c.k === 'irs') await t3Irs(p);
@@ -2474,9 +2486,9 @@ async function t2Land(p){
       if (t2Can(p, 2) && await choose(p, `${isVac(i) ? '🏖️ Vacation Rental! ' : ''}${name(i)} is for sale. Buy it for ${t2Price(p, 2)}? Others then pay you 2 credits rent, and every West ${on('t3') ? 'payday' : 'job'} pays you 1 more.${isVac(i) ? ` You also take ${cr(VAC)} from the Crony Fund for each guest${on('t3') ? " while you're on the West Side" : ', and the guest misses a turn'}.` : ''} You hold ${held(p)}.${sum(p.stack) === t2Will(p, 2) ? on('t3') ? ' That takes all your coins.' : ' That takes all your coins, and you go broke.' : ''}`,
         [{label:'Buy it', v:true}, {label:'No thanks', v:false, alt:true}], () => sum(p.stack) > t2Will(p, 2))) { t2Pay(p, 2, `to buy ${name(i)}`); S.owners[i] = p.id; if (isVac(i)) S.st.vacS = (S.st.vacS || 0) + 1; log(`${p.name} now owns ${name(i)}${isVac(i) ? ', a 🏖️ Vacation Rental' : ''}.`, 'big'); }
     } else if (o !== p.id) {
-      t2Pay(p, 2, `rent for ${name(i)}`, S.players[o]);
-      if (isVac(i)) { S.st.vacG = (S.st.vacG || 0) + 1; t2VacPay(S.players[o]); if (!on('t3')) p.skip = true, p.stay = i, log(`${p.name} stays the night at ${name(i)} and misses the next turn.`, 'big'); }
-    } else if (on('t2_vac')) { t2Earn(p, 2, `their own property, ${name(i)}`); if (isVac(i)) t2VacPay(p); }
+      { const O = S.players[o], b = sum(O.stack); t2Pay(p, 2, `rent for ${name(i)}`, O); O.n.prop = (O.n.prop || 0) + Math.max(0, sum(O.stack) - b); }
+      if (isVac(i)) { S.st.vacG = (S.st.vacG || 0) + 1; { const O = S.players[o], b = sum(O.stack); t2VacPay(O); O.n.prop += Math.max(0, sum(O.stack) - b); } if (!on('t3')) p.skip = true, p.stay = i, log(`${p.name} stays the night at ${name(i)} and misses the next turn.`, 'big'); }
+    } else if (on('t2_vac')) { const b = sum(p.stack); t2Earn(p, 2, `their own property, ${name(i)}`); if (isVac(i)) t2VacPay(p); p.n.prop = (p.n.prop || 0) + Math.max(0, sum(p.stack) - b); }
   }
   else if (s.t === 'P' || s.t === 'X' || s.t === 'F') t2Pay(p, 1, `at ${name(i)}`);
   else if (s.t === 'C') await drawCard(p);
@@ -2490,8 +2502,9 @@ async function t2Land(p){
       if (!work) { S.st.dblQ = (S.st.dblQ || 0) + 1; log(`${p.name} quits the job and takes nothing. The Double Shift card is discarded.`, 'big'); render(); await flushNotes(); return; }
       p.dbl = i; p.skip = true; S.st.dbl = (S.st.dbl || 0) + 1; log(`${p.name} works a double shift. The card is discarded.`, 'big');
     }
-    if (!W) p.n.job += n;
-    t2Earn(p, n, `work at ${name(i)}`);
+    let rich; if (!W && on('t3') && !S.pile.length) rich = await t3Richest(p);
+    if (!W) p.n.job += on('t3') ? S.pile[0] || 0 : n; else { const x = Math.min(n, props(p)); p.n.prop = (p.n.prop || 0) + x; p.n.wjob = (p.n.wjob || 0) + n - x + (bonus ? BONUS : 0); }
+    t2Earn(p, n, `work at ${name(i)}`); if (rich && rich !== p) t2Zero(rich);
     if (!W) for (const q of S.players) if (q !== p && side(q) === 'E' && !on('t3') && (!on('t2_coin') || q.stack.length <= 2)) t2Earn(q, 1, 'a share of the East job');
     if (bonus) { S.st.bonus = (S.st.bonus || 0) + 1; log(`The Crony Fund had ${BONUS_AT} or more: a bonus for ${p.name}!`, 'big'); t2Earn(p, BONUS, 'the West Side bonus'); }
     await t2Shop(p);
@@ -2721,8 +2734,8 @@ function makeRecap(w){
   if (t.hikes > 1) add(41, `Price Hikes hit ${times(t.hikes)}.`);
   if (t.hearts > 1) add(38, `${t.hearts} hearts were spent to get ahead.`);
   add(5, `The game took ${Math.ceil(t.turns / S.players.length)} rounds.`); if (!S.stopped) add(4, `${w.name} went ${['first', 'second', 'third', 'fourth'][w.id]} and won.`); if (S.stopped) add(200, `Stopped early with ${w.name} ahead.`); else add(3, `${w.name} finished holding ${money(w)}.`);
-  return {at:Date.now(), bonus:t.bonus, pay4:t.pay4, pay2:t.pay2, pay1:t.pay1, pay0:t.pay0, irs:t.irs, goldB:t.goldB, goldT:t.goldT, gold:t.gold, goldV:t.goldV, vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.67', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
-    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, passes:t.passes, fraud:t.fraud, fraudV:t.fraudV, funi:t.funi, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
+  return {at:Date.now(), bonus:t.bonus, pay4:t.pay4, pay2:t.pay2, pay1:t.pay1, pay0:t.pay0, irs:t.irs, goldB:t.goldB, goldT:t.goldT, gold:t.gold, goldV:t.goldV, vacS:t.vacS, vacG:t.vacG, vacV:t.vacV, tolls:t.tolls, tollV:t.tollV, v:'v12.68', n:S.players.length, laps:S.target, ab:{...S.ab}, group:S.group, stopped:!!S.stopped, bling:S.bling, w:w.name, seat:w.id + 1, fw:firstP ? firstP === w : null, rounds:Math.ceil(t.turns / S.players.length), min:Math.round((Date.now() - t.t0) / 60000),
+    fee:t.fee, card:t.card, e:t.trips ? t.eNet / t.trips : null, wst:t.legs ? t.wNet / t.legs : null, buy:t.buy, take:t.take, top:t.top, chain:t.moves.g, phone:t.phone, shoes:t.shoes, dm:w.doneM ?? null, splits:t.splits, split:t.split, hikes:t.hikes, hearts:t.hearts, mv:!!S.ab.mv, nr:!!noRat(), up:t.up, tl:t.tl, tr:t.tr, coin:t.coin, coinV:t.coinV, insB:t.insB, insT:t.insT, insC:t.insC, lost:t.lost, out:t.out.length, debts:t.debts, hopT:t.hopT, fail:t.fail, failFix:t.failFix, sprint:t.sprint, cards:t.cards, extra:t.extra, nextT:t.nextT, bullet:t.bullet.length ? t.bullet.join(', ') : 'nobody', dist:S.snap || S.players.map(dist), who:S.players.map(q => q.name), rideN:S.players.map(q => q.n.ride), walkN:S.players.map(q => q.n.walk), stuckN:S.players.map(q => q.n.stuck), jobN:S.players.map(q => q.n.job), wjobN:S.players.map(q => q.n.wjob || 0), propN:S.players.map(q => q.n.prop || 0), rich:t.rich, richV:t.richV, offN:S.players.map(q => q.n.off), wage:t.wage, outages:t.outages, stuck:t.stuck, runs:t.runs, gate:t.gate, gateMax:t.gateMax, dbl:t.dbl, dblQ:t.dblQ, tixB:t.tixB, tixT:t.tixT, tixTop:t.tixTop, scares:t.scares, bills:t.bills, nolb:t.nolb, passes:t.passes, fraud:t.fraud, fraudV:t.fraudV, funi:t.funi, seatPay:t.seat, sIn:t.sOut + t.sFed + S.slush, sOut:t.sOut, sLeft:S.slush, cIn:t.cOut + S.crony, cOut:t.cOut, cLeft:S.crony,
     hi:hi.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1])};
 }
 const signed = x => x === null ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
@@ -2732,17 +2745,19 @@ const REC_ROWS = [
   ['Winner', x => x.stopped ? `stopped early, ${x.w} was ahead` : `${x.w}, seat ${x.seat}`],
   ['First to finish laps won', x => x.fw == null ? '–' : x.fw ? 'yes' : 'no'],
   ['Length', x => `${x.rounds} rounds, ${x.min} min`],
-  ['East fees paid by card', x => x.mv || x.nr ? 'no ration cards' : x.fee ? `${x.card} of ${x.fee} (${Math.round(x.card / x.fee * 100)}%)` : 'no fees'],
+  ['East fees paid by card', x => x.mv || x.nr ? '–' : x.fee ? `${x.card} of ${x.fee} (${Math.round(x.card / x.fee * 100)}%)` : 'no fees'],
   ['Transit card taken / rides', x => x.mv ? `${x.tl} / ${x.tr}` : '–'],
   ['Gap, first to last at the finish', x => x.dist ? `${Math.max(...x.dist) - Math.min(...x.dist)} squares` : '–'],
   ['Laps done when it ended', x => x.dist ? x.who.map((n, i) => `${n} ${Math.floor(x.dist[i] / 40)}`).join(', ') : '–'],
   ['Transit rides, each player', x => x.rideN ? x.who.map((n, i) => `${n} ${x.rideN[i]}`).join(', ') : '–'],
   ['Turns walking the East', x => x.walkN ? x.who.map((n, i) => `${n} ${x.walkN[i]}`).join(', ') : '–'],
-  ['East job pay, each player', x => x.jobN ? x.who.map((n, i) => `${n} ${x.jobN[i]}`).join(', ') : '–'],
-  ['Got off to work', x => x.offN ? x.who.map((n, i) => `${n} ${x.offN[i]}`).join(', ') : '–'],
+  ['East job pay, each player', x => x.jobN && !(x.ab.t3 && /v12\.6[567]/.test(x.v)) ? x.who.map((n, i) => `${n} ${x.jobN[i]}`).join(', ') : '–'],
+  ['West job pay and bonuses, each player', x => x.wjobN && x.ab.t2_core ? x.who.map((n, i) => `${n} ${x.wjobN[i]}`).join(', ') : '–'],
+  ['Property money, each player', x => x.propN && x.ab.t2_core ? x.who.map((n, i) => `${n} ${x.propN[i]}`).join(', ') : '–'],
+  ['Got off to work', x => x.offN && !x.ab.t3 ? x.who.map((n, i) => `${n} ${x.offN[i]}`).join(', ') : '–'],
   ['Job pay from the Slush Fund', x => x.wage === undefined ? '–' : x.wage],
   ['Turns Transit let them down', x => x.stuckN ? x.who.map((n, i) => `${n} ${x.stuckN[i]}`).join(', ') : '–'],
-  ['Transit tickets bought at the Depot', x => x.nextT === undefined ? '–' : x.nextT],
+  ['Transit tickets bought at the Depot', x => x.nextT === undefined || x.ab && x.ab.t2_core ? '–' : x.nextT],
   ['Bullet Train rides', x => x.bullet || '–'],
   ['Train ticket bought / taken over / top price', x => x.ab && x.ab.t2_tix ? `${x.tixB || 0} / ${x.tixT || 0} / ${x.tixTop || 0}` : '–'],
   ['Vacation Rentals sold / guests / paid from the Crony Fund', x => x.ab && x.ab.t2_vac ? `${x.vacS || 0} / ${x.vacG || 0} / ${x.vacV || 0}` : '–'],
@@ -2752,6 +2767,7 @@ const REC_ROWS = [
   ['Fraud found / money split', x => x.ab && x.ab.t2_coin ? `${x.fraud || 0} / ${x.fraudV || 0}` : '–'],
   ['West bonuses', x => x.ab && x.ab.t3 ? x.bonus || 0 : '–'],
   ['East paydays: a 4 / a 2 / a 1 / nothing', x => x.ab && x.ab.t3 ? `${x.pay4 || 0} / ${x.pay2 || 0} / ${x.pay1 || 0} / ${x.pay0 || 0}` : '–'],
+  ['Richest on the East paid it all in / credits', x => x.ab && x.ab.t3 && x.rich !== undefined ? `${x.rich} / ${x.richV}` : x.ab && x.ab.t3 && x.propN ? '0 / 0' : '–'],
   ['IRS Audits', x => x.ab && x.ab.t3 ? x.irs || 0 : '–'],
   ['Gold chains sold / taken over / traded in / squares', x => x.ab && x.ab.t3 ? `${x.goldB || 0} / ${x.goldT || 0} / ${x.gold || 0} / ${x.goldV || 0}` : '–'],
   ['No One Left Behind', x => x.ab && x.ab.t2_nolb ? x.nolb || 0 : '–'],
@@ -2760,12 +2776,12 @@ const REC_ROWS = [
   ['Slush Fund: in / paid out / left', x => x.sIn === undefined ? '–' : `${x.sIn} / ${x.sOut} / ${x.sLeft}`],
   ['Crony Fund: in / paid out / left', x => x.cIn === undefined ? '–' : `${x.cIn} / ${x.cOut} / ${x.cLeft}`],
   ['Taken by fund seats', x => x.seatPay || '–'],
-  ['Train Outages / turns stuck', x => x.outages ? `${x.outages} / ${x.stuck}` : '–'],
-  ['Sneaker runs in the East', x => x.runs || '–'],
-  ['Double shifts worked / quit', x => x.ab && x.ab.t2_dbl ? `${x.dbl || 0} / ${x.dblQ || 0}` : '–'],
+  ['Train Outages / turns stuck', x => x.outages ? `${x.outages} / ${x.stuck}` : x.ab && x.ab.t2_core ? '0 / 0' : '–'],
+  ['Sneaker runs in the East', x => x.runs || (x.ab && x.ab.t2_core ? 0 : '–')],
+  ['Double shifts worked / quit', x => x.ab && x.ab.t2_dbl && !x.ab.t3 ? `${x.dbl || 0} / ${x.dblQ || 0}` : '–'],
   ['Turns waiting at the border / longest wait', x => x.ab && x.ab.t2_gate && !x.ab.t2_nolb ? `${x.gate || 0} / ${x.gateMax || 0}` : '–'],
   ['Transit not running / saved', x => x.fail ? `${x.fail} / ${x.failFix}` : '–'],
-  ['Went broke / job hops', x => x.debts ? `${x.debts} / ${x.hopT}` : '–'],
+  ['Went broke / job hops', x => x.debts ? `${x.debts} / ${x.hopT}` : x.ab && x.ab.t2_core ? '0 / 0' : '–'],
   ['Speed coins paid', x => x.mv ? `${x.coin}, worth ${x.coinV}` : '–'],
   ['Insurance bought / used', x => x.insB ? `${x.insB} / ${x.insT + x.insC}` : '–'],
   ['East money per trip', x => signed(x.e)],
@@ -2775,16 +2791,17 @@ const REC_ROWS = [
   ['Top bling price', x => x.top ? `${x.top.c}, ${{s:'sneakers', t:'smartphone', g:'gold chain'}[x.top.k]}` : '–'],
   ['Phone / sneakers used', x => x.bling ? `${x.phone} / ${x.shoes || x.ab && x.ab.t2_core && x.runs || 0}` : 'off'],
   ["Winner's money at the finish", x => x.dm === null ? '–' : x.dm],
-  ['Lost to a full stack at START', x => x.lost],
+  ['Lost to a full stack at START', x => x.ab && x.ab.t2_core ? '–' : x.lost],
   ['Lake House splits', x => x.splits ? `${x.splits}, total ${x.split}` : 'none'],
-  ['Price Hikes / hearts spent', x => `${x.hikes} / ${x.hearts}`],
-  ['Knocked out', x => x.out || 'nobody']];
+  ['Price Hikes', x => x.hikes],
+  ['Hearts spent', x => x.ab && x.ab.t2_core ? '–' : x.hearts],
+  ['Knocked out', x => x.ab && x.ab.t2_core ? '–' : x.out || 'nobody']];
 function openRecap(){
   const a = loadRecaps().slice(0, 4), when = x => new Date(x.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
   $('#recap').innerHTML = `<div class="recap"><div class="box"><div class="rtop"><h2>Game recap</h2><button class="btn" id="closeRecap" type="button">Back to setup</button></div>${a.length ? `
     <ul class="rhi">${a[0].hi.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="rwrap"><table><thead><tr><th scope="col">Last ${a.length > 1 ? a.length + ' games' : 'game'}</th>${a.map((x, i) => `<th scope="col">${i ? '' : 'Latest: '}${esc(when(x))}</th>`).join('')}</tr></thead>
-    <tbody>${REC_ROWS.map(([l, f]) => `<tr><th scope="row">${l}</th>${a.map(x => `<td>${esc(f(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <tbody>${REC_ROWS.filter(([l, f]) => String(f(a[0])) !== '–').map(([l, f]) => `<tr><th scope="row">${l}</th>${a.map(x => `<td>${esc(f(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="rnote">Finished games only, saved on this device. Money per trip is what a player gained or lost, on average, crossing that side once.</p>` : '<p>No finished games on this device yet. Play one to the end and its recap shows here.</p>'}</div></div>`;
   $('#closeRecap').onclick = () => { $('#recap').innerHTML = ''; $('#setup').open = true; if (isTVView()) tvSetup(true); };
   $('#closeRecap').focus({preventScroll:true});
